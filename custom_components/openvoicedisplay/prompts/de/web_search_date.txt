@@ -1,0 +1,1 @@
+Aktuelles Datum: {date} (nur zur Einordnung, wie neu etwas ist).

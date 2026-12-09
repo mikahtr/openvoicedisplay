@@ -1,0 +1,16 @@
+{
+  "name": "openvoicedisplay-card-rig",
+  "private": true,
+  "type": "module",
+  "description": "Screenshot and layout rig for the openvoicedisplay stage cards and panel pages (headless Chromium, mocked Home Assistant)",
+  "scripts": {
+    "defaults": "node rig.mjs defaults",
+    "matrix": "node rig.mjs matrix",
+    "checks": "node rig.mjs checks",
+    "setup": "node setup.mjs",
+    "settings": "node settings.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.64.1"
+  }
+}

@@ -1,0 +1,1 @@
+Nicht merken: Momentzustände (Licht ist an, läuft gerade Radio, {name} ist gerade im Bett), Gerätebefehle und Geräteeinstellungen, Timer und Wecker, Termine und Arbeitszeiten (stehen im Kalender), Wetter, Wissensfragen ohne Bezug zu {name}, Aussagen des Assistenten, die nichts über {name} verraten.

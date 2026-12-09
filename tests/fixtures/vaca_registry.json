@@ -1,0 +1,442 @@
+[
+ {
+  "entity_id": "assist_satellite.vaca_a1b2c3d4e",
+  "platform": "vaca",
+  "translation_key": "assist_satellite",
+  "original_name": null,
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-assist_satellite"
+ },
+ {
+  "entity_id": "binary_sensor.vaca_a1b2c3d4e_screen",
+  "platform": "vaca",
+  "translation_key": "screen_on",
+  "original_name": "Bildschirm",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-screen_on"
+ },
+ {
+  "entity_id": "button.vaca_a1b2c3d4e_wake",
+  "platform": "vaca",
+  "translation_key": "wake",
+  "original_name": "Aufwecken",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-wake"
+ },
+ {
+  "entity_id": "button.vaca_a1b2c3d4e_refresh",
+  "platform": "vaca",
+  "translation_key": "refresh",
+  "original_name": "Aktualisieren",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-refresh"
+ },
+ {
+  "entity_id": "button.vaca_a1b2c3d4e_sleep_screen",
+  "platform": "vaca",
+  "translation_key": "screen_sleep",
+  "original_name": "Bildschirm in Ruhezustand",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-screen_sleep"
+ },
+ {
+  "entity_id": "button.vaca_a1b2c3d4e_wake_screen",
+  "platform": "vaca",
+  "translation_key": "screen_wake",
+  "original_name": "Bildschirm aufwecken",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-screen_wake"
+ },
+ {
+  "entity_id": "select.vaca_a1b2c3d4e_assistant",
+  "platform": "vaca",
+  "translation_key": "pipeline",
+  "original_name": "Assistent",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-pipeline"
+ },
+ {
+  "entity_id": "select.vaca_a1b2c3d4e_noise_suppression_level",
+  "platform": "vaca",
+  "translation_key": "noise_suppression_level",
+  "original_name": "Geräuschunterdrückungsstufe",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-noise_suppression_level"
+ },
+ {
+  "entity_id": "select.vaca_a1b2c3d4e_finished_speaking_detection",
+  "platform": "vaca",
+  "translation_key": "vad_sensitivity",
+  "original_name": "Sprechende-Erkennung",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-vad_sensitivity"
+ },
+ {
+  "entity_id": "select.vaca_a1b2c3d4e_wake_word",
+  "platform": "vaca",
+  "translation_key": "wake_word",
+  "original_name": "Weckwort",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-wake_word"
+ },
+ {
+  "entity_id": "select.vaca_a1b2c3d4e_wake_word_sound",
+  "platform": "vaca",
+  "translation_key": "wake_word_sound",
+  "original_name": "Weckwort-Ton",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-wake_word_sound"
+ },
+ {
+  "entity_id": "select.vaca_a1b2c3d4e_screen_timeout",
+  "platform": "vaca",
+  "translation_key": "screen_timeout",
+  "original_name": "Bildschirm-Timeout",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-screen_timeout"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_mute",
+  "platform": "vaca",
+  "translation_key": "mute",
+  "original_name": "Stumm",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-mute"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_swipe_to_refresh",
+  "platform": "vaca",
+  "translation_key": "swipe_refresh",
+  "original_name": "Wischen zum Aktualisieren",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-swipe_refresh"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_auto_brightness",
+  "platform": "vaca",
+  "translation_key": "screen_auto_brightness",
+  "original_name": "Automatische Helligkeit",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-screen_auto_brightness"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_screen_always_on",
+  "platform": "vaca",
+  "translation_key": "screen_always_on",
+  "original_name": "Bildschirm immer an",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-screen_always_on"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_dark_mode",
+  "platform": "vaca",
+  "translation_key": "dark_mode",
+  "original_name": "Dunkelmodus",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-dark_mode"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_on_screen_diagnostics",
+  "platform": "vaca",
+  "translation_key": "diagnostics_enabled",
+  "original_name": "Bildschirmdiagnose",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-diagnostics_enabled"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_continue_conversation",
+  "platform": "vaca",
+  "translation_key": "continue_conversation",
+  "original_name": "Unterhaltung fortsetzen",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-continue_conversation"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_alarm",
+  "platform": "vaca",
+  "translation_key": "alarm",
+  "original_name": "Alarm",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-alarm"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_screen_on_with_wake_word",
+  "platform": "vaca",
+  "translation_key": "screen_on_wake_word",
+  "original_name": "Bildschirm an bei Weckwort",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-screen_on_wake_word"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_do_not_disturb",
+  "platform": "vaca",
+  "translation_key": "do_not_disturb",
+  "original_name": "Nicht stören",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-do_not_disturb"
+ },
+ {
+  "entity_id": "media_player.vaca_a1b2c3d4e_media_player",
+  "platform": "vaca",
+  "translation_key": "media_player",
+  "original_name": "Mediaplayer",
+  "original_device_class": "speaker",
+  "unique_id": "01J0000000EXAMPLEVACA00000-media_player"
+ },
+ {
+  "entity_id": "number.vaca_a1b2c3d4e_mic_gain",
+  "platform": "vaca",
+  "translation_key": "mic_gain",
+  "original_name": "Mikrofonverstärkung",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-mic_gain"
+ },
+ {
+  "entity_id": "number.vaca_a1b2c3d4e_voice_volume",
+  "platform": "vaca",
+  "translation_key": "notification_volume",
+  "original_name": "Sprachlautstärke",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-notification_volume"
+ },
+ {
+  "entity_id": "number.vaca_a1b2c3d4e_music_volume",
+  "platform": "vaca",
+  "translation_key": "music_volume",
+  "original_name": "Musiklautstärke",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-music_volume"
+ },
+ {
+  "entity_id": "number.vaca_a1b2c3d4e_ducking_volume",
+  "platform": "vaca",
+  "translation_key": "ducking_volume",
+  "original_name": "Lautstärkeabsenkung",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-ducking_volume"
+ },
+ {
+  "entity_id": "number.vaca_a1b2c3d4e_screen_brightness",
+  "platform": "vaca",
+  "translation_key": "screen_brightness",
+  "original_name": "Bildschirmhelligkeit",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-screen_brightness"
+ },
+ {
+  "entity_id": "number.vaca_a1b2c3d4e_wake_word_threshold",
+  "platform": "vaca",
+  "translation_key": "wake_word_threshold",
+  "original_name": "Weckwort-Schwellenwert",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-wake_word_threshold"
+ },
+ {
+  "entity_id": "number.vaca_a1b2c3d4e_zoom_level",
+  "platform": "vaca",
+  "translation_key": "zoom_level",
+  "original_name": "Zoomstufe",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-zoom_level"
+ },
+ {
+  "entity_id": "sensor.vaca_a1b2c3d4e_stt",
+  "platform": "vaca",
+  "translation_key": "stt",
+  "original_name": "STT",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-stt"
+ },
+ {
+  "entity_id": "sensor.vaca_a1b2c3d4e_tts",
+  "platform": "vaca",
+  "translation_key": "tts",
+  "original_name": "TTS",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-tts"
+ },
+ {
+  "entity_id": "sensor.vaca_a1b2c3d4e_intent",
+  "platform": "vaca",
+  "translation_key": "intent",
+  "original_name": "Intent",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-intent"
+ },
+ {
+  "entity_id": "sensor.vaca_a1b2c3d4e_orientation",
+  "platform": "vaca",
+  "translation_key": "orientation",
+  "original_name": "Ausrichtung",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-orientation"
+ },
+ {
+  "entity_id": "sensor.vaca_a1b2c3d4e_current_path",
+  "platform": "vaca",
+  "translation_key": "current_path",
+  "original_name": "Aktueller Pfad",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-current_path"
+ },
+ {
+  "entity_id": "sensor.vaca_a1b2c3d4e_app_version",
+  "platform": "vaca",
+  "translation_key": "app_version",
+  "original_name": "App-Version",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-app_version"
+ },
+ {
+  "entity_id": "sensor.vaca_a1b2c3d4e_light_level",
+  "platform": "vaca",
+  "translation_key": "light_level",
+  "original_name": "Lichtstärke",
+  "original_device_class": "illuminance",
+  "unique_id": "01J0000000EXAMPLEVACA00000-light"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_screen",
+  "platform": "vaca",
+  "translation_key": "screen_on",
+  "original_name": "Screen",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-screen_on"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_advanced_gain_control",
+  "platform": "vaca",
+  "translation_key": "advanced_gain",
+  "original_name": "Advanced gain control",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-advanced_gain"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_voice_enhancer",
+  "platform": "vaca",
+  "translation_key": "voice_enhancer",
+  "original_name": "Voice enhancer",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-voice_enhancer"
+ },
+ {
+  "entity_id": "switch.vaca_a1b2c3d4e_screen_saver",
+  "platform": "vaca",
+  "translation_key": "screen_saver",
+  "original_name": "Screen saver",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-screen_saver"
+ },
+ {
+  "entity_id": "select.vaca_a1b2c3d4e_wake_word_engine",
+  "platform": "vaca",
+  "translation_key": "wake_word_engine",
+  "original_name": "Wake word engine",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-wake_word_engine"
+ },
+ {
+  "entity_id": "select.vaca_a1b2c3d4e_screen_orientation",
+  "platform": "vaca",
+  "translation_key": "screen_orientation_mode",
+  "original_name": "Screen orientation",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-screen_orientation_mode"
+ },
+ {
+  "entity_id": "event.bedroom_vaca_a1b2c3d4e_geste",
+  "platform": "vaca",
+  "translation_key": "gesture",
+  "original_name": "Geste",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-gesture"
+ },
+ {
+  "entity_id": "select.bedroom_vaca_a1b2c3d4e_alarm_sound",
+  "platform": "vaca",
+  "translation_key": "alarm_sound",
+  "original_name": "Alarm sound",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-alarm_sound"
+ },
+ {
+  "entity_id": "switch.bedroom_vaca_a1b2c3d4e_schnellaktionen",
+  "platform": "vaca",
+  "translation_key": "quick_actions",
+  "original_name": "Schnellaktionen",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-quick_actions"
+ },
+ {
+  "entity_id": "number.bedroom_vaca_a1b2c3d4e_alarmlautstarke",
+  "platform": "vaca",
+  "translation_key": "alarm_volume",
+  "original_name": "Alarmlautstärke",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-alarm_volume"
+ },
+ {
+  "entity_id": "number.bedroom_vaca_a1b2c3d4e_textgrosse",
+  "platform": "vaca",
+  "translation_key": "text_size",
+  "original_name": "Textgröße",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-text_size"
+ },
+ {
+  "entity_id": "binary_sensor.bedroom_vaca_a1b2c3d4e_connected",
+  "platform": "vaca",
+  "translation_key": "connected",
+  "original_name": "Connected",
+  "original_device_class": "connectivity",
+  "unique_id": "01J0000000EXAMPLEVACA00000-connected"
+ },
+ {
+  "entity_id": "select.bedroom_vaca_a1b2c3d4e_audio_input",
+  "platform": "vaca",
+  "translation_key": "audio_input",
+  "original_name": "Audio input",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-audio_input"
+ },
+ {
+  "entity_id": "select.bedroom_vaca_a1b2c3d4e_audio_output",
+  "platform": "vaca",
+  "translation_key": "audio_output",
+  "original_name": "Audio output",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-audio_output"
+ },
+ {
+  "entity_id": "switch.bedroom_vaca_a1b2c3d4e_show_status_bar",
+  "platform": "vaca",
+  "translation_key": "show_status_bar",
+  "original_name": "Show status bar",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-show_status_bar"
+ },
+ {
+  "entity_id": "switch.bedroom_vaca_a1b2c3d4e_sendspin_enabled",
+  "platform": "vaca",
+  "translation_key": "sendspin_enabled",
+  "original_name": "Sendspin Enabled",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-sendspin_enabled"
+ },
+ {
+  "entity_id": "switch.bedroom_vaca_a1b2c3d4e_sendspin_media_overlay",
+  "platform": "vaca",
+  "translation_key": "sendspin_overlay_enabled",
+  "original_name": "Sendspin Media Overlay",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-sendspin_overlay_enabled"
+ },
+ {
+  "entity_id": "switch.bedroom_vaca_a1b2c3d4e_bluetooth_proxy",
+  "platform": "vaca",
+  "translation_key": "bluetooth_proxy_enabled",
+  "original_name": "Bluetooth Proxy",
+  "original_device_class": null,
+  "unique_id": "01J0000000EXAMPLEVACA00000-bluetooth_proxy_enabled"
+ }
+]

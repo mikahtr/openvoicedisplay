@@ -1,0 +1,1 @@
+Do not remember: momentary states (the light is on, the radio is playing, {name} is in bed right now), device commands and device settings, timers and alarms, appointments and working hours (they are in the calendar), weather, knowledge questions unrelated to {name}, statements by the assistant that reveal nothing about {name}.

@@ -1,0 +1,44 @@
+blueprint:
+  name: OpenVoiceDisplay alarm ringing, lights on
+  description: >-
+    When an alarm rings on a OpenVoiceDisplay device, switch on the lights in the area of that device,
+    so you can see the room while you wake up. The device's event entity needs an area; without one there are no lights to act on.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/mikahtr/openvoicedisplay/blob/main/blueprints/automation/openvoicedisplay/alarm_ringing_lights_on.yaml
+  author: OpenVoiceDisplay contributors
+  input:
+    events:
+      name: OpenVoiceDisplay events entity
+      description: The events entity of the device whose alarm should switch the lights on.
+      selector:
+        entity:
+          integration: openvoicedisplay
+          domain: event
+    brightness_pct:
+      name: Brightness
+      default: 60
+      selector:
+        number:
+          min: 1
+          max: 100
+          unit_of_measurement: "%"
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: state
+    entity_id: !input events
+conditions:
+  - condition: template
+    value_template: "{{ trigger.to_state.attributes.event_type == 'alarm_ringing' }}"
+  - condition: template
+    value_template: "{{ area_id(trigger.entity_id) is not none }}"
+actions:
+  - action: light.turn_on
+    target:
+      area_id: "{{ area_id(trigger.entity_id) }}"
+    data:
+      brightness_pct: !input brightness_pct

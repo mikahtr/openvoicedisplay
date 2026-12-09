@@ -1,0 +1,153 @@
+{
+  "calendar": {
+    "clock_word": "o'clock",
+    "day_after_tomorrow": "day after tomorrow",
+    "in_n_days": "in (\\d+|a|an|one|two|three) (day|days|week|weeks)",
+    "leading_words": "^(on|the|for|from|until|by|to)\\s+",
+    "months": [
+      "january",
+      "february",
+      "march",
+      "april",
+      "may",
+      "june",
+      "july",
+      "august",
+      "september",
+      "october",
+      "november",
+      "december"
+    ],
+    "next_days": [
+      "the next few days",
+      "next few days",
+      "next days"
+    ],
+    "next_week": "next week",
+    "number_words": {
+      "a": 1,
+      "an": 1,
+      "one": 1,
+      "two": 2,
+      "three": 3
+    },
+    "this_week": [
+      "this week",
+      "the week"
+    ],
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "week_word": "week",
+    "weekday_abbreviations": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "weekday_prefix": "(?:(next|this|coming)\\s+)?",
+    "weekday_suffix": "(?:\\s+in a week|\\s+next week)?",
+    "weekdays": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday"
+    ],
+    "weekend": [
+      "weekend",
+      "on the weekend",
+      "this weekend"
+    ]
+  },
+  "local_commands": {
+    "expansion_rules": {
+      "lc_undo_verb": "(turn|switch|put)",
+      "lc_undo_it": "[it|that|them|everything]",
+      "lc_undo_light": "[the] (light|lamp|lights)"
+    },
+    "groups": [
+      {
+        "intent": "OpenVoiceDisplayUndo",
+        "sentences": [
+          "<lc_undo_verb> <lc_undo_it> back on",
+          "<lc_undo_it> back on"
+        ],
+        "slots": {
+          "direction": "on"
+        }
+      },
+      {
+        "intent": "OpenVoiceDisplayUndo",
+        "sentences": [
+          "<lc_undo_verb> <lc_undo_light> back on",
+          "<lc_undo_light> back on"
+        ],
+        "slots": {
+          "direction": "on",
+          "domain": "light"
+        }
+      },
+      {
+        "intent": "OpenVoiceDisplayUndo",
+        "sentences": [
+          "<lc_undo_verb> <lc_undo_it> back off",
+          "<lc_undo_it> back off"
+        ],
+        "slots": {
+          "direction": "off"
+        }
+      },
+      {
+        "intent": "OpenVoiceDisplayUndo",
+        "sentences": [
+          "<lc_undo_verb> <lc_undo_light> back off",
+          "<lc_undo_light> back off"
+        ],
+        "slots": {
+          "direction": "off",
+          "domain": "light"
+        }
+      },
+      {
+        "intent": "OpenVoiceDisplayUndo",
+        "sentences": [
+          "undo [it|that|this]",
+          "(put|set|change) [it|that|everything] back [the way it was]",
+          "revert [it|that]"
+        ],
+        "slots": {
+          "direction": "any"
+        }
+      }
+    ]
+  },
+  "good_night": {
+    "alarm_words": [
+      "alarm",
+      "wake",
+      "wake-up"
+    ],
+    "meeting_words": [
+      "online",
+      "zoom",
+      "teams",
+      "webex",
+      "jitsi",
+      "google meet",
+      "video call"
+    ]
+  },
+  "speakers": {
+    "here_words": [
+      "here",
+      "this speaker",
+      "this device",
+      "in here"
+    ]
+  }
+}

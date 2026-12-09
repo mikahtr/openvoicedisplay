@@ -1,0 +1,1 @@
+Current date: {date} (only to judge how recent something is).

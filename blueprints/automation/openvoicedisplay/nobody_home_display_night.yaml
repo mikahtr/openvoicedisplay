@@ -1,0 +1,38 @@
+blueprint:
+  name: OpenVoiceDisplay nobody home, display to night mode
+  description: >-
+    When the last selected person leaves, put the OpenVoiceDisplay display into night mode (the dimmed,
+    quiet clock set in the device's night settings). When someone is home again, it returns to
+    normal. Use a display that is not otherwise held by a view.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/mikahtr/openvoicedisplay/blob/main/blueprints/automation/openvoicedisplay/nobody_home_display_night.yaml
+  author: OpenVoiceDisplay contributors
+  input:
+    display:
+      name: OpenVoiceDisplay device
+      selector:
+        device:
+          integration: openvoicedisplay
+    people:
+      name: People
+      description: The display goes to night mode when none of them is home.
+      selector:
+        entity:
+          domain: person
+          multiple: true
+
+mode: restart
+
+triggers:
+  - trigger: state
+    entity_id: !input people
+variables:
+  people: !input people
+  nobody_home: "{{ expand(people) | selectattr('state', 'eq', 'home') | list | count == 0 }}"
+actions:
+  - action: openvoicedisplay.set_mode
+    data:
+      device_id: !input display
+      mode: "{{ 'night' if nobody_home else 'normal' }}"

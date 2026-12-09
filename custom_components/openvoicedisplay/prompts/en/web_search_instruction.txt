@@ -1,0 +1,1 @@
+Search the web for the most current, most trustworthy information on the request and summarize it in 1-3 sentences in {language} (for news, the latest state with its date), without an introduction, without links. Prices in {currency}, units: {units}.

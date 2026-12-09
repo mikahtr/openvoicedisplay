@@ -1,0 +1,134 @@
+[
+ [
+  "Wie hoch ist der Eiffelturm?",
+  "Eiffelturm",
+  "Eiffelturm",
+  true
+ ],
+ [
+  "Wie hoch ist der Eiffelturm?",
+  "Eiffelturm",
+  "Gustave Eiffel",
+  false
+ ],
+ [
+  "Wer hat den Eiffelturm gebaut?",
+  "Gustave Eiffel",
+  "Gustave Eiffel",
+  true
+ ],
+ [
+  "Erzähl mir einen Witz.",
+  "Witz",
+  "Skelett",
+  false
+ ],
+ [
+  "Erzähl mir einen Witz über Skelette.",
+  "Witz",
+  "Skelett",
+  true
+ ],
+ [
+  "Wer hat die Mona Lisa gemalt?",
+  "Leonardo da Vinci",
+  "Leonardo da Vinci",
+  true
+ ],
+ [
+  "Und wie hoch ist er?",
+  "Höhe des Eiffelturms",
+  "Eiffelturm",
+  true
+ ],
+ [
+  "Und wie hoch ist er?",
+  "",
+  "Eiffelturm",
+  false
+ ],
+ [
+  "Was ist das größte Tier der Welt?",
+  "Blauwal",
+  "Blauwal",
+  true
+ ],
+ [
+  "Wie mache ich Pfannkuchen?",
+  "Pfannkuchen",
+  "Pfannkuchen",
+  true
+ ],
+ [
+  "Wie mache ich Pfannkuchen?",
+  "Pfannkuchen",
+  "Weizenmehl",
+  false
+ ],
+ [
+  "Erklär mir Inflation.",
+  "Inflation",
+  "Euro-Banknoten",
+  false
+ ],
+ [
+  "Sag mir einen Motivationsspruch.",
+  "Motivationsspruch",
+  "Sonnenaufgang",
+  false
+ ],
+ [
+  "Sag mir ein Zitat von Goethe.",
+  "Zitat",
+  "Johann Wolfgang von Goethe",
+  true
+ ],
+ [
+  "Geschichte der Titanic",
+  "Titanic",
+  "RMS Titanic",
+  true
+ ],
+ [
+  "Wer singt Bohemian Rhapsody?",
+  "Queen",
+  "Queen (Band)",
+  true
+ ],
+ [
+  "Was ist ein Schwarzes Loch?",
+  "Schwarzes Loch",
+  "Schwarzes Loch",
+  true
+ ],
+ [
+  "Wie koche ich Spaghetti Carbonara?",
+  "Carbonara",
+  "Spaghetti alla carbonara",
+  true
+ ],
+ [
+  "Was kostet ein iPhone 16?",
+  "iPhone 16",
+  "iPhone 16",
+  true
+ ],
+ [
+  "Wie viele Einwohner hat Berlin?",
+  "Einwohner Berlins",
+  "Berlin",
+  true
+ ],
+ [
+  "Wie alt wurde Queen Elizabeth?",
+  "96 Jahre",
+  "Elisabeth II.",
+  false
+ ],
+ [
+  "Wie viele Katzen gibt es in Deutschland?",
+  "Katzen in Deutschland",
+  "Hauskatze",
+  false
+ ]
+]

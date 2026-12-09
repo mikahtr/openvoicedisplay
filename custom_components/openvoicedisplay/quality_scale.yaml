@@ -1,0 +1,108 @@
+# Self-assessment against the Home Assistant Integration Quality Scale (2026-11-21).
+# Target: silver. Gold and platinum are listed so open work stays visible.
+# Manifest classification: iot_class cloud_polling (the class core's AI integrations use: cloud
+# services are asked on demand, nothing pushes to OpenVoiceDisplay, "calculated" would deny the cloud calls);
+# integration_type device (the entries users add are devices, one per satellite; the single
+# assistant entry has a service-type device, HA allows one type per integration).
+rules:
+  # Bronze
+  action-setup: done
+  appropriate-polling:
+    status: exempt
+    comment: No coordinator and no scan interval. State comes from Home Assistant's own state events; cloud services (AI, search, geocoding) are called only when a request needs them, so the class is cloud_polling without a poll.
+  brands:
+    status: done
+    comment: Icon and logo (with dark logo and @2x versions) ship in the integration's brand/ folder.
+  common-modules:
+    status: done
+    comment: Shared entity base in entity.py; no coordinator because nothing is polled on an interval.
+  config-flow-test-coverage: done
+  config-flow: done
+  dependency-transparency: done
+  docs-actions: done
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  docs-triggers:
+    status: exempt
+    comment: The integration offers events and services, no device triggers or conditions.
+  docs-conditions:
+    status: exempt
+    comment: The integration offers events and services, no device triggers or conditions.
+  entity-event-setup: done
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure:
+    status: exempt
+    comment: The satellite step connects to nothing; the LLM API check of the assistant entry has its own step.
+  test-before-setup:
+    status: exempt
+    comment: A missing linked entity becomes a repair issue and the entry still loads; there is no connection to test.
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable: done
+  integration-owner: done
+  log-when-unavailable: done
+  parallel-updates: done
+  reauthentication-flow:
+    status: todo
+    comment: API keys are options, not entry data. A rejected key (401) fails the call and is logged; there is no repair issue or reauth step yet.
+  test-coverage: done
+
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery-update-info:
+    status: exempt
+    comment: Satellites are found inside Home Assistant (assist_satellite entities), there is no network address to update.
+  discovery: done
+  docs-data-update:
+    status: todo
+    comment: README does not yet say that all state is pushed or event driven.
+  docs-examples:
+    status: todo
+    comment: Reminders and night mode are described, a set of automation examples is missing.
+  docs-known-limitations:
+    status: todo
+    comment: Limits are spread over README sections; no single list.
+  docs-supported-devices: done
+  docs-supported-functions: done
+  docs-troubleshooting:
+    status: todo
+    comment: No troubleshooting section yet.
+  docs-use-cases:
+    status: todo
+    comment: README says what it is, not yet use cases.
+  dynamic-devices: done
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default:
+    status: todo
+    comment: Only the last-answer and evening-done sensors are disabled by default; the other diagnostic entities were not audited.
+  entity-translations: done
+  exception-translations: done
+  icon-translations:
+    status: todo
+    comment: Icons are set in code with _attr_icon; an icons.json is missing.
+  reconfiguration-flow:
+    status: todo
+    comment: A satellite's links change through the options flow, not through a reconfigure step.
+  repair-issues: done
+  stale-devices:
+    status: exempt
+    comment: Every device belongs to one config entry and goes away with it.
+
+  # Platinum
+  async-dependency:
+    status: todo
+    comment: genai-prices and numpy are synchronous libraries; calls run in the executor but were not audited.
+  inject-websession: done
+  strict-typing:
+    status: todo
+    comment: mypy passes in CI with check_untyped_defs but not in strict mode, and there is no py.typed.

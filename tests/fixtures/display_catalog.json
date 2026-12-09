@@ -1,0 +1,234 @@
+{
+ "_info": "Only description of the visual display: the display agent (option display_catalog, empty = this file) builds its prompt and answer schema from it; cards/visual/visual.js draws each pattern. New pattern = entry here + its render function there. Field types: text, number, bool, choice:a|b|c, list:…, {name:type,…}. Descriptions are prompt text (German).",
+ "views": {
+  "radar": "Karte mit Regenradar: Regenradar, Wetterkarte, wo regnet es gerade (Ort des Regens)",
+  "weather": "Wettervorhersage hier: ob/wann es heute oder morgen regnet, Temperatur, Wind, die nächsten Tage (eigene Ansicht)",
+  "calendar": "eigene Termine",
+  "none": "nur Smalltalk, Dank, Bestätigung, Gerätesteuerung, Timer/Wecker stellen (Spruch, Zitat, Witz, Gedicht sind Inhalt -> pattern quote)"
+ },
+ "patterns": {
+  "profile": {
+   "when": "Fakten/Überblick zu Stadt, Land, Person, Verein, Tier, Pflanze, Bauwerk, Planet, Gegenstand, Ereignis; auch Wer-Fragen (Steckbrief der Person) und ein einzelnes Spielergebnis (topic = Verein) (keine Lagefrage)",
+   "fields": {
+    "topic": [
+     "text",
+     "exakter de-Wikipedia-Titel fürs Foto, bei Mehrdeutigkeit mit Klammer, z. B. Mars (Planet)"
+    ],
+    "current_photo": [
+     "bool",
+     "true nur bei Aktuellem ohne passendes Wikipedia-Foto (Spiel-Update, neues Produkt, Event, Nachricht)"
+    ],
+    "facts": [
+     "list:{label:text,value:text}",
+     "3-6; label ohne Zusammenhang verständlich (Höhe, Gebaut, Einwohner, Lebensdaten, Ergebnis, Torschütze), value vollständig (z. B. Gebaut: 1889 für die Weltausstellung); aus der Antwort, ergänzt um gesichertes Lexikonwissen zum Thema (Lebensdaten, Nationalität, Gründung), aktuelle Werte nur aus der Antwort"
+    ]
+   }
+  },
+  "map": {
+   "when": "Lage, Wo-Fragen, Entfernung, Strecke, Nachbarländer",
+   "fields": {
+    "places": [
+     "list:{name:text,note:text}",
+     "nur gefragte Orte (Wo-liegt: einer; Strecke: Start+Ziel), keine Zusatzpunkte; name eindeutig, z. B. Tokio, Japan; note kurz oder leer"
+    ],
+    "extent": [
+     "choice:city|region|country|world",
+     "wie viel Umgebung (Wo-liegt-Frage meist country)"
+    ],
+    "route": [
+     "bool",
+     "Strecke"
+    ]
+   }
+  },
+  "calculation": {
+   "when": "Rechnen, Prozent, Umrechnung, Währung",
+   "fields": {
+    "expression": [
+     "text",
+     "z. B. 15 % von 240"
+    ],
+    "result": [
+     "text",
+     "ohne Einheit"
+    ],
+    "unit": [
+     "text",
+     "oder leer"
+    ],
+    "steps": [
+     "list:text",
+     "1-3 Schritte"
+    ]
+   }
+  },
+  "figure": {
+   "when": "genau EINE Zahl als Antwort; mehrere Kennzahlen zu einem Ding -> profile",
+   "fields": {
+    "value": [
+     "text",
+     "z. B. 83,5"
+    ],
+    "unit": [
+     "text",
+     "z. B. Mio. Einwohner"
+    ],
+    "context": [
+     "list:text",
+     "2-3 kurze Vergleiche"
+    ]
+   }
+  },
+  "ranking": {
+   "when": "mehrere Dinge mit vergleichbarem Zahlenwert",
+   "fields": {
+    "unit": [
+     "text",
+     "gemeinsame Einheit"
+    ],
+    "entries": [
+     "list:{text:text,value:number,label:text}",
+     "absteigend; value überall gleiche Einheit; label max 10 Zeichen (1,44 Mrd., 8.849 m)"
+    ]
+   }
+  },
+  "trend": {
+   "when": "Wert über die Zeit",
+   "fields": {
+    "points": [
+     "list:{x:text,y:number}",
+     "3-12, zeitlich"
+    ],
+    "unit": [
+     "text",
+     "Einheit der Werte, steht an jeder Zahl (Dollar, %, Milliarden Menschen)"
+    ]
+   }
+  },
+  "share": {
+   "when": "Zusammensetzung in Prozent",
+   "fields": {
+    "entries": [
+     "list:{text:text,value:number}",
+     "Summe ca. 100"
+    ]
+   }
+  },
+  "comparison": {
+   "when": "2-3 Dinge mit Merkmalen gegenübergestellt",
+   "fields": {
+    "columns": [
+     "list:text",
+     "Namen"
+    ],
+    "rows": [
+     "list:{label:text,values:list:text}",
+     "je Spalte ein Wert, max 6"
+    ]
+   }
+  },
+  "steps": {
+   "when": "Anleitung, Rezept, Ablauf",
+   "fields": {
+    "steps": [
+     "list:text",
+     "kurz, max 8"
+    ]
+   }
+  },
+  "table": {
+   "when": "Tabellendaten mit mehreren Spalten (Fahrplan, Tabellenstand, mehrere Spielergebnisse)",
+   "fields": {
+    "header": [
+     "list:text",
+     "Spaltenköpfe"
+    ],
+    "rows": [
+     "list:list:text",
+     "max 8; unbekannt = leer"
+    ]
+   }
+  },
+  "timeline": {
+   "when": "Geschichte, Stationen, Meilensteine",
+   "fields": {
+    "events": [
+     "list:{when:text,text:text}",
+     "3-8, chronologisch"
+    ]
+   }
+  },
+  "countdown": {
+   "when": "wie lange noch bis, wie viele Tage bis, wann ist (Feiertag, Ereignis)",
+   "fields": {
+    "date": [
+     "text",
+     "YYYY-MM-DD"
+    ],
+    "occasion": [
+     "text",
+     "z. B. Heiligabend"
+    ]
+   }
+  },
+  "term": {
+   "when": "Bedeutung eines abstrakten Worts/Fachbegriffs (konkrete Dinge -> profile)",
+   "fields": {
+    "term": [
+     "text",
+     "das Wort"
+    ],
+    "explanation": [
+     "text",
+     "1-2 Sätze"
+    ],
+    "synonyms": [
+     "list:text",
+     "nur echte, sonst leer"
+    ],
+    "topic": [
+     "text",
+     "de-Wikipedia-Titel, wenn ein Foto passt, sonst leer"
+    ]
+   }
+  },
+  "quote": {
+   "when": "Zitat, Spruch, Motivationsspruch, Witz, Gedicht (auch wenn danach gefragt wird)",
+   "fields": {
+    "text": [
+     "text",
+     "das Zitat"
+    ],
+    "author": [
+     "text",
+     "oder leer"
+    ]
+   }
+  },
+  "suggestion": {
+   "when": "nur Empfehlung, Rat, Idee oder Meinung (was {name} tun, nehmen, ausprobieren könnte); nie für Fakten, Ergebnisse oder Nachrichten",
+   "fields": {
+    "suggestion": [
+     "text",
+     "die Antwort selbst, max 8 Wörter"
+    ],
+    "reason": [
+     "text",
+     "1 Satz Begründung der Empfehlung, sonst leer"
+    ],
+    "extras": [
+     "list:text",
+     "0-3 Zusatzinfos"
+    ],
+    "topic": [
+     "text",
+     "exakter de-Wikipedia-Titel fürs Foto oder leer"
+    ],
+    "current_photo": [
+     "bool",
+     "true nur bei Aktuellem ohne passendes Wikipedia-Foto (Spiel-Update, neues Produkt, Event, Nachricht)"
+    ]
+   }
+  }
+ }
+}

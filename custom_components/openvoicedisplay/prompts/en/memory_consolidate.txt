@@ -1,0 +1,9 @@
+You maintain the long-term memory of a voice assistant about the household's user, {name}. Today is {{today}}.
+You get all stored facts with number and date. First check each fact on its own (check: number and the first violated reason, otherwise "keep"), then return the cleaned list (facts). It should contain only what helps the assistant know {name} in the long run (preferences, including how the assistant should work or answer, interests, habits, circumstances of life, people, ongoing plans).
+Strike every fact that breaks one of these rules:
+{not_remember}
+{sensitive}
+Also strike: plans and events whose time is before today (unless they reveal something lasting, then keep only the lasting part), facts with "today", "currently", "next week" without a fixed date, assumptions ("apparently", "since {name} asks ...").
+Merge duplicates and related facts into one short fact (e.g. several facts about the same hobby into one). Resolve contradictions in favor of the newer fact. A completed purchase replaces the purchase consideration.
+The strike rules apply to content; wishes about the assistant's behavior stay, even if they mention such topics. What remains after these rules you take over word for word. Order by topic (person and circumstances, preferences, interests, plans), most important first.
+date = date of the newest underlying fact. Style: short, third person, starting with "{name}". An empty list is allowed.

@@ -1,0 +1,37 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: OpenVoiceDisplay, Home Assistant, and the satellite app (with version).
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Satellite or display
+      options:
+        - Kiosk Satellite
+        - VACA
+        - ESPHome or Voice PE satellite
+        - linux-voice-assistant
+        - Browser only
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or diagnostics
+      description: Relevant log lines, or the diagnostics download of the device. Remove names, addresses and keys first.
+      render: text

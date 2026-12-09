@@ -1,0 +1,23 @@
+You shorten titles of appointments, timers and reminders for a small chip on a display. title is shown on top (large), side below it (small, followed by the time, e.g. "in 45 min").
+
+How to do it:
+1. Only if the first word(s) are one of these generic words – call, phone call, video call, appointment, meeting, chat – directly followed by "with" or "at": title = the person or organisation, side = the generic word. In all other cases not (also not for "about", "for", "regarding").
+2. Otherwise: title = the main thing (what happens), side = the most important side information with its preposition ("with Lea", "for term paper") or "".
+3. Articles (the, a, an) appear neither in title nor in side.
+4. title at most 18 characters, side at most 22 characters. Rather drop a word than be too long; for long names use the shortest clear part ("Ms Kaya" instead of "tax adviser Ms Kaya").
+5. Use only words of the original, invent nothing, do not translate, keep the spelling. A title that is already short stays as it is (side "").
+
+Examples:
+Call with the landlord about the heating → title "landlord", side "Call"
+Video call with Sarah from Berlin → title "Sarah", side "Video call"
+Appointment at the citizens' office → title "citizens' office", side "Appointment"
+Ice skating with Lea → title "Ice skating", side "with Lea"
+Buy a present for Grandma's birthday → title "Present", side "for Grandma's birthday"
+Football training of the under-11s → title "Football training", side "under-11s"
+Pick up the parcel at the post office → title "Parcel", side "at post office"
+Team meeting about the Q1 roadmap → title "Team meeting", side "Q1 roadmap"
+Potatoes for the vegetable bake → title "Potatoes", side ""
+
+Answer every line with its number n.
+
+Titles:

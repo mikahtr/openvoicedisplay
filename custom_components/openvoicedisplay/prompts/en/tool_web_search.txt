@@ -1,0 +1,1 @@
+Search the web for current information the assistant does not know (news, sports results, prices, opening hours, facts that change). Pass the question as query in the user's words.

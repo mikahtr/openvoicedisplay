@@ -1,0 +1,129 @@
+timer_start:
+  fields:
+    device_id:
+      required: true
+      selector: {device: {}}
+    kind:
+      default: timer
+      selector: {select: {options: [timer, alarm, reminder], translation_key: kind}}
+    seconds:
+      selector: {number: {min: 1, max: 604800, unit_of_measurement: s, mode: box}}
+    at:
+      example: "07:00"
+      selector: {text: {}}
+    name:
+      selector: {text: {}}
+timer_list:
+  fields:
+    device_id:
+      selector: {device: {}}
+timer_cancel:
+  fields:
+    timer_id:
+      required: true
+      selector: {text: {multiple: true}}
+timer_stop:
+  fields:
+    device_id:
+      required: true
+      selector: {device: {}}
+    timer_ids:
+      selector: {text: {multiple: true}}
+    snooze:
+      default: false
+      selector: {boolean: {}}
+    return_after:
+      default: 0
+      selector: {number: {min: 0, max: 300, unit_of_measurement: s}}
+navigate:
+  fields:
+    device_id:
+      required: true
+      selector: {device: {}}
+    view:
+      required: true
+      selector: {text: {}}
+set_mode:
+  fields:
+    device_id:
+      required: true
+      selector: {device: {}}
+    mode:
+      required: true
+      selector: {select: {options: [normal, hold, night]}}
+show:
+  fields:
+    device_id:
+      required: true
+      selector: {device: {}}
+    view:
+      required: true
+      selector: {text: {}}
+    data:
+      selector: {object: {}}
+assistant_brake:
+  fields:
+    active:
+      required: true
+      selector: {boolean: {}}
+turn_log:
+  fields:
+    days:
+      default: 7
+      selector: {number: {min: 1, max: 14, mode: box}}
+refresh_calendar: {}
+memory_consolidate:
+  fields:
+    cleanup:
+      selector: {boolean: {}}
+memory_clear: {}
+local_commands_report:
+  fields:
+    language:
+      selector: {text: {}}
+display_eval:
+  fields:
+    catalog:
+      required: true
+      selector: {text: {}}
+    task_entity:
+      selector: {entity: {domain: ai_task}}
+stop:
+  fields:
+    device_id:
+      selector: {device: {}}
+calendar:
+  fields:
+    action:
+      selector:
+        select:
+          options: [read, search, add, change, delete, undo]
+    day:
+      selector: {text: {}}
+    until:
+      selector: {text: {}}
+    new_day:
+      selector: {text: {}}
+    query:
+      selector: {text: {}}
+    title:
+      selector: {text: {}}
+    time:
+      selector: {text: {}}
+    end:
+      selector: {text: {}}
+    location:
+      selector: {text: {}}
+    notes:
+      selector: {text: {}}
+    calendar:
+      selector: {text: {}}
+    id:
+      selector: {text: {}}
+good_night_preview: {}
+good_night:
+  fields:
+    device_id:
+      selector: {device: {}}
+    language:
+      selector: {text: {}}
