@@ -1,0 +1,224 @@
+{
+ "_info": "Only description of the visual display, in English: the display agent (option display_catalog, empty = prompts/<language>/display_catalog.json) builds its prompt and answer schema from it; cards/visual/visual.js draws each pattern. New pattern = entry in every language file + its render function there. `fields`: answer fields next to title/subtitle, for every pattern (photo). Field types: text, number, bool, choice:a|b|c, list:…, {name:type,…}. Descriptions are prompt text. Placeholders: {name} (the user), {wiki_language} (Wikipedia language code of the display).",
+ "views": {
+  "radar": "map with rain radar: rain radar, weather map, where it is raining right now (location of the rain)",
+  "weather": "weather forecast here: whether/when it rains today or tomorrow, temperature, wind, the next days (own view)",
+  "calendar": "own appointments",
+  "none": "only small talk, thanks, confirmation, device control, information about the own home (device states), setting timers/alarms (saying, quote, joke, poem are content -> pattern quote)"
+ },
+ "fields": {
+  "photo": [
+   "text",
+   "exact Wikipedia article title ({wiki_language}-language Wikipedia) whose photo makes the content more vivid (a concrete thing, place, person, animal, building, work, product; for a quote, its author), with a parenthetical if ambiguous, e.g. Mars (planet); otherwise empty"
+  ],
+  "current_photo": [
+   "bool",
+   "true only for current events without a fitting Wikipedia photo (game update, new product, event, news)"
+  ]
+ },
+ "patterns": {
+  "profile": {
+   "when": "facts/overview about a city, country, person, club, animal, plant, building, planet, object, event; also who-questions (profile of the person) and a single game result (photo = club) (not location questions)",
+   "fields": {
+    "facts": [
+     "list:{label:text,value:text}",
+     "3-6; label understandable on its own (Height, Built, Population, Life dates, Result, Goal scorer), value complete (e.g. Built: 1889 for the World's Fair); from the answer, supplemented by well-established encyclopedic knowledge on the topic (life dates, nationality, founding), current values only from the answer"
+    ]
+   }
+  },
+  "map": {
+   "when": "location, where-questions, distance, route, neighboring countries",
+   "fields": {
+    "places": [
+     "list:{name:text,note:text}",
+     "only the places asked about (where-is: one; route: start+destination), no extra points; name unambiguous, e.g. Tokyo, Japan; note short or empty"
+    ],
+    "extent": [
+     "choice:city|region|country|world",
+     "how much surroundings (where-is question usually country)"
+    ],
+    "route": [
+     "bool",
+     "route"
+    ]
+   }
+  },
+  "calculation": {
+   "when": "calculating, percentages, conversion, currency",
+   "fields": {
+    "expression": [
+     "text",
+     "e.g. 15 % of 240"
+    ],
+    "result": [
+     "text",
+     "without unit"
+    ],
+    "unit": [
+     "text",
+     "or empty"
+    ],
+    "steps": [
+     "list:text",
+     "1-3 steps"
+    ]
+   }
+  },
+  "figure": {
+   "when": "exactly ONE number (or one range) as the answer; several key figures about one thing -> profile",
+   "fields": {
+    "value": [
+     "text",
+     "e.g. 83.5; a range as 1.06–1.08"
+    ],
+    "unit": [
+     "text",
+     "e.g. million inhabitants"
+    ],
+    "context": [
+     "list:text",
+     "2-3 short comparisons"
+    ]
+   }
+  },
+  "ranking": {
+   "when": "several things with a comparable numeric value",
+   "fields": {
+    "unit": [
+     "text",
+     "common unit"
+    ],
+    "entries": [
+     "list:{text:text,value:number,label:text}",
+     "descending; value in the same unit throughout; label max 10 characters (1.44 bn, 8,849 m)"
+    ]
+   }
+  },
+  "trend": {
+   "when": "value over time",
+   "fields": {
+    "points": [
+     "list:{x:text,y:number}",
+     "3-12, chronological"
+    ],
+    "unit": [
+     "text",
+     "unit of the values, shown at every number (currency, %, billion people)"
+    ]
+   }
+  },
+  "share": {
+   "when": "composition in percent",
+   "fields": {
+    "entries": [
+     "list:{text:text,value:number}",
+     "sum approx. 100"
+    ]
+   }
+  },
+  "comparison": {
+   "when": "2-3 things compared by their features",
+   "fields": {
+    "columns": [
+     "list:text",
+     "names"
+    ],
+    "rows": [
+     "list:{label:text,values:list:text}",
+     "one value per column, max 6"
+    ]
+   }
+  },
+  "steps": {
+   "when": "instructions, recipe, procedure",
+   "fields": {
+    "steps": [
+     "list:text",
+     "short, max 8"
+    ]
+   }
+  },
+  "table": {
+   "when": "tabular data with several columns (timetable, league table, several game results)",
+   "fields": {
+    "header": [
+     "list:text",
+     "column headers"
+    ],
+    "rows": [
+     "list:list:text",
+     "max 8; unknown = empty"
+    ]
+   }
+  },
+  "timeline": {
+   "when": "history, stages, milestones",
+   "fields": {
+    "events": [
+     "list:{when:text,text:text}",
+     "3-8, chronological"
+    ]
+   }
+  },
+  "countdown": {
+   "when": "how long until, how many days until, when is (holiday, event)",
+   "fields": {
+    "date": [
+     "text",
+     "YYYY-MM-DD"
+    ],
+    "occasion": [
+     "text",
+     "e.g. Christmas Eve"
+    ]
+   }
+  },
+  "term": {
+   "when": "meaning of an abstract word/technical term (concrete things -> profile)",
+   "fields": {
+    "term": [
+     "text",
+     "the word"
+    ],
+    "explanation": [
+     "text",
+     "1-2 sentences"
+    ],
+    "synonyms": [
+     "list:text",
+     "only real ones, otherwise empty"
+    ]
+   }
+  },
+  "quote": {
+   "when": "quote, saying, motivational quote, joke, poem (also when asked for)",
+   "fields": {
+    "text": [
+     "text",
+     "the quote"
+    ],
+    "author": [
+     "text",
+     "or empty"
+    ]
+   }
+  },
+  "suggestion": {
+   "when": "only recommendation, advice, idea or opinion (what {name} could do, take, try); never for facts, results or news",
+   "fields": {
+    "suggestion": [
+     "text",
+     "the answer itself, max 8 words"
+    ],
+    "reason": [
+     "text",
+     "1 sentence of reasoning for the recommendation, otherwise empty"
+    ],
+    "extras": [
+     "list:text",
+     "0-3 extra pieces of information"
+    ]
+   }
+  }
+ }
+}

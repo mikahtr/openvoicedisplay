@@ -1,0 +1,45 @@
+[project]
+name = "openvoicedisplay"
+version = "0.46.0"
+license = "AGPL-3.0-only"
+requires-python = ">=3.14.2"
+
+[dependency-groups]
+dev = [
+  "pytest-homeassistant-custom-component==0.13.375",  # pins homeassistant==2026.10.4 (the Home Assistant version the tests run on)
+  "home-assistant-frontend==20260826.7",  # same as HA 2026.9.3, needed by panel tests
+  "hassil==3.12.1",
+  "home-assistant-intents==2026.8.28",
+  "gazetteer-matcher==1.1.0",  # conversation component (HA 2026.9.3)
+  "ruff",
+  "mypy",
+  "openai==2.45.0",
+  "caldav==2.1.0",
+  "icalendar==6.3.1",
+  "mutagen==1.48.1",
+  "pymicro-vad==1.0.1",
+  "pyspeex-noise==1.0.2",
+  "ha-ffmpeg==3.2.2",
+  "onnx==1.23.2",  # reference evaluator for the numpy ONNX runtime tests
+  "transformers==5.20.1",  # WhisperFeatureExtractor reference
+  "PyTurboJPEG==1.8.3",  # camera, imported by ai_task (HA 2026.10.4)
+  "genai-prices==0.1.13",  # price data of the costs module (manifest requirement)
+  "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.14"
+ignore_missing_imports = true
+check_untyped_defs = true

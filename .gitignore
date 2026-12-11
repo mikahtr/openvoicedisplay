@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.DS_Store
+.superpowers/
+.impeccable/
+.claude/
+node_modules/
+tools/rig/out/
+scripts/export_markers.local

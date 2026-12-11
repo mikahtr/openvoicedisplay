@@ -1,0 +1,1322 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "OpenVoiceDisplay einrichten",
+        "description": "Welcher Konversationsagent soll Fragen beantworten? Das geht auch später.",
+        "data": {
+          "main_agent": "Konversationsagent"
+        },
+        "data_description": {
+          "main_agent": "Die KI, die Fragen beantwortet, z. B. OpenAI oder Gemini."
+        }
+      },
+      "api_check": {
+        "title": "KI verbinden",
+        "description": "{agent} nutzt OpenVoiceDisplay noch nicht. Öffne die Einstellungen von {agent} in Home Assistant und hake unter „KI-Tools“ „OpenVoiceDisplay“ an.",
+        "menu_options": {
+          "api_check": "Erneut prüfen",
+          "summary": "Trotzdem weiter"
+        }
+      },
+      "summary": {
+        "title": "Übernommene Werte",
+        "description": "Das übernimmt OpenVoiceDisplay aus Home Assistant. Ändern geht unter Einstellungen → Allgemein.\n\nName: {user_name}\nSprache: {language}\nWetter: {weather}"
+      },
+      "satellite": {
+        "title": "Satellit hinzufügen",
+        "data": {
+          "satellite": "Assist-Satellit"
+        },
+        "data_description": {
+          "satellite": "Sein Raum bekommt ein OpenVoiceDisplay-Gerät."
+        }
+      },
+      "confirm": {
+        "title": "Neues Gerät: {name}",
+        "description": "Satellit „{name}“ (Bereich: {area}) als OpenVoiceDisplay-Gerät hinzufügen?"
+      },
+      "confirm_no_area": {
+        "title": "Neues Gerät: {name}",
+        "description": "Satellit „{name}“ als OpenVoiceDisplay-Gerät hinzufügen?"
+      },
+      "user_no_agent": {
+        "title": "OpenVoiceDisplay einrichten",
+        "description": "Welcher Konversationsagent soll Fragen beantworten? Das geht auch später.\n\nNoch keiner vorhanden. Füge z. B. OpenAI oder Google unter Einstellungen → Geräte & Dienste hinzu.",
+        "data": {
+          "main_agent": "Konversationsagent"
+        },
+        "data_description": {
+          "main_agent": "Die KI, die Fragen beantwortet, z. B. OpenAI oder Gemini."
+        }
+      }
+    },
+    "error": {
+      "no_device": "Dieser Satellit hat kein Gerät in Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Dieser Satellit ist schon eingerichtet.",
+      "no_device": "Dieser Satellit hat kein Gerät in Home Assistant.",
+      "no_satellite": "Es wurde kein Assist-Satellit gefunden, der nicht schon ein OpenVoiceDisplay-Gerät ist. Füge zuerst einen über seine eigene Integration hinzu, z. B. eine Android-Satelliten-App oder Home Assistant Voice PE (ESPHome). Anleitung: {devices_url}"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "OpenVoiceDisplay-Einstellungen",
+        "description": "Übersichtlicher im [OpenVoiceDisplay-Panel](/openvoicedisplay#settings).",
+        "menu_options": {
+          "search": "Suchen",
+          "general": "Allgemein",
+          "assistant": "Assistent & KI",
+          "voice": "Spracherkennung",
+          "devices": "Geräte",
+          "modules": "Funktionen",
+          "advanced": "Erweitert"
+        },
+        "menu_option_descriptions": {
+          "search": "Einstellung per Stichwort finden, z. B. „Wecker“.",
+          "general": "Dein Name, Ort, Uhr-Anzeige, Expertenmodus.",
+          "assistant": "Welche KI antwortet, was sie darf, Kosten und Tageslimit.",
+          "voice": "Wie Sprache erkannt wird und wann dein Satz zu Ende ist.",
+          "devices": "Wake Word (das Weck-Wort) und Wake-Ton für alle Geräte.",
+          "modules": "Gedächtnis, Musik, Websuche, Wetter, Kalender … einzeln ein- oder ausschalten.",
+          "advanced": "Feineinstellungen: Ansichten, Preise, Ersatz-KI (nur im Expertenmodus)."
+        }
+      },
+      "device": {
+        "title": "Einstellungen des Geräts",
+        "description": "Gilt nur für {device}. Einstellungen, die das Gerät selbst anbietet, etwa Lautstärke oder Wake Word, findest du auf seiner Geräteseite in Home Assistant.",
+        "sections": {
+          "alarm_display": {
+            "name": "Wecker-Anzeige",
+            "description": "Was der Bildschirm zeigt, wenn der Wecker klingelt.",
+            "data": {
+              "alarm_view": "Anzeige beim Wecker",
+              "alarm_return_seconds": "Zurück zur normalen Anzeige nach"
+            },
+            "data_description": {
+              "alarm_view": "Was der Bildschirm beim Vorwarnen und Klingeln zeigt. Standard: Wecker.",
+              "alarm_return_seconds": "Wie lange der Bildschirm nach dem Klingeln noch die Wecker-Anzeige zeigt, in Sekunden. Standard: 10."
+            }
+          },
+          "local": {
+            "name": "Befehle ohne KI",
+            "description": "Einfache Befehle, die OpenVoiceDisplay selbst erledigt, z. B. Licht schalten.",
+            "data": {
+              "local_answer_view": "Anzeige für Textantworten",
+              "list_view": "Anzeige für Listen"
+            },
+            "data_description": {
+              "local_answer_view": "Was der Bildschirm bei kurzen Textantworten zeigt. Standard: Information.",
+              "list_view": "Was der Bildschirm bei Einkaufs- und Aufgabenlisten zeigt. Standard: Liste."
+            }
+          },
+          "night": {
+            "name": "Nachtmodus",
+            "description": "Nachts schaltet OpenVoiceDisplay das Licht im Raum aus und dimmt den Bildschirm.",
+            "data": {
+              "night_start": "Nacht frühestens ab",
+              "night_end": "Nacht spätestens bis",
+              "night_lux": "Dunkel bis (Lux)",
+              "day_lux": "Hell ab (Lux)",
+              "day_minutes": "Hell mindestens (Minuten)"
+            },
+            "data_description": {
+              "night_lux": "Helligkeit des Raums (Lux ist das Maß für Licht): bis dahin gilt es als dunkel. Standard: 2,5.",
+              "day_lux": "Ab dieser Helligkeit gilt es wieder als Tag. Standard: 2,5.",
+              "day_minutes": "So viele Minuten muss es durchgehend hell sein, bevor die Nacht endet. Standard: 5.",
+              "night_start": "Uhrzeit; vorher wird es nie Nacht. Standard: 22:00.",
+              "night_end": "Uhrzeit; spätestens dann ist die Nacht vorbei. Standard: 6:00."
+            }
+          },
+          "auto_brightness": {
+            "name": "Automatische Helligkeit",
+            "description": "Der Bildschirm wird heller oder dunkler, je nach Licht im Raum.",
+            "data": {
+              "brightness_factor": "Empfindlichkeit",
+              "brightness_offset": "Grundhelligkeit",
+              "brightness_min": "Mindesthelligkeit",
+              "brightness_max": "Höchsthelligkeit",
+              "brightness_tolerance": "Erst nachregeln ab Abweichung",
+              "lux_stable_seconds": "Licht muss gleich bleiben für"
+            },
+            "data_description": {
+              "brightness_factor": "Höher = der Bildschirm wird bei gleichem Licht heller. Standard: 5.",
+              "brightness_offset": "Wird immer zur berechneten Helligkeit dazugerechnet. Standard: -2.",
+              "brightness_tolerance": "Kleine Schwankungen werden ignoriert, damit der Bildschirm nicht flackert. Standard: 4.",
+              "lux_stable_seconds": "So viele Sekunden darf sich das Licht nicht ändern, bevor der Bildschirm nachregelt. Standard: 20."
+            }
+          },
+          "reminders": {
+            "name": "Erinnerungen",
+            "description": "Wann das Gerät Erinnerungen vorliest.",
+            "data": {
+              "presence_entity": "Nur bei Anwesenheit",
+              "reminder_chime": "Ton vor der Ansage",
+              "busy_entities": "Nicht stören bei"
+            },
+            "data_description": {
+              "presence_entity": "Eine Person, z. B. person.anna. Leer: sobald irgendjemand zu Hause ist.",
+              "reminder_chime": "Adresse einer Audiodatei. Leer: der Standardton von Home Assistant.",
+              "busy_entities": "Schalter oder Sensoren, die Ruhe anzeigen, z. B. einer, der meldet, dass ein Film läuft."
+            }
+          },
+          "cards": {
+            "name": "Aussehen",
+            "data": {
+              "background": "Hintergrundbild"
+            },
+            "data_description": {
+              "background": "Adresse eines Bildes, z. B. /local/openvoicedisplay/background.jpg. Leer: der eingebaute Farbverlauf."
+            }
+          },
+          "links": {
+            "name": "Zuordnung (für Experten)",
+            "description": "OpenVoiceDisplay erkennt diese Teile des Geräts selbst. Nur ändern, wenn etwas falsch zugeordnet ist.",
+            "data": {
+              "alarm_entity": "Weckton-Schalter",
+              "media_player": "Mediaplayer",
+              "wake_threshold_entity": "Wake-Word-Schwelle",
+              "alarm_sound": "Ersatz-Weckton",
+              "brightness_entity": "Bildschirmhelligkeit",
+              "mute_entity": "Mikrofon stumm",
+              "music_player": "Musikplayer",
+              "refresh_entity": "Neu-laden-Knopf",
+              "light_sensor": "Lichtsensor",
+              "dnd_entity": "Nicht-stören-Schalter",
+              "auto_brightness_entity": "Helligkeits-Automatik der App"
+            },
+            "data_description": {
+              "alarm_entity": "Eigener Weckton des Geräts.",
+              "alarm_sound": "Audiodatei-Adresse, falls es keinen Weckton-Schalter gibt.",
+              "refresh_entity": "Für Browser, die nicht selbst neu laden.",
+              "light_sensor": "Misst die Helligkeit im Raum.",
+              "auto_brightness_entity": "Geht aus, wenn die Automatik von OpenVoiceDisplay an ist."
+            }
+          }
+        },
+        "data": {
+          "browser_id": "Bildschirm-ID"
+        },
+        "data_description": {
+          "browser_id": "Die ID, die der Bildschirm zeigt, solange er nicht zugeordnet ist. Meist geht das automatisch; leer = kein Bildschirm."
+        }
+      },
+      "general": {
+        "title": "Allgemein",
+        "description": "Ohne Eintrag gilt der Name aus Home Assistant: {user_name}.",
+        "data": {
+          "rain_threshold": "Regen ab",
+          "event_ahead_min": "Termin-Countdown ab",
+          "rain_ahead_h": "Regenhinweis ab",
+          "reminder_ahead_h": "Erinnerung auf der Uhr ab",
+          "user_name": "Dein Name",
+          "search_city": "Dein Ort",
+          "chip_titles": "Infos auf der Uhr",
+          "expert_mode": "Experteneinstellungen anzeigen",
+          "language": "Sprache",
+          "time_format": "Zeitformat",
+          "debug": "Test-Dienste einschalten"
+        },
+        "data_description": {
+          "rain_threshold": "Ab dieser Regenwahrscheinlichkeit in Prozent zeigt OpenVoiceDisplay Regen an. Standard: 30.",
+          "event_ahead_min": "So viele Minuten vor einem Termin zählt die Uhr herunter; vorher zeigt sie die Startzeit. Standard: 180.",
+          "rain_ahead_h": "So viele Stunden vorher warnt die Uhr vor Regen. Standard: 6.",
+          "reminder_ahead_h": "So viele Stunden vorher zeigt die Uhr eine Erinnerung. Standard: 12.",
+          "user_name": "Damit spricht der Assistent dich persönlich an.",
+          "search_city": "Für Websuchen in deiner Nähe, z. B. Köln.",
+          "chip_titles": "Passen die kleinen Infofelder (Chips) für Termine und Erinnerungen nicht alle auf die Uhr: weniger anzeigen oder die KI kürzt die Titel (sie gehen dann an deinen KI-Anbieter).",
+          "expert_mode": "Zeigt zusätzlich Feineinstellungen unter „Erweitert“. Danach die Einstellungen neu öffnen.",
+          "language": "Leer = wie Home Assistant.",
+          "time_format": "Welches Zeitformat die Uhr zeigt.",
+          "debug": "Nur für Entwickler: Die Tests nutzen die bezahlte KI und kosten Geld."
+        }
+      },
+      "assistant": {
+        "title": "Assistent & KI",
+        "data": {
+          "memory_embeddings": "Erinnerungen finden",
+          "memory_ollama_model": "Ollama-Modell",
+          "main_agent": "Haupt-KI",
+          "own_timer_tools": "OpenVoiceDisplay-Funktionen für Wecker und Erinnerung",
+          "llm_warmup": "KI vorwärmen",
+          "turn_log": "Gesprächsprotokoll",
+          "prompt_tail": "Eigene Anweisungen",
+          "scripts": "Erlaubte Skripte",
+          "assistant_tools": "Funktionen des Assistenten",
+          "default_task": "Standard-KI",
+          "memory_task": "KI für Gedächtnis",
+          "display_task": "KI für Anzeige zur Antwort",
+          "chip_task": "KI für Infos auf der Uhr",
+          "search_agent": "Such-KI",
+          "costs": "Kosten begrenzen",
+          "cost_limit": "Tageslimit"
+        },
+        "data_description": {
+          "memory_embeddings": "Welche KI passende Erinnerungen zu einem Thema findet. Ohne KI („Nur Wörter“) findet „Musik“ nicht „Rock“.",
+          "memory_ollama_model": "Name des Modells, mit dem dein Ollama-Server Erinnerungen findet, z. B. nomic-embed-text. [Hier stehen die verfügbaren Embedding-Modelle]({ollama_models_url}); installiere dein Modell auf dem Server mit `ollama pull nomic-embed-text` (mit seinem Namen).",
+          "main_agent": "Die KI, die deine Fragen beantwortet, z. B. OpenAI oder Gemini. Dort muss „OpenVoiceDisplay“ unter „KI-Tools“ angehakt sein.\n\nIm Einsatz: {main_agent_info}\nOpenVoiceDisplay-Funktionen dort eingeschaltet: {api}",
+          "own_timer_tools": "Gibt der KI die Funktionen „alarm“ und „reminder“ (setzen, auflisten, löschen). Ausschalten, wenn schon ein eigenes Skript Wecker und Erinnerungen setzt, damit die KI nicht zwei Sätze sieht.",
+          "llm_warmup": "Die KI wird beim Zuhören kurz angefragt, damit die erste Antwort schneller kommt (etwa 0,0004 Cent). Nur OpenAI.",
+          "turn_log": "Speichert 14 Tage lang, was erkannt und geantwortet wurde, samt Zeiten (nur für Admins, ohne Ton). Ausschalten löscht es.",
+          "prompt_tail": "Zusatz für die KI, z. B. „Sprich mich mit Vornamen an“. Gilt ab dem nächsten Gespräch.",
+          "scripts": "Der Assistent darf diese Skripte starten; Abwählen löscht ihre Einstellungen.",
+          "assistant_tools": "Eine Zeile pro Skript oder Funktion. Beschreibe, wann der Assistent sie nutzen soll, z. B. „Wenn ich Feierabend sage“.",
+          "default_task": "Diese KI übernimmt Zusatzaufgaben wie Gedächtnis und Anzeige, wenn unten keine andere gewählt ist. Leer: die Wahl von Home Assistant.",
+          "memory_task": "Leer: die Standard-KI.\n\nIm Einsatz: {memory_task_info}",
+          "display_task": "Leer: die Standard-KI.\n\nIm Einsatz: {display_task_info}",
+          "chip_task": "Leer: die Standard-KI. Empfohlen: ein kleines, schnelles Modell wie gpt-5.4-mini.\n\nIm Einsatz: {chip_task_info}",
+          "search_agent": "KI mit eigener Websuche, z. B. Gemini mit Google-Suche.\n\nIm Einsatz: {search_agent_info}",
+          "costs": "Aus: Kosten werden nicht gezählt, es gibt kein Limit.",
+          "cost_limit": "Mehr als so viele US-Dollar darf die KI pro Tag nicht kosten. Standard: 1."
+        },
+        "description": "Hier legst du fest, welche KI was erledigt. Unter jeder Auswahl zeigt „Im Einsatz“, welche KI diese Aufgabe gerade wirklich übernimmt."
+      },
+      "voice": {
+        "title": "Spracherkennung",
+        "data": {
+          "speech": "Spracherkennung",
+          "speech_backend": "Wer erkennt die Sprache?",
+          "speech_model": "Erkennungsmodell",
+          "speech_prompt": "Hinweistext",
+          "speech_keywords": "Wichtige Wörter",
+          "speech_start_timeout": "Abbruch bei Stille nach",
+          "smart_turn": "Satzende erkennen",
+          "turn_pause": "Prüfen nach Pause von",
+          "turn_threshold": "Wie sicher „fertig“ sein muss",
+          "speech_max_seconds": "Längster Befehl"
+        },
+        "data_description": {
+          "speech": "Schaltet die eigene Spracherkennung von OpenVoiceDisplay ein. Danach in den Assist-Einstellungen des Satelliten als Spracherkennung auswählen.",
+          "speech_backend": "„Automatisch“ ist meist richtig. OpenAI Streaming ist am schnellsten, braucht aber OpenAI in Home Assistant.",
+          "speech_model": "Name des OpenAI-Modells für die Erkennung.",
+          "speech_prompt": "Kurzer Text, der der Erkennung hilft, z. B. Namen aus deinem Haushalt.",
+          "speech_keywords": "Orte und Namen, die oft vorkommen und richtig erkannt werden sollen, z. B. Anna.",
+          "speech_start_timeout": "So viele Sekunden wartet OpenVoiceDisplay nach dem Wake Word auf Sprache, dann bricht es still ab. Standard: 4 (0 = so lange wie möglich).",
+          "smart_turn": "OpenVoiceDisplay erkennt am Inhalt, wann du fertig bist, und beendet die Aufnahme sofort. Lädt einmalig 32 MB herunter.",
+          "turn_pause": "Nach dieser Pause in Sekunden prüft OpenVoiceDisplay, ob der Satz fertig ist. Standard: 0,7.",
+          "turn_threshold": "Zahl von 0,5 bis 1. Höher = OpenVoiceDisplay wartet länger, bevor es die Aufnahme beendet. Standard: 0,8.",
+          "speech_max_seconds": "Nach so vielen Sekunden endet die Aufnahme spätestens. Standard: 60."
+        },
+        "description": "Wie gesprochene Sprache in Text umgewandelt wird."
+      },
+      "devices": {
+        "title": "Geräte",
+        "description": "Einstellungen für alle Geräte auf einmal; danach kannst du jedes Gerät einzeln ändern.",
+        "data": {
+          "household_wake_word": "Wake Word",
+          "household_wake_sound": "Wake-Ton"
+        },
+        "data_description": {
+          "household_wake_word": "Das Wort, das den Assistenten aufweckt. Leer: nichts ändert sich; nur Geräte, die es anbieten, wechseln.\n\nNur manche Geräte bieten an: {partial}",
+          "household_wake_sound": "Ton nach dem Wake Word: an, aus oder ein bestimmter Ton, wenn das Gerät Töne hat. Leer: nichts ändert sich."
+        }
+      },
+      "modules": {
+        "title": "Funktionen",
+        "description": "Jede Funktion lässt sich einzeln ein- oder ausschalten.",
+        "menu_options": {
+          "memory": "Gedächtnis",
+          "music": "Musik",
+          "web_search": "Websuche",
+          "good_night": "Gute Nacht",
+          "display_agent": "Anzeige zur Antwort",
+          "local_commands": "Befehle ohne KI",
+          "weather": "Wetter & Vorhersage",
+          "calendars": "Kalender"
+        },
+        "menu_option_descriptions": {
+          "memory": "Der Assistent merkt sich Dinge über dich und nutzt sie später.",
+          "music": "Musik per Sprache steuern, z. B. „Spiel etwas Jazz“.",
+          "web_search": "Der Assistent kann im Internet nachschlagen.",
+          "good_night": "Abends die Termine von morgen, Weckvorschlag und Wecker.",
+          "display_agent": "Zeigt auf dem Bildschirm zur Antwort Wetter, Kalender oder Text.",
+          "local_commands": "Einfache Befehle wie „Regallicht an“ laufen direkt, ohne KI.",
+          "weather": "Woher das Wetter kommt und wie weit die Vorhersage reicht.",
+          "calendars": "Farbe, Anzeige und Schreibrechte je Kalender."
+        }
+      },
+      "memory": {
+        "title": "Gedächtnis",
+        "data": {
+          "memory": "Gedächtnis einschalten",
+          "consolidate_at": "Aufräumen um",
+          "memory_notes": "Eigene Hinweise"
+        },
+        "data_description": {
+          "memory": "Der Assistent merkt sich Dinge für spätere Gespräche, z. B. „Ich mag keinen Fisch“. Braucht eine KI, die in Home Assistant als „KI-Aufgabe“ eingerichtet ist.",
+          "memory_notes": "Was sich der Assistent merken soll oder nie, z. B. „Nie Gesundheitsdaten merken“.",
+          "consolidate_at": "Um diese Uhrzeit ordnet das Gedächtnis seine Notizen. Standard: 3:30."
+        },
+        "description": "Was sich der Assistent über dich merkt.",
+        "sections": {
+          "prompt_texts": {
+            "name": "Anweisungen an die KI",
+            "description": "Die eingebauten Texte, die die KI steuern, für Fortgeschrittene. Leer = Originaltext.",
+            "data": {
+              "prompt_memory_extract": "Anweisung: Fakten merken",
+              "prompt_memory_consolidate": "Anweisung: nächtlich aufräumen",
+              "prompt_memory_not_remember": "Anweisung: nicht merken",
+              "prompt_memory_sensitive": "Anweisung: sensible Daten"
+            },
+            "data_description": {
+              "prompt_memory_extract": "Der eingebaute Text zum Anpassen. Teile in geschweiften Klammern fügt OpenVoiceDisplay selbst ein; bitte stehen lassen.",
+              "prompt_memory_consolidate": "Der eingebaute Text zum Anpassen. Teile in geschweiften Klammern fügt OpenVoiceDisplay selbst ein; bitte stehen lassen.",
+              "prompt_memory_not_remember": "Der eingebaute Text zum Anpassen. Teile in geschweiften Klammern fügt OpenVoiceDisplay selbst ein; bitte stehen lassen.",
+              "prompt_memory_sensitive": "Der eingebaute Text zum Anpassen. Teile in geschweiften Klammern fügt OpenVoiceDisplay selbst ein; bitte stehen lassen."
+            }
+          }
+        }
+      },
+      "music": {
+        "title": "Musik",
+        "data": {
+          "music": "Musiksteuerung einschalten"
+        },
+        "data_description": {
+          "music": "Steuert Musik per Sprache; Music-Assistant-Player findet OpenVoiceDisplay selbst."
+        },
+        "description": "Musik per Sprache."
+      },
+      "web_search": {
+        "title": "Websuche",
+        "data": {
+          "web_search": "Websuche einschalten",
+          "tavily_api_key": "Tavily-Schlüssel",
+          "search_limit": "Tageslimit Websuchen",
+          "search_fallback_agent": "Ersatz-Such-KI",
+          "search_tool": "Foto-Suchfunktion",
+          "search_notes": "Eigene Hinweise"
+        },
+        "data_description": {
+          "web_search": "Der Assistent kann im Internet nachschlagen. Dafür braucht er eine Quelle: eine Such-KI, einen Tavily-Schlüssel oder eine Ersatz-Such-KI.",
+          "tavily_api_key": "Dein Zugangsschlüssel für den Suchdienst Tavily (die Ergebnisse kommen mit Fotos). Einen Schlüssel bekommst du nach der [Anmeldung bei Tavily]({tavily_signup_url}); Tavily hat einen kostenlosen Tarif. Wird nach dem Speichern nicht mehr angezeigt.",
+          "search_limit": "Höchstzahl Suchen pro Tag über OpenAI; danach ruht die Suche bis Mitternacht. Standard: 25.",
+          "search_fallback_agent": "KI, die im Web suchen kann, z. B. OpenAI; springt ein, wenn sonst nichts antwortet.",
+          "search_tool": "Name der Funktion der Such-KI, die aktuelle Fotos liefert.",
+          "search_notes": "Worauf die Suche achten soll, z. B. bevorzugte Quellen."
+        },
+        "description": "Der Assistent sucht im Internet.",
+        "sections": {
+          "prompt_texts": {
+            "name": "Anweisungen an die KI",
+            "description": "Die eingebauten Texte, die die KI steuern, für Fortgeschrittene. Leer = Originaltext.",
+            "data": {
+              "prompt_web_search_instruction": "Anweisung: Websuche"
+            },
+            "data_description": {
+              "prompt_web_search_instruction": "Der eingebaute Text zum Anpassen. Teile in geschweiften Klammern fügt OpenVoiceDisplay selbst ein; bitte stehen lassen."
+            }
+          }
+        }
+      },
+      "good_night": {
+        "title": "Gute Nacht",
+        "data": {
+          "good_night": "Gute-Nacht-Routine einschalten",
+          "no_alarm_after": "Kein Weckvorschlag ab",
+          "wake_earliest": "Früheste Weckzeit",
+          "lead_online": "Vorlauf bei Online-Terminen",
+          "lead_unknown": "Vorlauf bei unbekanntem Ort",
+          "lead_place": "Vorlauf bei Terminen mit Ort",
+          "good_night_lights": "Bei „Gute Nacht“ Licht aus",
+          "lights_from": "Licht aus ab",
+          "lights_until": "Licht aus bis"
+        },
+        "data_description": {
+          "good_night": "Abends nennt der Assistent die Termine von morgen und schlägt eine Weckzeit vor.",
+          "no_alarm_after": "Beginnt der erste Termin später als diese Uhrzeit, gibt es keinen Weckvorschlag. Standard: 13:00.",
+          "wake_earliest": "Der Assistent schlägt nie eine frühere Zeit vor. Standard: 5:00.",
+          "lead_online": "So viele Minuten vor einem Online-Termin willst du fertig sein. Standard: 60.",
+          "lead_unknown": "Minuten Vorlauf, wenn OpenVoiceDisplay den Ort nicht erkennt. Standard: 120.",
+          "lead_place": "Minuten Vorlauf für Anfahrt und Fertigmachen. Standard: 150.",
+          "good_night_lights": "Schaltet das Licht im Raum des Geräts aus.",
+          "lights_from": "Nur ab dieser Uhrzeit; früher bleibt das Licht an. Standard: 21:00.",
+          "lights_until": "Nur bis zu dieser Uhrzeit. Standard: 3:00."
+        },
+        "description": "Abends Termine von morgen, Weckvorschlag und „Gute Nacht“."
+      },
+      "display_agent": {
+        "title": "Anzeige zur Antwort",
+        "data": {
+          "display_agent": "Anzeige zur Antwort einschalten",
+          "display_catalog": "Eigener Muster-Katalog",
+          "display_notes": "Eigene Hinweise",
+          "tool_views": "Anzeige für weitere Funktionen"
+        },
+        "data_description": {
+          "display_agent": "Zeigt zu jeder Antwort das Passende, z. B. bei Wetterfragen die Vorhersage. Braucht eine KI.",
+          "display_catalog": "Datei im Konfigurationsordner mit eigenen Anzeige-Mustern. Leer: der mitgelieferte Katalog.",
+          "display_notes": "Wann welche Ansicht erscheinen soll, z. B. „Bei Musik immer das Cover zeigen“.",
+          "tool_views": "Eine Zeile je Funktion, die nicht bei den Funktionen des Assistenten steht: welche Funktion, bei welchen Aktionen, welche Anzeige."
+        },
+        "description": "Auf dem Bildschirm erscheint zur Antwort passend Wetter, Kalender oder Text.",
+        "sections": {
+          "prompt_texts": {
+            "name": "Anweisungen an die KI",
+            "description": "Die eingebauten Texte, die die KI steuern, für Fortgeschrittene. Leer = Originaltext.",
+            "data": {
+              "prompt_display_agent_intro": "Anweisung: Einleitung",
+              "prompt_display_agent_pattern": "Anweisung: Muster",
+              "prompt_display_agent_outro": "Anweisung: Abschluss"
+            },
+            "data_description": {
+              "prompt_display_agent_intro": "Der eingebaute Text zum Anpassen. Teile in geschweiften Klammern fügt OpenVoiceDisplay selbst ein; bitte stehen lassen.",
+              "prompt_display_agent_pattern": "Der eingebaute Text zum Anpassen. Teile in geschweiften Klammern fügt OpenVoiceDisplay selbst ein; bitte stehen lassen.",
+              "prompt_display_agent_outro": "Der eingebaute Text zum Anpassen. Teile in geschweiften Klammern fügt OpenVoiceDisplay selbst ein; bitte stehen lassen."
+            }
+          }
+        }
+      },
+      "local_commands": {
+        "title": "Befehle ohne KI",
+        "data": {
+          "local_commands": "Befehle ohne KI einschalten"
+        },
+        "data_description": {
+          "local_commands": "Einfache Befehle wie „Regallicht an“ laufen direkt, ohne KI. OpenVoiceDisplay legt dafür eine Datei im Ordner custom_sentences an."
+        },
+        "description": "Befehle ohne KI."
+      },
+      "weather": {
+        "title": "Wetter & Vorhersage",
+        "description": "Ohne Auswahl gilt: {weather_entity}.",
+        "data": {
+          "weather_entity": "Wetterquelle",
+          "hours": "Vorhersage in Stunden",
+          "days": "Vorhersage in Tagen"
+        },
+        "data_description": {
+          "weather_entity": "Leer: das erste Wetter aus Home Assistant.",
+          "hours": "Wie viele Stunden im Voraus. Standard: 48.",
+          "days": "Wie viele Tage im Voraus. Standard: 7."
+        }
+      },
+      "calendars": {
+        "title": "Kalender",
+        "description": "Eine Zeile pro Kalender. Kalender ohne Zeile bekommen automatisch eine Farbe.",
+        "data": {
+          "calendar": "Assistent nutzt Kalender",
+          "calendar_list": "Deine Kalender"
+        },
+        "data_description": {
+          "calendar_list": "Pro Kalender: Farbe, auf dem Bildschirm zeigen, in der Gute-Nacht-Routine nennen, Assistent darf Termine ändern, Standard für neue Termine. Die Reihenfolge gilt auch auf dem Bildschirm.",
+          "calendar": "An: Der Assistent liest Termine aus deinen Home-Assistant-Kalendern vor und trägt neue ein."
+        },
+        "sections": {
+          "display_card": {
+            "name": "Auf dem Bildschirm",
+            "description": "So zeigt die Karte Termine.",
+            "data": {
+              "calendar_days": "Tage im Voraus",
+              "max_events": "Max. Termine",
+              "geocoding": "Orte auf der Karte",
+              "geocoder_url": "Eigener Nominatim-Server"
+            },
+            "data_description": {
+              "calendar_days": "Für so viele Tage zeigt die Karte Termine. Standard: 10.",
+              "max_events": "Mehr Termine zeigt die Karte nicht. Standard: 60.",
+              "geocoding": "Sucht die Orte deiner Termine bei OpenStreetMap, um sie auf einer Karte zu zeigen.",
+              "geocoder_url": "Nominatim ist der Kartendienst von OpenStreetMap. Leer: der öffentliche Server nominatim.openstreetmap.org."
+            }
+          }
+        }
+      },
+      "search": {
+        "title": "Einstellung suchen",
+        "submit": "Suchen",
+        "description": "Ein oder mehrere Wörter, z. B. „Wecker“ oder „Kalender Farbe“.",
+        "data": {
+          "query": "Suchbegriff"
+        }
+      },
+      "search_results": {
+        "title": "Suchergebnis",
+        "description": "Treffer für „{query}“.",
+        "menu_options": {
+          "search": "Neue Suche"
+        }
+      },
+      "advanced": {
+        "title": "Erweitert",
+        "description": "Feineinstellungen für Experten.",
+        "data": {
+          "home_view": "Startansicht",
+          "answer_view": "Ansicht für Textantworten",
+          "views": "Ansichten",
+          "cost_notice": "Hinweis ab (%)",
+          "cost_save": "Sparmodus ab (%)",
+          "cost_stop": "Stopp ab (%)",
+          "prices": "Preistabelle",
+          "price_per_minute": "Erkennung (USD/Minute)",
+          "price_web_search": "Websuche (USD je Suche)",
+          "pipeline": "Assist-Pipeline für Ersatz-KI",
+          "fallback_agent": "Ersatz-KI",
+          "pause_entity": "KI-Extras pausieren"
+        },
+        "data_description": {
+          "home_view": "Die Seite, die ein Bildschirm normalerweise zeigt, z. B. die Uhr. Muss in der Liste „Ansichten“ stehen.",
+          "answer_view": "Was der Bildschirm bei kurzen Textantworten zeigt.",
+          "views": "Seiten, zwischen denen der Bildschirm wechselt. Eine Zeile pro Ansicht: Name und Karte, z. B. builtin:clock. Gleicher Name ersetzt die mitgelieferte.",
+          "cost_notice": "Ab diesem Anteil des Tageslimits zeigt der Kostensensor einen Hinweis. Nichts wird abgeschaltet. Standard: 50.",
+          "cost_save": "Ab diesem Anteil merkt sich der Assistent nichts Neues, und Anzeige zur Antwort und Ersatzsuche pausieren bis Mitternacht. Standard: 75.",
+          "cost_stop": "Ab diesem Anteil antwortet die Ersatz-KI statt der Haupt-KI bis Mitternacht; lokale Befehle gehen weiter. Standard: 100.",
+          "prices": "Was die KI-Modelle kosten: USD je 1 Mio. Tokens (Tokens sind Textstücke). Ohne Cache-Preis gilt der Eingabepreis.",
+          "price_per_minute": "Preis je Minute Audio in USD. Standard: 0,0045.",
+          "price_web_search": "Kommt bei jeder OpenAI-Ersatzsuche zu den Tokens dazu, in USD. Standard: 0,01.",
+          "pipeline": "Die Pipeline (Einstellung eines Sprachassistenten in Home Assistant), die bei erreichtem Limit die Ersatz-KI bekommt. Leer: keine Umstellung.",
+          "fallback_agent": "Antwortet bei erreichtem Limit statt der Haupt-KI, z. B. der eingebaute Home-Assistant-Assistent ohne Cloud-KI.",
+          "pause_entity": "Solange dieser Schalter an ist, nutzen Gedächtnis und Anzeige zur Antwort keine KI. Das spart Kosten."
+        },
+        "sections": {
+          "display_views": {
+            "name": "Anzeige zur Antwort",
+            "description": "Welche Seite für welchen Inhalt erscheint.",
+            "data": {
+              "pattern": "Muster",
+              "radar": "Radar",
+              "weather": "Wetter",
+              "calendar": "Kalender"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "unknown_pipeline": "Diese Pipeline gibt es nicht. Wähle eine aus der Liste.",
+      "home_not_in_views": "Die Startansicht muss in der Liste „Ansichten“ stehen.",
+      "path_outside_config": "Der Pfad muss im Konfigurationsordner liegen.",
+      "invalid_number": "Diese Zahl ist ungültig. Gib eine Zahl ein.",
+      "invalid_url": "Bitte eine Adresse mit http:// oder https:// angeben.",
+      "invalid_tool": "Eine Zeile ist ungültig: Sie braucht Name, Beschreibung und genau ein Skript oder eine Funktion.",
+      "duplicate_tool_name": "Zwei Zeilen haben denselben Namen.",
+      "invalid_views": "Eine Ansicht ist ungültig: Sie braucht einen einmaligen Namen und eine Karte mit type.",
+      "invalid_view_rule": "Jede Zeile braucht Funktion, Aktionen und Ansicht.",
+      "invalid_calendar_row": "Jede Zeile braucht einen Kalender.",
+      "duplicate_calendar": "Ein Kalender steht in zwei Zeilen.",
+      "several_default_calendars": "Nur ein Kalender kann der Standard sein.",
+      "invalid_template": "Die Vorlage ist ungültig. Prüfe die Klammern.",
+      "invalid_prompt": "Ungültiger Text: geschweifte Klammern nur für vorhandene Platzhalter, eine echte Klammer doppelt schreiben.",
+      "cost_levels_order": "Die Stufen müssen aufsteigen: Hinweis, Sparen, Stopp.",
+      "invalid_prices": "Jede Preiszeile braucht Modellnamen und Preise ab 0.",
+      "no_match": "Nichts gefunden. Versuch ein anderes oder kürzeres Wort.",
+      "no_ai_task": "Für einen eingeschalteten Teil fehlt eine KI-Aufgabe. Füge unter Einstellungen → Geräte & Dienste einen KI-Anbieter hinzu (z. B. OpenAI) oder wähle hier eine.",
+      "needs_openai": "Dafür braucht es die OpenAI-Integration. Füge sie unter Einstellungen → Geräte & Dienste hinzu.",
+      "needs_search_source": "Die Websuche hat noch keine Quelle: Wähle eine Such-KI oder trage einen Tavily-Schlüssel ein.",
+      "needs_speech": "Das Satzende-Erkennen braucht die Spracherkennung von OpenVoiceDisplay. Schalte sie zuerst ein.",
+      "no_speech_backend": "Home Assistant hat keine Spracherkennung, die OpenVoiceDisplay nutzen kann. Füge z. B. Whisper hinzu oder wähle OpenAI Streaming."
+    }
+  },
+  "exceptions": {
+    "unknown_device": {
+      "message": "Gerät {device_id} ist in OpenVoiceDisplay nicht eingerichtet."
+    },
+    "invalid_time": {
+      "message": "Ungültige Zeit: {error}"
+    },
+    "no_timer_support": {
+      "message": "Gerät {device_id} kann keine Timer starten: Home Assistant hat dafür keinen Timer-Handler."
+    },
+    "no_display": {
+      "message": "Gerät {device_id} hat kein Display."
+    },
+    "invalid_url": {
+      "message": "Der Wert für {field} muss eine absolute http- oder https-URL sein."
+    },
+    "url_needs_admin": {
+      "message": "Nur Administratoren können eine Webadresse auf einem Display anzeigen."
+    },
+    "data_too_large": {
+      "message": "Die Daten sind zu groß (mehr als {limit} Bytes als JSON)."
+    },
+    "too_many_timers": {
+      "message": "Das Gerät hat zu viele Timer, Wecker und Erinnerungen (Grenze {limit})."
+    },
+    "unknown_view": {
+      "message": "Unbekannte Ansicht {view}."
+    },
+    "no_pipeline": {
+      "message": "Für den Assistenten ist keine Assist-Pipeline eingestellt."
+    },
+    "assistant_not_loaded": {
+      "message": "Der OpenVoiceDisplay-Assistent ist nicht eingerichtet oder nicht geladen."
+    },
+    "no_entry": {
+      "message": "OpenVoiceDisplay ist nicht eingerichtet. Füge die Integration unter Einstellungen > Geräte & Dienste hinzu."
+    },
+    "module_not_running": {
+      "message": "Das Assistenten-Modul {module} läuft nicht. Schalte es in den Assistenten-Einstellungen ein."
+    },
+    "debug_off": {
+      "message": "{service} gibt es nur mit der Assistenten-Option „Test-Dienste einschalten“."
+    },
+    "turn_log_off": {
+      "message": "Das Gesprächsprotokoll ist in den Assistenten-Einstellungen ausgeschaltet."
+    },
+    "no_ai_task": {
+      "message": "Es ist keine KI-Task-Entität gewählt und Home Assistant hat keine bevorzugte. Wähle eine auf der Einstellungsseite Assistent & KI."
+    },
+    "openai_not_set_up": {
+      "message": "Die Integration OpenAI Conversation ist nicht eingerichtet."
+    },
+    "consolidation_failed": {
+      "message": "Die Gedächtnis-Konsolidierung ist fehlgeschlagen: {error}"
+    },
+    "catalog_outside_config": {
+      "message": "Der Katalog muss eine Datei im Konfigurationsordner von Home Assistant sein."
+    },
+    "catalog_old_format": {
+      "message": "Der Display-Katalog hat das alte Format. Nutze die Schlüssel views und patterns."
+    },
+    "eval_paused": {
+      "message": "Das Kostenlimit ist erreicht, der Testlauf pausiert."
+    }
+  },
+  "selector": {
+    "memory_embeddings": {
+      "options": {
+        "auto": "Automatisch",
+        "openai": "OpenAI",
+        "gemini": "Google Gemini",
+        "ollama": "Ollama",
+        "words": "Nur Wörter"
+      }
+    },
+    "kind": {
+      "options": {
+        "timer": "Timer",
+        "alarm": "Wecker",
+        "reminder": "Erinnerung"
+      }
+    },
+    "time_format": {
+      "options": {
+        "auto": "Einstellung von Home Assistant",
+        "12": "12 Stunden (AM/PM)",
+        "24": "24 Stunden"
+      }
+    },
+    "builtin": {
+      "options": {
+        "memory": "Gedächtnis",
+        "music": "Musik",
+        "web_search": "Websuche",
+        "calendar": "Kalender",
+        "good_night": "Gute Nacht"
+      }
+    },
+    "calendar_rows": {
+      "fields": {
+        "entity": {
+          "name": "Kalender",
+          "description": "Kalender aus Home Assistant."
+        },
+        "color": {
+          "name": "Farbe",
+          "description": "Leer: OpenVoiceDisplay wählt eine Farbe."
+        },
+        "hidden": {
+          "name": "Auf dem Bildschirm ausblenden",
+          "description": "An: Dieser Kalender wird auf dem Bildschirm nicht gezeigt."
+        },
+        "skip_good_night": {
+          "name": "In der Gute-Nacht-Routine ignorieren",
+          "description": "An: Die Gute-Nacht-Routine nennt seine Termine nicht."
+        },
+        "read_only": {
+          "name": "Nur lesen",
+          "description": "An: Der Assistent darf hier keine Termine anlegen oder ändern."
+        },
+        "default": {
+          "name": "Standard für neue Termine",
+          "description": "Hier landen neue Termine, wenn du nichts anderes sagst. Nur ein Kalender kann Standard sein."
+        },
+        "name": {
+          "name": "Name in Kalenderquelle",
+          "description": "Nur nötig, wenn er in deiner Kalenderquelle anders heißt als in Home Assistant."
+        }
+      }
+    },
+    "tool_rows": {
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Kurzer Name, z. B. licht_aus (Buchstaben, Ziffern, _ und -)."
+        },
+        "description": {
+          "name": "Wann nutzen?",
+          "description": "Wann der Assistent sie nutzt, z. B. „Wenn ich Feierabend sage“."
+        },
+        "script": {
+          "name": "Skript",
+          "description": "Das Skript, das startet."
+        },
+        "builtin": {
+          "name": "Eingebaute Funktion",
+          "description": "Statt eines Skripts: eine fertige Funktion von OpenVoiceDisplay (braucht Parameter)."
+        },
+        "trivial": {
+          "name": "Nur Aktion",
+          "description": "An: die kurze Bestätigung wird nicht gemerkt und nicht angezeigt."
+        },
+        "view": {
+          "name": "Anzeige danach",
+          "description": "Optional: was der Bildschirm nach dem Aufruf zeigt."
+        },
+        "view_actions": {
+          "name": "Aktionen mit Ansicht",
+          "description": "Bei diesen Aktionen erscheint die Anzeige."
+        },
+        "parameters": {
+          "name": "Parameter (JSON-Schema)",
+          "description": "Welche Angaben die Funktion braucht (JSON). Leer: bei Skripten die Felder des Skripts."
+        }
+      }
+    },
+    "view_rows": {
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Name der Ansicht."
+        },
+        "card": {
+          "name": "Karte (JSON)",
+          "description": "Als JSON geschrieben; „type“ ist Pflicht, z. B. \"type\": \"builtin:clock\" (mitgeliefert) oder \"type\": \"custom:meine-karte\"."
+        },
+        "module": {
+          "name": "Modul-URL",
+          "description": "Nur für eigene Karten: Adresse der JavaScript-Datei."
+        }
+      }
+    },
+    "tool_view_rules": {
+      "fields": {
+        "tool": {
+          "name": "Funktion",
+          "description": "Name der Funktion."
+        },
+        "actions": {
+          "name": "Aktionen",
+          "description": "Bei diesen Aktionen erscheint die Anzeige."
+        },
+        "view": {
+          "name": "Anzeige",
+          "description": "Was der Bildschirm danach zeigt."
+        }
+      }
+    },
+    "prices": {
+      "fields": {
+        "model": {
+          "name": "Modell (Namensanfang)",
+          "description": "z. B. gpt-5.4-mini"
+        },
+        "input": {
+          "name": "Eingabe",
+          "description": "USD je 1 Mio. Tokens"
+        },
+        "cached": {
+          "name": "Eingabe aus Cache",
+          "description": "USD je 1 Mio. Tokens (leer: Eingabepreis)"
+        },
+        "output": {
+          "name": "Ausgabe",
+          "description": "USD je 1 Mio. Tokens"
+        }
+      }
+    },
+    "chip_titles": {
+      "options": {
+        "fewer": "Weniger anzeigen",
+        "ai": "KI kürzt Titel"
+      }
+    },
+    "view": {
+      "options": {
+        "clock": "Uhr",
+        "alarm": "Wecker",
+        "info": "Information",
+        "weather": "Wetter",
+        "calendar": "Kalender",
+        "music": "Musik",
+        "visual": "Karte und Bilder",
+        "list": "Liste",
+        "webpage": "Webseite"
+      }
+    },
+    "speech_backend": {
+      "options": {
+        "auto": "Automatisch",
+        "openai_streaming": "OpenAI, Streaming"
+      }
+    },
+    "wake_sound": {
+      "options": {
+        "on": "An",
+        "off": "Aus"
+      }
+    },
+    "language": {
+      "options": {
+        "de": "Deutsch",
+        "en": "Englisch"
+      }
+    },
+    "summary_value": {
+      "options": {
+        "unset": "nicht eingerichtet"
+      }
+    }
+  },
+  "services": {
+    "timer_start": {
+      "name": "Timer starten",
+      "description": "Startet einen Timer (Sekunden), einen Wecker oder eine Erinnerung (Sekunden oder Uhrzeit).",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Satelliten-Gerät."
+        },
+        "kind": {
+          "name": "Art",
+          "description": "Timer, Wecker oder Erinnerung."
+        },
+        "seconds": {
+          "name": "Sekunden",
+          "description": "Dauer."
+        },
+        "at": {
+          "name": "Um",
+          "description": "HH:MM (nächstes Vorkommen) oder ISO-Zeitpunkt."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Optionaler Name oder Erinnerungstext."
+        }
+      }
+    },
+    "timer_list": {
+      "name": "Timer auflisten",
+      "description": "Timer eines Geräts (oder aller), auch klingelnde.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Satelliten-Gerät."
+        }
+      }
+    },
+    "timer_cancel": {
+      "name": "Timer abbrechen",
+      "description": "Bricht Timer anhand ihrer ID ab.",
+      "fields": {
+        "timer_id": {
+          "name": "Timer-ID",
+          "description": "Eine oder mehrere IDs."
+        }
+      }
+    },
+    "timer_stop": {
+      "name": "Klingeln beenden",
+      "description": "Klingelnde Timer eines Geräts beenden oder schlummern (alle, wenn keine IDs angegeben sind).",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Satelliten-Gerät."
+        },
+        "timer_ids": {
+          "name": "Timer-IDs",
+          "description": "Nur diese Timer."
+        },
+        "snooze": {
+          "name": "Schlummern",
+          "description": "Schlummern statt beenden (Dauer: Schlummerdauer des Geräts)."
+        },
+        "return_after": {
+          "name": "Zurück zu normal nach",
+          "description": "Sekunden bis der Modus wieder normal wird (0 = sofort)."
+        }
+      }
+    },
+    "navigate": {
+      "name": "Ansicht zeigen",
+      "description": "Zeigt eine Ansicht auf einem Display.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Satelliten-Gerät."
+        },
+        "view": {
+          "name": "Ansicht",
+          "description": "Name der Ansicht."
+        }
+      }
+    },
+    "set_mode": {
+      "name": "Anzeigemodus setzen",
+      "description": "normal, hold oder night. normal kehrt zur Startansicht zurück.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Satelliten-Gerät."
+        },
+        "mode": {
+          "name": "Modus",
+          "description": "normal, hold oder night."
+        }
+      }
+    },
+    "show": {
+      "name": "Anzeigen",
+      "description": "Schickt Daten an eine Ansicht und zeigt sie.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Satelliten-Gerät."
+        },
+        "view": {
+          "name": "Ansicht",
+          "description": "Name der Ansicht."
+        },
+        "data": {
+          "name": "Daten",
+          "description": "Daten für die Ansicht."
+        }
+      }
+    },
+    "assistant_brake": {
+      "name": "Ersatz-Agent ein-/ausschalten",
+      "description": "Stellt die Assist-Pipeline auf den Ersatz-Agenten (an) oder zurück auf den Haupt-Agenten (aus).",
+      "fields": {
+        "active": {
+          "name": "Aktiv",
+          "description": "An = Ersatz-Agent."
+        }
+      }
+    },
+    "turn_log": {
+      "name": "Gesprächsprotokoll",
+      "description": "Letzte Sprachanfragen mit Zeiten, Rückfragen und Fehlern, dazu eine Zusammenfassung.",
+      "fields": {
+        "days": {
+          "name": "Tage",
+          "description": "Wie viele Tage zurück (1 bis 14)."
+        }
+      }
+    },
+    "refresh_calendar": {
+      "name": "Kalender aktualisieren",
+      "description": "Lädt die Termine sofort neu."
+    },
+    "memory_clear": {
+      "name": "Alles vergessen",
+      "description": "Löscht alle gemerkten Fakten, die letzten Gespräche und die Sicherungen. Nicht rückgängig zu machen."
+    },
+    "memory_consolidate": {
+      "name": "Gedächtnis aufräumen",
+      "description": "Verdichtet die Fakten sofort (wie nachts).",
+      "fields": {
+        "cleanup": {
+          "name": "Großes Aufräumen",
+          "description": "Erlaubt, mehr als die Hälfte der Fakten zu entfernen."
+        }
+      }
+    },
+    "display_eval": {
+      "name": "Anzeige-Agent prüfen",
+      "description": "Lässt den Anzeige-Agenten einen Katalog [[Frage, Antwort, erwartet], …] beantworten (bezahlte Aufrufe!).",
+      "fields": {
+        "catalog": {
+          "name": "Katalog",
+          "description": "Pfad im Konfigordner"
+        },
+        "task_entity": {
+          "name": "KI-Aufgaben-Entität",
+          "description": "Optional; leer = die des Anzeige-Agenten"
+        }
+      }
+    },
+    "stop": {
+      "name": "Stopp",
+      "description": "Beendet, was am Gerät klingelt; sonst pausiert es z. B. laufende Musik.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Satelliten-Gerät (leer = zuletzt benutzt)."
+        }
+      }
+    },
+    "calendar": {
+      "name": "Kalender",
+      "description": "Liest oder ändert Termine (wie das Kalender-Werkzeug), Antwort als result.",
+      "fields": {
+        "action": {
+          "name": "Aktion",
+          "description": "read, search, add, change, delete, oder undo."
+        },
+        "day": {
+          "name": "Tag",
+          "description": "Datum oder Wort wie „morgen“, „Montag“."
+        },
+        "until": {
+          "name": "Bis",
+          "description": "Letzter Tag eines Zeitraums (read)."
+        },
+        "new_day": {
+          "name": "Neuer Tag",
+          "description": "Neues Datum (change)."
+        },
+        "query": {
+          "name": "Suche",
+          "description": "Stichwort aus dem Titel (search, change, delete)."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Titel des Termins."
+        },
+        "time": {
+          "name": "Uhrzeit",
+          "description": "Beginn, ohne = ganztägig."
+        },
+        "end": {
+          "name": "Ende",
+          "description": "Ende (Uhrzeit)."
+        },
+        "location": {
+          "name": "Ort",
+          "description": "Ort des Termins."
+        },
+        "notes": {
+          "name": "Notiz",
+          "description": "Notiz zum Termin."
+        },
+        "calendar": {
+          "name": "Kalender",
+          "description": "Name des Kalenders (add)."
+        },
+        "id": {
+          "name": "ID",
+          "description": "Rückgängig-ID (undo)."
+        }
+      }
+    },
+    "good_night": {
+      "name": "Gute Nacht",
+      "description": "Licht aus und Abendroutine für ein Gerät, als wäre „Gute Nacht“ gesagt worden. Gibt den Sprechtext für die Sprachantwort zurück.",
+      "fields": {
+        "device_id": {"name": "Gerät", "description": "Satellitengerät (Standard: das zuletzt benutzte OpenVoiceDisplay-Gerät)."},
+        "language": {"name": "Sprache", "description": "Sprache der Antwort (Standard: die Home-Assistant-Sprache)."}
+      }
+    },
+    "good_night_preview": {
+      "name": "Gute Nacht: Vorschau",
+      "description": "Zeigt die Abendroutine (Text, Kontext, Frage), ohne etwas zu sagen oder zu speichern."
+    },
+    "local_commands_report": {
+      "name": "Bericht lokale Befehle",
+      "description": "Zeigt je freigegebener Entität, welche Beispielsätze Home Assistant jetzt lokal erledigt. Ändert nichts.",
+      "fields": {
+        "language": {
+          "name": "Sprache",
+          "description": "Optional, Standard: Sprache von Home Assistant"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "timers": {
+        "name": "Timer"
+      },
+      "speakers": {
+        "name": "Lautsprecher"
+      },
+      "memory": {
+        "name": "Gedächtnis"
+      },
+      "costs_today": {
+        "name": "Kosten heute"
+      },
+      "last_satellite": {
+        "name": "Letzter Satellit"
+      },
+      "weather": {
+        "name": "Wetter"
+      },
+      "calendar": {
+        "name": "Kalender"
+      },
+      "last_answer": {
+        "name": "Letzte Antwort"
+      },
+      "budget": {
+        "name": "KI-Budget",
+        "state": {
+          "normal": "Normal",
+          "notice": "Hinweis",
+          "saving": "Sparmodus",
+          "stopped": "Gestoppt"
+        }
+      },
+      "budget_used": {
+        "name": "KI-Budget verbraucht"
+      },
+      "next_alarm": {
+        "name": "Nächster Wecker"
+      },
+      "next_timer": {
+        "name": "Nächster Timer endet"
+      },
+      "timer_status": {
+        "name": "Timer-Status",
+        "state": {
+          "idle": "Ruhe",
+          "running": "Läuft",
+          "ringing": "Klingelt"
+        }
+      },
+      "current_view": {
+        "name": "Aktuelle Ansicht"
+      },
+      "quiet_reason": {
+        "name": "Ruhegrund",
+        "state": {
+          "none": "Keiner",
+          "night": "Nacht",
+          "do_not_disturb": "Nicht stören",
+          "music": "Musik",
+          "busy": "Beschäftigt"
+        }
+      }
+    },
+    "number": {
+      "snooze_minutes": {
+        "name": "Schlummerdauer"
+      },
+      "warning_seconds": {
+        "name": "Timer-Vorwarnung"
+      },
+      "alarm_wake_threshold": {
+        "name": "Wake-Word-Schwelle beim Klingeln"
+      },
+      "ring_timeout_minutes": {
+        "name": "Klingeldauer"
+      },
+      "return_seconds": {
+        "name": "Rückkehrzeit"
+      },
+      "night_brightness": {
+        "name": "Nachthelligkeit"
+      },
+      "extend_minutes": {
+        "name": "Timer verlängern um"
+      },
+      "alarm_volume": {
+        "name": "Wecker-Lautstärke"
+      },
+      "display_size": {
+        "name": "Anzeigegröße"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Anzeigemodus",
+        "state": {
+          "normal": "Normal",
+          "hold": "Halten",
+          "night": "Nacht"
+        }
+      }
+    },
+    "binary_sensor": {
+      "quiet": {
+        "name": "Ruhe"
+      },
+      "brake": {
+        "name": "KI-Notbremse"
+      },
+      "evening_done": {
+        "name": "Abendroutine heute erledigt"
+      }
+    },
+    "image": {
+      "photo": {
+        "name": "Foto"
+      }
+    },
+    "switch": {
+      "night_auto": {
+        "name": "Nachtmodus automatisch"
+      },
+      "announce_reminders": {
+        "name": "Erinnerungen ansagen"
+      },
+      "local_answers": {
+        "name": "Antworten auf dem Display zeigen"
+      },
+      "auto_brightness": {
+        "name": "Automatische Helligkeit"
+      }
+    },
+    "event": {
+      "events": {
+        "name": "OpenVoiceDisplay-Ereignisse",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "timer_finished": "Timer abgelaufen",
+              "timer_warning": "Timer-Vorwarnung",
+              "alarm_ringing": "Wecker klingelt",
+              "alarm_stopped": "Wecker beendet",
+              "alarm_snoozed": "Wecker geschlummert",
+              "reminder_due": "Erinnerung fällig",
+              "reminder_missed": "Erinnerung verpasst"
+            }
+          }
+        }
+      }
+    }
+  },
+  "issues": {
+    "module_failed": {
+      "title": "Assistent-Modul {module} startet nicht",
+      "description": "Das Assistent-Modul {module} konnte nicht eingerichtet werden und bleibt bis zum Neuladen des Assistent-Eintrags aus. Die anderen Module laufen weiter. Details stehen im Home-Assistant-Log; Ursache beheben, dann den Eintrag neu laden."
+    },
+    "vaca_hook": {
+      "title": "VACA-Timerereignisse kommen für {device} nicht an",
+      "description": "Home Assistant führt auf {device} einen Timer aus, aber die VACA-Integration hat das Timerereignis nicht an OpenVoiceDisplay gesendet. OpenVoiceDisplay kann den Timer anzeigen, aber nicht klingeln lassen. Möglicherweise ist die VACA-Integration eine andere Version als die getestete (0.14.0). Aktualisiere oder prüfe die VACA-Integration; diese Meldung verschwindet, sobald ein Timerereignis ankommt."
+    },
+    "feature_failed": {
+      "title": "Funktion {feature} von {device} startet nicht",
+      "description": "Die Gerätefunktion {feature} von {device} konnte nicht eingerichtet werden und bleibt bis zum Neuladen des Geräte-Eintrags aus. Die anderen Funktionen laufen weiter. Details stehen im Home-Assistant-Log; Ursache beheben, dann den Eintrag neu laden."
+    },
+    "missing_entity_modules": {
+      "title": "Entität {entity} fehlt",
+      "description": "Die Einstellung {setting} verweist auf {entity}, die Home Assistant nicht kennt (gelöscht, umbenannt oder noch nicht geladen). Nur die Funktion, die sie nutzt, ist aus; alles andere läuft weiter. Korrigiere sie in den OpenVoiceDisplay-Einstellungen unter Module → Wetter & Vorhersage oder stelle die Entität wieder her. Die Meldung verschwindet von selbst, sobald die Entität existiert oder die Einstellung entfernt ist."
+    },
+    "missing_entity_assistant": {
+      "title": "Entität {entity} fehlt",
+      "description": "Die Einstellung {setting} verweist auf {entity}, die Home Assistant nicht kennt (gelöscht, umbenannt oder noch nicht geladen). Nur die Funktion, die sie nutzt, ist aus; alles andere läuft weiter. Korrigiere sie in den OpenVoiceDisplay-Einstellungen unter Assistent & KI, Erweitert oder Module → Websuche oder stelle die Entität wieder her. Die Meldung verschwindet von selbst, sobald die Entität existiert oder die Einstellung entfernt ist."
+    },
+    "missing_entity_tools": {
+      "title": "Entität {entity} fehlt",
+      "description": "Die Einstellung {setting} verweist auf {entity}, die Home Assistant nicht kennt (gelöscht, umbenannt oder noch nicht geladen). Nur die Funktion, die sie nutzt, ist aus; alles andere läuft weiter. Korrigiere sie in den OpenVoiceDisplay-Einstellungen unter Assistent & KI (Skripte) oder stelle die Entität wieder her. Die Meldung verschwindet von selbst, sobald die Entität existiert oder die Einstellung entfernt ist."
+    },
+    "missing_entity_calendars": {
+      "title": "Entität {entity} fehlt",
+      "description": "Die Einstellung {setting} verweist auf {entity}, die Home Assistant nicht kennt (gelöscht, umbenannt oder noch nicht geladen). Nur die Funktion, die sie nutzt, ist aus; alles andere läuft weiter. Korrigiere sie in den OpenVoiceDisplay-Einstellungen unter Module → Kalender oder stelle die Entität wieder her. Die Meldung verschwindet von selbst, sobald die Entität existiert oder die Einstellung entfernt ist."
+    },
+    "missing_entity_device": {
+      "title": "Entität {entity} fehlt",
+      "description": "Die Einstellung {setting} verweist auf {entity}, die Home Assistant nicht kennt (gelöscht, umbenannt oder noch nicht geladen). Nur die Funktion, die sie nutzt, ist aus; alles andere läuft weiter. Korrigiere sie in den Einstellungen des Geräts oder stelle die Entität wieder her. Die Meldung verschwindet von selbst, sobald die Entität existiert oder die Einstellung entfernt ist."
+    },
+    "llm_api_missing": {
+      "title": "OpenVoiceDisplay ist am Agenten {agent} nicht aktiv",
+      "description": "Der Haupt-Agent {agent} nutzt die Werkzeuge von OpenVoiceDisplay nicht und kann deshalb weder deine Skripte noch die OpenVoiceDisplay-Funktionen aufrufen. Öffne seine Integration in Home Assistant, öffne die Einstellungen des Agenten und hake unter „KI-Tools“ „OpenVoiceDisplay“ an. Die Meldung verschwindet von selbst, sobald der Haken gesetzt ist."
+    },
+    "speech_backend_missing": {
+      "title": "Spracherkennung {backend} fehlt",
+      "description": "OpenVoiceDisplay Speech soll mit {backend} transkribieren, das Home Assistant gerade nicht bereitstellt (entfernt, umbenannt oder noch nicht geladen). Sprachbefehle über OpenVoiceDisplay Speech schlagen fehl, bis es wieder da ist. Wähle in den OpenVoiceDisplay-Einstellungen unter Sprache eine andere. Diese Meldung verschwindet von selbst, sobald es wieder funktioniert."
+    }
+  }
+}

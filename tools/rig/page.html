@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<style>html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }</style>
+</head><body>
+<script type="module">
+/* Rig page: renders one stage card with a frozen hass object. A scenario names the card (clock, alarm, info, weather, calendar,
+   music, visual); this page maps it to cards/<name>.js and the <domain>-<name>-card element.
+   window.openvoicedisplay is a mock of the panel; service calls land in window.calls. */
+import { makeSnapshot, SOURCES, DEVICE_ID } from '/fixtures.mjs';
+
+const PREFIX = '/openvoicedisplay_static/rig/';   /* URL shape of the real static path (domain from the module URL) */
+const DOMAIN = 'openvoicedisplay';
+window.calls = [];
+
+const GEO = { 'Hamburg': [53.55, 9.99], 'Paris, France': [48.8566, 2.3522], 'Berlin': [52.52, 13.405], 'Tokyo, Japan': [35.6762, 139.6503] };
+const geocode = q => GEO[q] ? { lat: GEO[q][0], lon: GEO[q][1], bb: [GEO[q][0] - .1, GEO[q][0] + .1, GEO[q][1] - .1, GEO[q][1] + .1] } : null;
+/* panel's serviceData (frontend/lib.js): device_id only when the service declares that field (hass.services = services.yaml) */
+const serviceData = (services, service, data, deviceId) => {
+  const fields = services.openvoicedisplay && services.openvoicedisplay[service] && services.openvoicedisplay[service].fields;
+  return fields && 'device_id' in fields && !('device_id' in data) ? { device_id: deviceId, ...data } : { ...data };
+};
+
+window.show = async sz => {
+  const name = sz.card;
+  const res = await fetch('/snapshot.json');
+  const snap = res.ok ? await res.json() : makeSnapshot(new Date());
+  const ovd = snap.openvoicedisplay, cfg = ovd.config, deviceId = ovd.deviceId || DEVICE_ID;
+  const ents = Object.values(snap.entities);
+  const timerEnt = ents.find(x => x.platform === 'openvoicedisplay' && x.entity_id.startsWith('sensor.') && snap.states[x.entity_id] && Array.isArray(snap.states[x.entity_id].attributes.timers));
+  const retEnt = ents.find(x => x.platform === 'openvoicedisplay' && x.device_id === timerEnt.device_id && x.entity_id.startsWith('number.'));
+  const ids = { ...SOURCES, player: cfg.music_player, player2: 'media_player.rig_room_2', stt: cfg.stt, mute: cfg.mute, timer: timerEnt.entity_id, returnSeconds: retEnt && retEnt.entity_id };
+
+  /* sz.household: the panel config's language/locale/time_format; sz.kiosk: the kiosk user's own hass.language / profile */
+  const hh = sz.household || {}, kiosk = sz.kiosk || {};
+  const language = kiosk.language || sz.language || snap.language || 'de';
+  const h = {
+    states: snap.states, entities: snap.entities, config: hh.language ? { ...snap.config, language: hh.language } : snap.config, locale: { ...snap.locale, language, ...(kiosk.time_format ? { time_format: kiosk.time_format } : {}) }, themes: snap.themes, selectedTheme: snap.selectedTheme, user: snap.user, language,
+    callService: async (d, s, data) => { window.calls.push([d, s, data]); },
+    callWS: async msg => {
+      if (/\/geocode$/.test(msg.type || '')) return geocode(msg.query);   /* <domain>/geocode { query, language } -> { lat, lon, bb: [south, north, west, east] | null } | null */
+      return {};
+    },
+    services: await fetch('/services.json').then(r => r.json()),
+    connection: { subscribeMessage: async () => () => {} }
+  };
+  if (sz.timers) h.states[ids.timer].attributes.timers = sz.timers.map(t => {   /* t: { id, kind, name, status, in_min (min until expiry), total_min (min total) } */
+    const end = new Date(Date.now() + t.in_min * 6e4).toISOString();
+    return { id: t.id, device_id: deviceId, kind: t.kind, name: t.name, status: t.status, expires: end, original_expires: end, created: new Date(Date.now() + (t.in_min - t.total_min) * 6e4).toISOString() };
+  });
+  if (sz.mut) new Function('h', 'now', 'ids', sz.mut)(h, new Date(), ids);
+
+  const data = { info: sz.info || {}, visual: sz.display || {} }, handlers = new Map();
+  const push = (service, extra) => window.calls.push(['openvoicedisplay', service, { device_id: deviceId, ...extra }]);
+  window.openvoicedisplay = {
+    deviceId, mode: sz.mode || 'normal', view: 'clock', overlay: 'idle',
+    config: {
+      ...cfg,
+      sources: { weather: ids.weather, calendar: ids.calendar, speakers: ids.speakers, hints: [ids.planner], timers: ids.timer, return_seconds: ids.returnSeconds },
+      background: '', language: hh.language || '',
+      ...(hh.language ? { locale: hh.locale, time_format: hh.time_format || 'auto' } : {})
+    },
+    assets: PREFIX + 'cards/',
+    data: view => data[view] || {},
+    on: (type, fn) => { const set = handlers.get(type) || new Set(); set.add(fn); handlers.set(type, set); return () => set.delete(fn); },
+    navigate: view => push('navigate', { view }),
+    setMode: mode => push('set_mode', { mode }),
+    call: (service, extra = {}) => window.calls.push(['openvoicedisplay', service, serviceData(h.services, service, extra, deviceId)]),
+    geocode: async q => geocode(q),
+    /* simulate a panel message: send('mode', { mode: 'night' }), send('data', { view: 'visual', data }) */
+    send: (type, msg) => {
+      if (type === 'mode') window.openvoicedisplay.mode = msg.mode;
+      if (type === 'data') data[msg.view] = msg.data;
+      for (const fn of handlers.get(type) || []) fn(Object.assign({ type }, msg));
+    }
+  };
+
+  const ha = document.createElement('home-assistant'); ha.hass = h; ha.style.display = 'none'; document.body.appendChild(ha);
+  const module = PREFIX + 'cards/' + (name === 'visual' ? 'visual/visual' : name) + '.js', tag = DOMAIN + '-' + name + '-card';
+  await import(module);
+  await Promise.race([customElements.whenDefined(tag), new Promise((_, rej) => setTimeout(() => rej(new Error('element ' + tag + ' not defined by ' + module)), 5000))]);
+  const el = document.createElement(tag);
+  el.setConfig({ _view: name });
+  el.hass = h;
+  document.body.appendChild(el);
+  el.hass = h;   /* like HA: hass again after attaching */
+  await document.fonts.ready;
+  await new Promise(r => setTimeout(r, sz.wait || 900));
+  window.card = el;
+  return true;
+};
+window.ready = true;
+</script>
+</body></html>

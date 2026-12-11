@@ -1,0 +1,70 @@
+blueprint:
+  name: OpenVoiceDisplay doorbell, show the camera
+  description: >-
+    When the doorbell rings, show the live image of a camera on a OpenVoiceDisplay display, then return to the
+    home view. The view needs one setup step: in the OpenVoiceDisplay settings, expert mode, Advanced, Views,
+    add a row with the name `camera` and the card
+    `{"type": "picture-entity", "entity": "{{entity}}", "camera_view": "live", "show_name": false, "show_state": false}`.
+    Use another name for the row if you like, and enter the same name here.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/mikahtr/openvoicedisplay/blob/main/blueprints/automation/openvoicedisplay/doorbell_shows_camera.yaml
+  author: OpenVoiceDisplay contributors
+  input:
+    doorbell:
+      name: Doorbell
+      description: A binary sensor that turns on when someone rings.
+      selector:
+        entity:
+          domain: binary_sensor
+    camera:
+      name: Camera
+      selector:
+        entity:
+          domain: camera
+    display:
+      name: OpenVoiceDisplay device
+      selector:
+        device:
+          integration: openvoicedisplay
+    view:
+      name: View name
+      description: The view you added in the OpenVoiceDisplay settings.
+      default: camera
+      selector:
+        text:
+    seconds:
+      name: Show for
+      default: 30
+      selector:
+        number:
+          min: 5
+          max: 300
+          unit_of_measurement: s
+    home_view:
+      name: Home view
+      description: The view to return to afterwards.
+      default: clock
+      selector:
+        text:
+
+mode: restart
+
+triggers:
+  - trigger: state
+    entity_id: !input doorbell
+    to: "on"
+actions:
+  - action: openvoicedisplay.show
+    data:
+      device_id: !input display
+      view: !input view
+      data:
+        entity: !input camera
+  - delay:
+      seconds: !input seconds
+  - action: openvoicedisplay.navigate
+    data:
+      device_id: !input display
+      view: !input home_view

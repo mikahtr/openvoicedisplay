@@ -1,0 +1,38 @@
+{
+  "domain": "openvoicedisplay",
+  "name": "OpenVoiceDisplay",
+  "after_dependencies": [
+    "ai_task",
+    "assist_pipeline",
+    "assist_satellite",
+    "conversation",
+    "ffmpeg",
+    "light",
+    "logbook",
+    "media_player",
+    "number",
+    "openai_conversation",
+    "switch",
+    "todo"
+  ],
+  "codeowners": [
+    "@mikahtr"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "intent",
+    "panel_custom",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/mikahtr/openvoicedisplay",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/mikahtr/openvoicedisplay/issues",
+  "requirements": [
+    "genai-prices==0.1.13",
+    "numpy>=2.0"
+  ],
+  "version": "0.46.0"
+}

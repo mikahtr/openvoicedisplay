@@ -1,0 +1,276 @@
+{
+  "calendar": {
+    "clock_word": "uhr",
+    "day_after_tomorrow": "übermorgen",
+    "in_n_days": "in (\\d+|einer|einem|zwei|drei) (tag|tagen|woche|wochen)",
+    "leading_words": "^(am|den|dem|für|ab|bis|zum)\\s+",
+    "months": [
+      "januar",
+      "februar",
+      "märz",
+      "april",
+      "mai",
+      "juni",
+      "juli",
+      "august",
+      "september",
+      "oktober",
+      "november",
+      "dezember"
+    ],
+    "next_days": [
+      "die nächsten tage",
+      "nächste tage"
+    ],
+    "next_week": "nächste woche",
+    "number_words": {
+      "drei": 3,
+      "einem": 1,
+      "einer": 1,
+      "zwei": 2
+    },
+    "this_week": [
+      "diese woche",
+      "die woche"
+    ],
+    "today": "heute",
+    "tomorrow": "morgen",
+    "week_word": "woche",
+    "weekday_abbreviations": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do",
+      "Fr",
+      "Sa",
+      "So"
+    ],
+    "weekday_prefix": "(?:(nächsten|nächster|kommenden|diesen|dieser)\\s+)?",
+    "weekday_suffix": "(?:\\s+in einer woche|\\s+nächste woche)?",
+    "weekdays": [
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "samstag",
+      "sonntag"
+    ],
+    "weekend": [
+      "wochenende",
+      "am wochenende",
+      "dieses wochenende"
+    ]
+  },
+  "local_commands": {
+    "expansion_rules": {
+      "lc_area": "(im|in der|in dem|am|an der) {area}",
+      "lc_device": "(licht|lampe|leuchte|beleuchtung)",
+      "lc_join": "[s|n|en|e]",
+      "lc_mood": "(licht|beleuchtung|stimmung|szene)",
+      "lc_off": "(aus|ab)[[ ](schalten|machen)]",
+      "lc_on": "(an|ein)[[ ](schalten|machen)]",
+      "lc_the": "[das|die|den]",
+      "lc_undo_verb": "(mach|mache|mach's|machs|schalt|schalte|schalt's|schalts)",
+      "lc_undo_it": "[es|das|sie|ihn|alles]",
+      "lc_undo_light": "<lc_the> (<lc_device>|lampen|lichter)"
+    },
+    "groups": [
+      {
+        "examples": [
+          "{name} licht an",
+          "schalte das {name} licht ein"
+        ],
+        "intent": "HassTurnOn",
+        "requires_context": {
+          "domain": "light"
+        },
+        "sentences": [
+          "(schalte|mach|mache) <lc_the> {name}<lc_join><lc_device> (an|ein)",
+          "{name}<lc_join><lc_device> <lc_on>"
+        ],
+        "slots": {
+          "domain": "light"
+        }
+      },
+      {
+        "examples": [
+          "{name} licht aus",
+          "schalte das {name} licht aus"
+        ],
+        "intent": "HassTurnOff",
+        "requires_context": {
+          "domain": "light"
+        },
+        "sentences": [
+          "(schalte|mach|mache) <lc_the> {name}<lc_join><lc_device> (aus|ab)",
+          "{name}<lc_join><lc_device> <lc_off>"
+        ],
+        "slots": {
+          "domain": "light"
+        }
+      },
+      {
+        "intent": "HassTurnOn",
+        "requires_context": {
+          "domain": "light"
+        },
+        "response": "light",
+        "sentences": [
+          "(schalte|mach|mache) <lc_the> {name}<lc_join><lc_device> <lc_area> (an|ein)"
+        ],
+        "slots": {
+          "domain": "light"
+        }
+      },
+      {
+        "intent": "HassTurnOff",
+        "requires_context": {
+          "domain": "light"
+        },
+        "response": "light",
+        "sentences": [
+          "(schalte|mach|mache) <lc_the> {name}<lc_join><lc_device> <lc_area> (aus|ab)"
+        ],
+        "slots": {
+          "domain": "light"
+        }
+      },
+      {
+        "intent": "HassTurnOn",
+        "response": "lights_area",
+        "sentences": [
+          "(schalte|mach|mache) <lc_the> {area}<lc_join><lc_device> (an|ein)",
+          "{area}<lc_join><lc_device> <lc_on>"
+        ],
+        "slots": {
+          "domain": "light"
+        }
+      },
+      {
+        "intent": "HassTurnOff",
+        "response": "lights_area",
+        "sentences": [
+          "(schalte|mach|mache) <lc_the> {area}<lc_join><lc_device> (aus|ab)",
+          "{area}<lc_join><lc_device> <lc_off>"
+        ],
+        "slots": {
+          "domain": "light"
+        }
+      },
+      {
+        "examples": [
+          "{name} licht"
+        ],
+        "intent": "HassTurnOn",
+        "requires_context": {
+          "domain": "scene"
+        },
+        "response": "scene",
+        "sentences": [
+          "[aktiviere|starte] {name}<lc_join><lc_mood>",
+          "(schalte|mach|mache) <lc_the> {name}[<lc_join><lc_mood>] (an|ein)",
+          "{name}<lc_join><lc_mood> <lc_on>",
+          "<lc_the> {name}[<lc_join><lc_mood>] (an|ein) (schalten|machen)"
+        ],
+        "slots": {
+          "domain": "scene"
+        }
+      },
+      {
+        "examples": [
+          "setze das {name} licht auf 30%"
+        ],
+        "intent": "HassLightSet",
+        "requires_context": {
+          "domain": "light"
+        },
+        "response": "brightness",
+        "sentences": [
+          "(setze|stelle|mach|mache|dimme) <lc_the> {name}<lc_join><lc_device> auf {brightness}[ ](%|prozent)"
+        ],
+        "slots": {
+          "domain": "light"
+        }
+      },
+      {
+        "intent": "OpenVoiceDisplayUndo",
+        "sentences": [
+          "<lc_undo_verb> <lc_undo_it> wieder (an|ein)",
+          "<lc_undo_it> wieder <lc_on>"
+        ],
+        "slots": {
+          "direction": "on"
+        }
+      },
+      {
+        "intent": "OpenVoiceDisplayUndo",
+        "sentences": [
+          "<lc_undo_verb> <lc_undo_light> wieder (an|ein)",
+          "<lc_undo_light> wieder <lc_on>"
+        ],
+        "slots": {
+          "direction": "on",
+          "domain": "light"
+        }
+      },
+      {
+        "intent": "OpenVoiceDisplayUndo",
+        "sentences": [
+          "<lc_undo_verb> <lc_undo_it> wieder (aus|ab)",
+          "<lc_undo_it> wieder <lc_off>"
+        ],
+        "slots": {
+          "direction": "off"
+        }
+      },
+      {
+        "intent": "OpenVoiceDisplayUndo",
+        "sentences": [
+          "<lc_undo_verb> <lc_undo_light> wieder (aus|ab)",
+          "<lc_undo_light> wieder <lc_off>"
+        ],
+        "slots": {
+          "direction": "off",
+          "domain": "light"
+        }
+      },
+      {
+        "intent": "OpenVoiceDisplayUndo",
+        "sentences": [
+          "[mach|mache] [es|das|alles] rückgängig",
+          "(mach|mache|stell|stelle) [es|das|alles] wieder wie vorher",
+          "[es|das|alles] wieder wie vorher",
+          "(stell|stelle) [es|das|alles] wieder her"
+        ],
+        "slots": {
+          "direction": "any"
+        }
+      }
+    ]
+  },
+  "good_night": {
+    "alarm_words": [
+      "wecker",
+      "wecken",
+      "weck",
+      "wecke"
+    ],
+    "meeting_words": [
+      "online",
+      "zoom",
+      "teams",
+      "webex",
+      "jitsi",
+      "google meet",
+      "videokonferenz"
+    ]
+  },
+  "speakers": {
+    "here_words": [
+      "hier",
+      "dieses gerät",
+      "hier drin"
+    ]
+  }
+}

@@ -1,0 +1,913 @@
+{
+ "assistant": {
+  "type": "form",
+  "data_schema": [
+   {
+    "selector": {
+     "entity": {
+      "domain": [
+       "conversation"
+      ],
+      "multiple": false,
+      "reorder": false
+     }
+    },
+    "name": "main_agent",
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "entity": {
+      "domain": [
+       "script"
+      ],
+      "multiple": true,
+      "reorder": false
+     }
+    },
+    "name": "scripts",
+    "required": false,
+    "optional": true,
+    "default": []
+   },
+   {
+    "selector": {
+     "entity": {
+      "domain": [
+       "ai_task"
+      ],
+      "multiple": false,
+      "reorder": false
+     }
+    },
+    "name": "default_task",
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "boolean": {}
+    },
+    "name": "costs",
+    "required": false,
+    "optional": true,
+    "default": false
+   },
+   {
+    "selector": {
+     "number": {
+      "min": 0.1,
+      "max": 1000.0,
+      "mode": "box",
+      "step": 0.1,
+      "unit_of_measurement": "USD"
+     }
+    },
+    "name": "cost_limit",
+    "required": false,
+    "optional": true,
+    "default": 1.0
+   },
+   {
+    "selector": {
+     "boolean": {}
+    },
+    "name": "turn_log",
+    "required": false,
+    "optional": true,
+    "default": true
+   }
+  ],
+  "errors": {},
+  "description_placeholders": {
+   "models": "Main agent: not set up",
+   "api": ""
+  },
+  "last_step": null,
+  "preview": null,
+  "step_id": "assistant"
+ },
+ "calendars": {
+  "type": "form",
+  "data_schema": [
+   {
+    "selector": {
+     "boolean": {}
+    },
+    "name": "calendar",
+    "required": false,
+    "optional": true,
+    "default": false
+   },
+   {
+    "selector": {
+     "object": {
+      "multiple": true,
+      "fields": {
+       "entity": {
+        "selector": {
+         "entity": {
+          "domain": [
+           "calendar"
+          ],
+          "multiple": false,
+          "reorder": false
+         }
+        },
+        "required": true
+       },
+       "color": {
+        "selector": {
+         "color_rgb": {}
+        },
+        "required": false
+       },
+       "hidden": {
+        "selector": {
+         "boolean": {}
+        },
+        "required": false
+       },
+       "skip_good_night": {
+        "selector": {
+         "boolean": {}
+        },
+        "required": false
+       },
+       "read_only": {
+        "selector": {
+         "boolean": {}
+        },
+        "required": false
+       },
+       "default": {
+        "selector": {
+         "boolean": {}
+        },
+        "required": false
+       }
+      },
+      "label_field": "entity",
+      "description_field": "name",
+      "translation_key": "calendar_rows"
+     }
+    },
+    "name": "calendar_list",
+    "required": false,
+    "optional": true,
+    "default": []
+   },
+   {
+    "type": "expandable",
+    "schema": [
+     {
+      "selector": {
+       "number": {
+        "min": 1.0,
+        "max": 200.0,
+        "mode": "box",
+        "step": 1.0
+       }
+      },
+      "name": "calendar_days",
+      "required": false,
+      "optional": true,
+      "default": 10
+     },
+     {
+      "selector": {
+       "number": {
+        "min": 1.0,
+        "max": 200.0,
+        "mode": "box",
+        "step": 1.0
+       }
+      },
+      "name": "max_events",
+      "required": false,
+      "optional": true,
+      "default": 60
+     },
+     {
+      "selector": {
+       "boolean": {}
+      },
+      "name": "geocoding",
+      "required": false,
+      "optional": true,
+      "default": true
+     }
+    ],
+    "expanded": true,
+    "name": "display_card",
+    "required": false,
+    "optional": true,
+    "default": {}
+   }
+  ],
+  "errors": null,
+  "description_placeholders": null,
+  "last_step": null,
+  "preview": null,
+  "step_id": "calendars"
+ },
+ "device": {
+  "type": "form",
+  "data_schema": [
+   {
+    "type": "expandable",
+    "schema": [
+     {
+      "selector": {
+       "text": {
+        "multiline": false,
+        "multiple": false
+       }
+      },
+      "name": "alarm_view",
+      "required": false,
+      "optional": true,
+      "default": "alarm"
+     },
+     {
+      "selector": {
+       "number": {
+        "min": 0.0,
+        "max": 300.0,
+        "mode": "box",
+        "unit_of_measurement": "s",
+        "step": 1.0
+       }
+      },
+      "name": "alarm_return_seconds",
+      "required": false,
+      "optional": true,
+      "default": 10
+     }
+    ],
+    "expanded": false,
+    "name": "alarm_display",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "expandable",
+    "schema": [
+     {
+      "selector": {
+       "text": {
+        "multiline": false,
+        "multiple": false
+       }
+      },
+      "name": "local_answer_view",
+      "required": false,
+      "optional": true,
+      "default": "info"
+     },
+     {
+      "selector": {
+       "text": {
+        "multiline": false,
+        "multiple": false
+       }
+      },
+      "name": "list_view",
+      "required": false,
+      "optional": true,
+      "default": "list"
+     }
+    ],
+    "expanded": false,
+    "name": "local",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "expandable",
+    "schema": [
+     {
+      "selector": {
+       "time": {}
+      },
+      "name": "night_start",
+      "required": false,
+      "optional": true,
+      "default": "22:00:00"
+     },
+     {
+      "selector": {
+       "time": {}
+      },
+      "name": "night_end",
+      "required": false,
+      "optional": true,
+      "default": "06:00:00"
+     },
+     {
+      "selector": {
+       "number": {
+        "min": 0.0,
+        "max": 1000.0,
+        "mode": "box",
+        "step": 0.1,
+        "unit_of_measurement": "lx"
+       }
+      },
+      "name": "night_lux",
+      "required": false,
+      "optional": true,
+      "default": 2.5
+     },
+     {
+      "selector": {
+       "number": {
+        "min": 0.0,
+        "max": 100000.0,
+        "mode": "box",
+        "step": 0.1,
+        "unit_of_measurement": "lx"
+       }
+      },
+      "name": "day_lux",
+      "required": false,
+      "optional": true,
+      "default": 5
+     },
+     {
+      "selector": {
+       "number": {
+        "min": 0.0,
+        "max": 120.0,
+        "mode": "box",
+        "unit_of_measurement": "min",
+        "step": 1.0
+       }
+      },
+      "name": "day_minutes",
+      "required": false,
+      "optional": true,
+      "default": 5
+     }
+    ],
+    "expanded": false,
+    "name": "night",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "expandable",
+    "schema": [
+     {
+      "selector": {
+       "number": {
+        "min": 0.0,
+        "max": 100.0,
+        "mode": "box",
+        "step": 0.1
+       }
+      },
+      "name": "brightness_factor",
+      "required": false,
+      "optional": true,
+      "default": 5
+     },
+     {
+      "selector": {
+       "number": {
+        "min": -100.0,
+        "max": 100.0,
+        "mode": "box",
+        "step": 0.1
+       }
+      },
+      "name": "brightness_offset",
+      "required": false,
+      "optional": true,
+      "default": -2
+     },
+     {
+      "selector": {
+       "number": {
+        "min": 0.0,
+        "max": 100.0,
+        "mode": "box",
+        "unit_of_measurement": "%",
+        "step": 1.0
+       }
+      },
+      "name": "brightness_min",
+      "required": false,
+      "optional": true,
+      "default": 3
+     },
+     {
+      "selector": {
+       "number": {
+        "min": 0.0,
+        "max": 100.0,
+        "mode": "box",
+        "unit_of_measurement": "%",
+        "step": 1.0
+       }
+      },
+      "name": "brightness_max",
+      "required": false,
+      "optional": true,
+      "default": 100
+     },
+     {
+      "selector": {
+       "number": {
+        "min": 0.0,
+        "max": 100.0,
+        "mode": "box",
+        "unit_of_measurement": "%",
+        "step": 1.0
+       }
+      },
+      "name": "brightness_tolerance",
+      "required": false,
+      "optional": true,
+      "default": 4
+     },
+     {
+      "selector": {
+       "number": {
+        "min": 0.0,
+        "max": 600.0,
+        "mode": "box",
+        "unit_of_measurement": "s",
+        "step": 1.0
+       }
+      },
+      "name": "lux_stable_seconds",
+      "required": false,
+      "optional": true,
+      "default": 20
+     }
+    ],
+    "expanded": false,
+    "name": "auto_brightness",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "expandable",
+    "schema": [
+     {
+      "selector": {
+       "entity": {
+        "domain": [
+         "person",
+         "device_tracker",
+         "binary_sensor",
+         "input_boolean"
+        ],
+        "multiple": false,
+        "reorder": false
+       }
+      },
+      "name": "presence_entity",
+      "required": false,
+      "optional": true
+     },
+     {
+      "selector": {
+       "text": {
+        "multiline": false,
+        "multiple": false
+       }
+      },
+      "name": "reminder_chime",
+      "required": false,
+      "optional": true
+     },
+     {
+      "selector": {
+       "entity": {
+        "multiple": true,
+        "reorder": false
+       }
+      },
+      "name": "busy_entities",
+      "required": false,
+      "optional": true,
+      "default": []
+     }
+    ],
+    "expanded": false,
+    "name": "reminders",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "expandable",
+    "schema": [
+     {
+      "selector": {
+       "text": {
+        "multiline": false,
+        "multiple": false
+       }
+      },
+      "name": "background",
+      "required": false,
+      "optional": true
+     }
+    ],
+    "expanded": false,
+    "name": "cards",
+    "required": false,
+    "optional": true
+   }
+  ],
+  "errors": {},
+  "description_placeholders": {
+   "device": "Google sdk_gphone64_arm64",
+   "available": "mute, wake word, light sensor and screen on/off"
+  },
+  "last_step": null,
+  "preview": null,
+  "step_id": "device"
+ },
+ "devices": {
+  "type": "form",
+  "data_schema": [
+   {
+    "selector": {
+     "select": {
+      "options": [
+       {
+        "value": "Alexa",
+        "label": "Alexa"
+       },
+       {
+        "value": "Hey Alfred",
+        "label": "Hey Alfred"
+       },
+       {
+        "value": "Hey Home Assistant",
+        "label": "Hey Home Assistant"
+       },
+       {
+        "value": "Hey Jarvis",
+        "label": "Hey Jarvis"
+       },
+       {
+        "value": "Hey Luna",
+        "label": "Hey Luna"
+       },
+       {
+        "value": "Hey Mycroft",
+        "label": "Hey Mycroft"
+       },
+       {
+        "value": "Hey Vesta",
+        "label": "Hey Vesta"
+       },
+       {
+        "value": "Ok Computer",
+        "label": "Ok Computer"
+       },
+       {
+        "value": "Ok Luna",
+        "label": "Ok Luna"
+       },
+       {
+        "value": "Ok Nova",
+        "label": "Ok Nova"
+       },
+       {
+        "value": "Ok Vesta",
+        "label": "Ok Vesta"
+       },
+       {
+        "value": "Okay Nabu",
+        "label": "Okay Nabu"
+       }
+      ],
+      "multiple": false,
+      "custom_value": false,
+      "sort": false
+     }
+    },
+    "name": "household_wake_word",
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "select": {
+      "options": [
+       {
+        "value": "off",
+        "label": "Off"
+       },
+       {
+        "value": "on",
+        "label": "On"
+       }
+      ],
+      "multiple": false,
+      "custom_value": false,
+      "sort": false
+     }
+    },
+    "name": "household_wake_sound",
+    "required": false,
+    "optional": true
+   }
+  ],
+  "errors": null,
+  "description_placeholders": null,
+  "last_step": null,
+  "preview": null,
+  "step_id": "devices"
+ },
+ "general": {
+  "type": "form",
+  "data_schema": [
+   {
+    "selector": {
+     "text": {
+      "multiline": false,
+      "multiple": false
+     }
+    },
+    "name": "user_name",
+    "description": {
+     "suggested_value": "Live Tester"
+    },
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "text": {
+      "multiline": false,
+      "multiple": false
+     }
+    },
+    "name": "search_city",
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "select": {
+      "options": [
+       "fewer",
+       "ai"
+      ],
+      "translation_key": "chip_titles",
+      "multiple": false,
+      "custom_value": false,
+      "sort": false
+     }
+    },
+    "name": "chip_titles",
+    "required": false,
+    "optional": true,
+    "default": "fewer"
+   },
+   {
+    "selector": {
+     "number": {
+      "min": 0.0,
+      "max": 100.0,
+      "mode": "box",
+      "unit_of_measurement": "%",
+      "step": 1.0
+     }
+    },
+    "name": "rain_threshold",
+    "required": false,
+    "optional": true,
+    "default": 30
+   },
+   {
+    "selector": {
+     "select": {
+      "options": [
+       "auto",
+       "12",
+       "24"
+      ],
+      "translation_key": "time_format",
+      "multiple": false,
+      "custom_value": false,
+      "sort": false
+     }
+    },
+    "name": "time_format",
+    "required": false,
+    "optional": true,
+    "default": "auto"
+   },
+   {
+    "selector": {
+     "boolean": {}
+    },
+    "name": "expert_mode",
+    "required": false,
+    "optional": true,
+    "default": false
+   }
+  ],
+  "errors": null,
+  "description_placeholders": {
+   "language": "en",
+   "time_format": "auto",
+   "user_name": "Live Tester"
+  },
+  "last_step": null,
+  "preview": null,
+  "step_id": "general"
+ },
+ "init": {
+  "type": "menu",
+  "data_schema": [
+   {
+    "type": "select",
+    "options": [
+     [
+      "search",
+      "search"
+     ],
+     [
+      "general",
+      "general"
+     ],
+     [
+      "assistant",
+      "assistant"
+     ],
+     [
+      "voice",
+      "voice"
+     ],
+     [
+      "devices",
+      "devices"
+     ],
+     [
+      "modules",
+      "modules"
+     ]
+    ],
+    "name": "next_step_id",
+    "required": false
+   }
+  ],
+  "menu_options": [
+   "search",
+   "general",
+   "assistant",
+   "voice",
+   "devices",
+   "modules"
+  ],
+  "description_placeholders": null,
+  "step_id": "init"
+ },
+ "memory": {
+  "type": "form",
+  "data_schema": [
+   {
+    "selector": {
+     "boolean": {}
+    },
+    "name": "memory",
+    "required": false,
+    "optional": true,
+    "default": false
+   },
+   {
+    "selector": {
+     "text": {
+      "multiline": true,
+      "multiple": false
+     }
+    },
+    "name": "memory_notes",
+    "required": false,
+    "optional": true
+   }
+  ],
+  "errors": null,
+  "description_placeholders": null,
+  "last_step": null,
+  "preview": null,
+  "step_id": "memory"
+ },
+ "modules": {
+  "type": "menu",
+  "data_schema": [
+   {
+    "type": "select",
+    "options": [
+     [
+      "memory",
+      "memory"
+     ],
+     [
+      "music",
+      "music"
+     ],
+     [
+      "web_search",
+      "web_search"
+     ],
+     [
+      "good_night",
+      "good_night"
+     ],
+     [
+      "display_agent",
+      "display_agent"
+     ],
+     [
+      "local_commands",
+      "local_commands"
+     ],
+     [
+      "weather",
+      "weather"
+     ],
+     [
+      "calendars",
+      "calendars"
+     ]
+    ],
+    "name": "next_step_id",
+    "required": false
+   }
+  ],
+  "menu_options": [
+   "memory",
+   "music",
+   "web_search",
+   "good_night",
+   "display_agent",
+   "local_commands",
+   "weather",
+   "calendars"
+  ],
+  "description_placeholders": null,
+  "step_id": "modules"
+ },
+ "voice": {
+  "type": "form",
+  "data_schema": [
+   {
+    "selector": {
+     "boolean": {}
+    },
+    "name": "speech",
+    "required": false,
+    "optional": true,
+    "default": false
+   },
+   {
+    "selector": {
+     "select": {
+      "options": [
+       {
+        "value": "",
+        "label": "Automatic"
+       },
+       {
+        "value": "openai_streaming",
+        "label": "OpenAI, streaming"
+       }
+      ],
+      "mode": "dropdown",
+      "multiple": false,
+      "custom_value": false,
+      "sort": false
+     }
+    },
+    "name": "speech_backend",
+    "required": false,
+    "optional": true,
+    "default": ""
+   },
+   {
+    "selector": {
+     "boolean": {}
+    },
+    "name": "smart_turn",
+    "required": false,
+    "optional": true,
+    "default": false
+   }
+  ],
+  "errors": {},
+  "description_placeholders": null,
+  "last_step": null,
+  "preview": null,
+  "step_id": "voice"
+ }
+}

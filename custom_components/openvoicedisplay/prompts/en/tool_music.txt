@@ -1,0 +1,1 @@
+Play and control music on the household speakers: search and play tracks, artists, albums, playlists or radio; pause, resume, stop, skip; set the volume; move the music to another speaker or group speakers. Leave speaker empty for the speaker the user is talking to. For volume, value is a level from 0 to 100, or + / - for a bit louder / quieter.

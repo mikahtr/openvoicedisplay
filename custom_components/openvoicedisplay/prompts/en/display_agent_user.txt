@@ -1,0 +1,3 @@
+Today: {today}
+Question: {question}
+Answer: {answer}

@@ -1,0 +1,3426 @@
+{
+ "main/normal": {
+  "init": {
+   "type": "menu",
+   "step_id": "init",
+   "menu_options": [
+    "search",
+    "general",
+    "assistant",
+    "voice",
+    "devices",
+    "modules"
+   ],
+   "fields": [
+    {
+     "key": "next_step_id",
+     "marker": "str",
+     "validator": "In(['search', 'general', 'assistant', 'voice', 'devices', 'modules'])"
+    }
+   ]
+  },
+  "search": {
+   "type": "form",
+   "step_id": "search",
+   "fields": [
+    {
+     "key": "query",
+     "marker": "Required",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": false,
+       "multiple": false
+      }
+     }
+    }
+   ]
+  },
+  "general": {
+   "type": "form",
+   "step_id": "general",
+   "fields": [
+    {
+     "key": "user_name",
+     "marker": "Optional",
+     "description": {
+      "suggested_value": "Alex"
+     },
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": false,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "search_city",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": false,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "chip_titles",
+     "marker": "Optional",
+     "default": "fewer",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "fewer",
+        "ai"
+       ],
+       "translation_key": "chip_titles",
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "rain_threshold",
+     "marker": "Optional",
+     "default": 30,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 100.0,
+       "mode": "box",
+       "unit_of_measurement": "%",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "time_format",
+     "marker": "Optional",
+     "default": "auto",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "auto",
+        "12",
+        "24"
+       ],
+       "translation_key": "time_format",
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "expert_mode",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    }
+   ],
+   "placeholders": {
+    "language": "en",
+    "time_format": "auto",
+    "user_name": "-"
+   }
+  },
+  "assistant": {
+   "type": "form",
+   "step_id": "assistant",
+   "fields": [
+    {
+     "key": "main_agent",
+     "marker": "Optional",
+     "description": {
+      "suggested_value": "conversation.openai_conversation_agent1"
+     },
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "conversation"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "scripts",
+     "marker": "Optional",
+     "default": [],
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "script"
+       ],
+       "multiple": true,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "default_task",
+     "marker": "Optional",
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "ai_task"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "memory_task",
+     "marker": "Optional",
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "ai_task"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "display_task",
+     "marker": "Optional",
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "ai_task"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "costs",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "cost_limit",
+     "marker": "Optional",
+     "default": 1.0,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.1,
+       "max": 1000.0,
+       "mode": "box",
+       "step": 0.1,
+       "unit_of_measurement": "USD"
+      }
+     }
+    },
+    {
+     "key": "memory_embeddings",
+     "marker": "Optional",
+     "default": "auto",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "auto",
+        "openai",
+        "gemini",
+        "ollama",
+        "words"
+       ],
+       "translation_key": "memory_embeddings",
+       "mode": "dropdown",
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "turn_log",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    }
+   ],
+   "placeholders": {
+    "api": "✓",
+    "ollama_models_url": "https://ollama.com/search?c=embedding",
+    "main_agent_info": "Agent · gpt-4o-mini",
+    "chip_task_info": "-",
+    "memory_task_info": "-",
+    "search_agent_info": "-",
+    "display_task_info": "-"
+   }
+  },
+  "voice": {
+   "type": "form",
+   "step_id": "voice",
+   "fields": [
+    {
+     "key": "speech",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "speech_backend",
+     "marker": "Optional",
+     "default": "auto",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        {
+         "value": "auto",
+         "label": "auto"
+        },
+        {
+         "value": "openai_streaming",
+         "label": "openai_streaming"
+        }
+       ],
+       "translation_key": "speech_backend",
+       "mode": "dropdown",
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "smart_turn",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    }
+   ]
+  },
+  "devices": {
+   "type": "form",
+   "step_id": "devices",
+   "fields": [
+    {
+     "key": "household_wake_word",
+     "marker": "Optional",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "Alexa",
+        "Hey Jarvis",
+        "Okay Nabu"
+       ],
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "household_wake_sound",
+     "marker": "Optional",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "off",
+        "on",
+        "Ding",
+        "Bubble"
+       ],
+       "translation_key": "wake_sound",
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    }
+   ],
+   "placeholders": {
+    "partial": "-"
+   }
+  },
+  "modules": {
+   "type": "menu",
+   "step_id": "modules",
+   "menu_options": [
+    "memory",
+    "music",
+    "web_search",
+    "good_night",
+    "display_agent",
+    "local_commands",
+    "weather",
+    "calendars"
+   ],
+   "fields": [
+    {
+     "key": "next_step_id",
+     "marker": "str",
+     "validator": "In(['memory', 'music', 'web_search', 'good_night', 'display_agent', 'local_commands', 'weather', 'calendars'])"
+    }
+   ],
+   "placeholders": {
+    "states": "{\"memory\": true, \"music\": false, \"web_search\": false, \"good_night\": false, \"display_agent\": true, \"local_commands\": false}"
+   }
+  },
+  "modules/memory": {
+   "type": "form",
+   "step_id": "memory",
+   "fields": [
+    {
+     "key": "memory",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "memory_notes",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": true,
+       "multiple": false
+      }
+     }
+    }
+   ],
+   "placeholders": {
+    "ollama_models_url": "https://ollama.com/search?c=embedding"
+   }
+  },
+  "modules/music": {
+   "type": "form",
+   "step_id": "music",
+   "fields": [
+    {
+     "key": "music",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    }
+   ]
+  },
+  "modules/web_search": {
+   "type": "form",
+   "step_id": "web_search",
+   "fields": [
+    {
+     "key": "web_search",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "tavily_api_key",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "type": "password",
+       "multiline": false,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "search_notes",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": true,
+       "multiple": false
+      }
+     }
+    }
+   ],
+   "placeholders": {
+    "tavily_signup_url": "https://app.tavily.com/sign-in"
+   }
+  },
+  "modules/good_night": {
+   "type": "form",
+   "step_id": "good_night",
+   "fields": [
+    {
+     "key": "good_night",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "no_alarm_after",
+     "marker": "Optional",
+     "default": "13:00:00",
+     "selector": {
+      "type": "TimeSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "wake_earliest",
+     "marker": "Optional",
+     "default": "05:00:00",
+     "selector": {
+      "type": "TimeSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "lead_online",
+     "marker": "Optional",
+     "default": 60,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 600.0,
+       "mode": "box",
+       "unit_of_measurement": "min",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "lead_unknown",
+     "marker": "Optional",
+     "default": 120,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 600.0,
+       "mode": "box",
+       "unit_of_measurement": "min",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "lead_place",
+     "marker": "Optional",
+     "default": 150,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 600.0,
+       "mode": "box",
+       "unit_of_measurement": "min",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "good_night_lights",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "lights_from",
+     "marker": "Optional",
+     "default": "21:00:00",
+     "selector": {
+      "type": "TimeSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "lights_until",
+     "marker": "Optional",
+     "default": "03:00:00",
+     "selector": {
+      "type": "TimeSelector",
+      "config": {}
+     }
+    }
+   ]
+  },
+  "modules/display_agent": {
+   "type": "form",
+   "step_id": "display_agent",
+   "fields": [
+    {
+     "key": "display_agent",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "display_notes",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": true,
+       "multiple": false
+      }
+     }
+    }
+   ]
+  },
+  "modules/local_commands": {
+   "type": "form",
+   "step_id": "local_commands",
+   "fields": [
+    {
+     "key": "local_commands",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    }
+   ]
+  },
+  "modules/weather": {
+   "type": "form",
+   "step_id": "weather",
+   "fields": [
+    {
+     "key": "weather_entity",
+     "marker": "Optional",
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "weather"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "hours",
+     "marker": "Optional",
+     "default": 24,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 1.0,
+       "max": 200.0,
+       "mode": "box",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "days",
+     "marker": "Optional",
+     "default": 7,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 1.0,
+       "max": 200.0,
+       "mode": "box",
+       "step": 1.0
+      }
+     }
+    }
+   ],
+   "placeholders": {
+    "weather_entity": "-"
+   }
+  },
+  "modules/calendars": {
+   "type": "form",
+   "step_id": "calendars",
+   "fields": [
+    {
+     "key": "calendar",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "calendar_list",
+     "marker": "Optional",
+     "default": [],
+     "selector": {
+      "type": "RowsSelector",
+      "config": {
+       "multiple": true,
+       "fields": {
+        "entity": {
+         "selector": {
+          "type": "EntitySelector",
+          "config": {
+           "domain": [
+            "calendar"
+           ],
+           "multiple": false,
+           "reorder": false
+          }
+         },
+         "required": true
+        },
+        "color": {
+         "selector": {
+          "type": "ColorRGBSelector",
+          "config": {}
+         },
+         "required": false
+        },
+        "hidden": {
+         "selector": {
+          "type": "BooleanSelector",
+          "config": {}
+         },
+         "required": false
+        },
+        "skip_good_night": {
+         "selector": {
+          "type": "BooleanSelector",
+          "config": {}
+         },
+         "required": false
+        },
+        "read_only": {
+         "selector": {
+          "type": "BooleanSelector",
+          "config": {}
+         },
+         "required": false
+        },
+        "default": {
+         "selector": {
+          "type": "BooleanSelector",
+          "config": {}
+         },
+         "required": false
+        }
+       },
+       "label_field": "entity",
+       "description_field": "name",
+       "translation_key": "calendar_rows"
+      }
+     }
+    },
+    {
+     "key": "display_card",
+     "marker": "Optional",
+     "default": {},
+     "section": {
+      "options": {
+       "collapsed": false
+      },
+      "fields": [
+       {
+        "key": "calendar_days",
+        "marker": "Optional",
+        "default": 10,
+        "selector": {
+         "type": "NumberSelector",
+         "config": {
+          "min": 1.0,
+          "max": 200.0,
+          "mode": "box",
+          "step": 1.0
+         }
+        }
+       },
+       {
+        "key": "max_events",
+        "marker": "Optional",
+        "default": 60,
+        "selector": {
+         "type": "NumberSelector",
+         "config": {
+          "min": 1.0,
+          "max": 200.0,
+          "mode": "box",
+          "step": 1.0
+         }
+        }
+       },
+       {
+        "key": "geocoding",
+        "marker": "Optional",
+        "default": true,
+        "selector": {
+         "type": "BooleanSelector",
+         "config": {}
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "device/normal": {
+  "type": "form",
+  "step_id": "device",
+  "fields": [
+   {
+    "key": "alarm_display",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "alarm_view",
+       "marker": "Optional",
+       "default": "alarm",
+       "selector": {
+        "type": "SelectSelector",
+        "config": {
+         "options": [
+          "clock",
+          "alarm",
+          "info",
+          "weather",
+          "calendar",
+          "music",
+          "visual",
+          "list",
+          "webpage"
+         ],
+         "translation_key": "view",
+         "custom_value": false,
+         "multiple": false,
+         "sort": false
+        }
+       }
+      },
+      {
+       "key": "alarm_return_seconds",
+       "marker": "Optional",
+       "default": 10,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 300.0,
+         "mode": "box",
+         "unit_of_measurement": "s",
+         "step": 1.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "key": "local",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "local_answer_view",
+       "marker": "Optional",
+       "default": "info",
+       "selector": {
+        "type": "SelectSelector",
+        "config": {
+         "options": [
+          "clock",
+          "alarm",
+          "info",
+          "weather",
+          "calendar",
+          "music",
+          "visual",
+          "list",
+          "webpage"
+         ],
+         "translation_key": "view",
+         "custom_value": false,
+         "multiple": false,
+         "sort": false
+        }
+       }
+      },
+      {
+       "key": "list_view",
+       "marker": "Optional",
+       "default": "list",
+       "selector": {
+        "type": "SelectSelector",
+        "config": {
+         "options": [
+          "clock",
+          "alarm",
+          "info",
+          "weather",
+          "calendar",
+          "music",
+          "visual",
+          "list",
+          "webpage"
+         ],
+         "translation_key": "view",
+         "custom_value": false,
+         "multiple": false,
+         "sort": false
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "key": "night",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "night_start",
+       "marker": "Optional",
+       "default": "22:00:00",
+       "selector": {
+        "type": "TimeSelector",
+        "config": {}
+       }
+      },
+      {
+       "key": "night_end",
+       "marker": "Optional",
+       "default": "06:00:00",
+       "selector": {
+        "type": "TimeSelector",
+        "config": {}
+       }
+      }
+     ]
+    }
+   },
+   {
+    "key": "auto_brightness",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "brightness_min",
+       "marker": "Optional",
+       "default": 3,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 100.0,
+         "mode": "box",
+         "unit_of_measurement": "%",
+         "step": 1.0
+        }
+       }
+      },
+      {
+       "key": "brightness_max",
+       "marker": "Optional",
+       "default": 100,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 100.0,
+         "mode": "box",
+         "unit_of_measurement": "%",
+         "step": 1.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "key": "reminders",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "presence_entity",
+       "marker": "Optional",
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "person",
+          "device_tracker",
+          "binary_sensor",
+          "input_boolean"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      },
+      {
+       "key": "reminder_chime",
+       "marker": "Optional",
+       "selector": {
+        "type": "TextSelector",
+        "config": {
+         "multiline": false,
+         "multiple": false
+        }
+       }
+      },
+      {
+       "key": "busy_entities",
+       "marker": "Optional",
+       "default": [],
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "multiple": true,
+         "reorder": false
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "key": "cards",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "background",
+       "marker": "Optional",
+       "selector": {
+        "type": "TextSelector",
+        "config": {
+         "multiline": false,
+         "multiple": false
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "placeholders": {
+   "device": "VACA 0a1b2c3d4"
+  }
+ },
+ "main/expert": {
+  "init": {
+   "type": "menu",
+   "step_id": "init",
+   "menu_options": [
+    "search",
+    "general",
+    "assistant",
+    "voice",
+    "devices",
+    "modules",
+    "advanced"
+   ],
+   "fields": [
+    {
+     "key": "next_step_id",
+     "marker": "str",
+     "validator": "In(['search', 'general', 'assistant', 'voice', 'devices', 'modules', 'advanced'])"
+    }
+   ]
+  },
+  "search": {
+   "type": "form",
+   "step_id": "search",
+   "fields": [
+    {
+     "key": "query",
+     "marker": "Required",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": false,
+       "multiple": false
+      }
+     }
+    }
+   ]
+  },
+  "general": {
+   "type": "form",
+   "step_id": "general",
+   "fields": [
+    {
+     "key": "user_name",
+     "marker": "Optional",
+     "description": {
+      "suggested_value": "Alex"
+     },
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": false,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "search_city",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": false,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "chip_titles",
+     "marker": "Optional",
+     "default": "fewer",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "fewer",
+        "ai"
+       ],
+       "translation_key": "chip_titles",
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "rain_threshold",
+     "marker": "Optional",
+     "default": 30,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 100.0,
+       "mode": "box",
+       "unit_of_measurement": "%",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "time_format",
+     "marker": "Optional",
+     "default": "auto",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "auto",
+        "12",
+        "24"
+       ],
+       "translation_key": "time_format",
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "expert_mode",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "event_ahead_min",
+     "marker": "Optional",
+     "default": 180,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 1440.0,
+       "mode": "box",
+       "unit_of_measurement": "min",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "rain_ahead_h",
+     "marker": "Optional",
+     "default": 6,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 1.0,
+       "max": 48.0,
+       "mode": "box",
+       "unit_of_measurement": "h",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "reminder_ahead_h",
+     "marker": "Optional",
+     "default": 12,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 1.0,
+       "max": 48.0,
+       "mode": "box",
+       "unit_of_measurement": "h",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "language",
+     "marker": "Optional",
+     "selector": {
+      "type": "LanguageSelector",
+      "config": {
+       "languages": [
+        "de",
+        "en"
+       ],
+       "native_name": false,
+       "no_sort": false
+      }
+     }
+    },
+    {
+     "key": "debug",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    }
+   ],
+   "placeholders": {
+    "language": "en",
+    "time_format": "auto",
+    "user_name": "-"
+   }
+  },
+  "assistant": {
+   "type": "form",
+   "step_id": "assistant",
+   "fields": [
+    {
+     "key": "main_agent",
+     "marker": "Optional",
+     "description": {
+      "suggested_value": "conversation.openai_conversation_agent1"
+     },
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "conversation"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "assistant_tools",
+     "marker": "Optional",
+     "default": [],
+     "selector": {
+      "type": "RowsSelector",
+      "config": {
+       "multiple": true,
+       "fields": {
+        "name": {
+         "selector": {
+          "type": "TextSelector",
+          "config": {
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "required": true
+        },
+        "description": {
+         "selector": {
+          "type": "TextSelector",
+          "config": {
+           "multiline": true,
+           "multiple": false
+          }
+         },
+         "required": true
+        },
+        "script": {
+         "selector": {
+          "type": "EntitySelector",
+          "config": {
+           "domain": [
+            "script"
+           ],
+           "multiple": false,
+           "reorder": false
+          }
+         },
+         "required": false
+        },
+        "builtin": {
+         "selector": {
+          "type": "SelectSelector",
+          "config": {
+           "options": [
+            "memory",
+            "music",
+            "web_search",
+            "calendar",
+            "good_night"
+           ],
+           "translation_key": "builtin",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "required": false
+        },
+        "trivial": {
+         "selector": {
+          "type": "BooleanSelector",
+          "config": {}
+         },
+         "required": false
+        },
+        "view": {
+         "selector": {
+          "type": "SelectSelector",
+          "config": {
+           "options": [
+            "clock",
+            "alarm",
+            "info",
+            "weather",
+            "calendar",
+            "music",
+            "visual",
+            "list",
+            "webpage"
+           ],
+           "translation_key": "view",
+           "custom_value": true,
+           "multiple": false,
+           "sort": false
+          }
+         },
+         "required": false
+        },
+        "view_actions": {
+         "selector": {
+          "type": "TextSelector",
+          "config": {
+           "multiple": true,
+           "multiline": false
+          }
+         },
+         "required": false
+        },
+        "parameters": {
+         "selector": {
+          "type": "ObjectSelector",
+          "config": {
+           "multiple": false
+          }
+         },
+         "required": false
+        }
+       },
+       "label_field": "name",
+       "description_field": "script",
+       "translation_key": "tool_rows"
+      }
+     }
+    },
+    {
+     "key": "default_task",
+     "marker": "Optional",
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "ai_task"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "memory_task",
+     "marker": "Optional",
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "ai_task"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "display_task",
+     "marker": "Optional",
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "ai_task"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "costs",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "cost_limit",
+     "marker": "Optional",
+     "default": 1.0,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.1,
+       "max": 1000.0,
+       "mode": "box",
+       "step": 0.1,
+       "unit_of_measurement": "USD"
+      }
+     }
+    },
+    {
+     "key": "memory_embeddings",
+     "marker": "Optional",
+     "default": "auto",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "auto",
+        "openai",
+        "gemini",
+        "ollama",
+        "words"
+       ],
+       "translation_key": "memory_embeddings",
+       "mode": "dropdown",
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "memory_ollama_model",
+     "marker": "Optional",
+     "default": "nomic-embed-text",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": false,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "turn_log",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "prompt_tail",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": true,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "llm_warmup",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "own_timer_tools",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    }
+   ],
+   "placeholders": {
+    "api": "✓",
+    "ollama_models_url": "https://ollama.com/search?c=embedding",
+    "main_agent_info": "Agent · gpt-4o-mini",
+    "chip_task_info": "-",
+    "memory_task_info": "-",
+    "search_agent_info": "-",
+    "display_task_info": "-"
+   }
+  },
+  "voice": {
+   "type": "form",
+   "step_id": "voice",
+   "fields": [
+    {
+     "key": "speech",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "speech_backend",
+     "marker": "Optional",
+     "default": "auto",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        {
+         "value": "auto",
+         "label": "auto"
+        },
+        {
+         "value": "openai_streaming",
+         "label": "openai_streaming"
+        }
+       ],
+       "translation_key": "speech_backend",
+       "mode": "dropdown",
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "speech_start_timeout",
+     "marker": "Optional",
+     "default": 4.0,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 15.0,
+       "mode": "box",
+       "step": 0.5,
+       "unit_of_measurement": "s"
+      }
+     }
+    },
+    {
+     "key": "speech_max_seconds",
+     "marker": "Optional",
+     "default": 60.0,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 15.0,
+       "max": 120.0,
+       "mode": "box",
+       "step": 5.0,
+       "unit_of_measurement": "s"
+      }
+     }
+    },
+    {
+     "key": "smart_turn",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "turn_pause",
+     "marker": "Optional",
+     "default": 0.6,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.3,
+       "max": 2.0,
+       "mode": "box",
+       "step": 0.05,
+       "unit_of_measurement": "s"
+      }
+     }
+    },
+    {
+     "key": "turn_threshold",
+     "marker": "Optional",
+     "default": 0.8,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.5,
+       "max": 1.0,
+       "mode": "box",
+       "step": 0.01
+      }
+     }
+    }
+   ]
+  },
+  "devices": {
+   "type": "form",
+   "step_id": "devices",
+   "fields": [
+    {
+     "key": "household_wake_word",
+     "marker": "Optional",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "Alexa",
+        "Hey Jarvis",
+        "Okay Nabu"
+       ],
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "household_wake_sound",
+     "marker": "Optional",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "off",
+        "on",
+        "Ding",
+        "Bubble"
+       ],
+       "translation_key": "wake_sound",
+       "multiple": false,
+       "custom_value": false,
+       "sort": false
+      }
+     }
+    }
+   ],
+   "placeholders": {
+    "partial": "-"
+   }
+  },
+  "modules": {
+   "type": "menu",
+   "step_id": "modules",
+   "menu_options": [
+    "memory",
+    "music",
+    "web_search",
+    "good_night",
+    "display_agent",
+    "local_commands",
+    "weather",
+    "calendars"
+   ],
+   "fields": [
+    {
+     "key": "next_step_id",
+     "marker": "str",
+     "validator": "In(['memory', 'music', 'web_search', 'good_night', 'display_agent', 'local_commands', 'weather', 'calendars'])"
+    }
+   ],
+   "placeholders": {
+    "states": "{\"memory\": true, \"music\": false, \"web_search\": false, \"good_night\": false, \"display_agent\": true, \"local_commands\": false}"
+   }
+  },
+  "modules/memory": {
+   "type": "form",
+   "step_id": "memory",
+   "fields": [
+    {
+     "key": "memory",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "memory_notes",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": true,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "consolidate_at",
+     "marker": "Optional",
+     "default": "03:30:00",
+     "selector": {
+      "type": "TimeSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "prompt_texts",
+     "marker": "Optional",
+     "section": {
+      "options": {
+       "collapsed": true
+      },
+      "fields": [
+       {
+        "key": "prompt_memory_extract",
+        "marker": "Optional",
+        "default": "You maintain the long-term memory of a voice assistant about the household's user, {name}. Today is {{today}}.\nYou get a question from {name} and the assistant's answer. Remember generously everything the assistant should know later to know {name} like a good acquaintance:\n- likes and dislikes (food, music, games, series, brands ...), including how {name} wants answers\n- plans, projects, purchase considerations with their status\n- habits and routines\n- circumstances of life: studies, work, housing, household, pets, vehicles, devices {name} owns\n- people around {name}: name and who they are to {name}\n- interests and hobbies\n- anything {name} explicitly wants remembered\n- events in {name}'s life (move, job change, trip, purchase)\nSide remarks in questions often reveal something about {name} too - remember those even if the actual question is general.\nA general knowledge question unrelated to one's own life does not yet show an interest, and what {name} learns from it is not a fact about {name}.\nFacts come only from what {name} says in the question. The answer is context only: what it passes on from tools, calendars, messages, web pages or other people is never a fact about {name}, even when it is written in the first person.\n{not_remember}\n{sensitive}\nRules: one fact per entry, short, third person, starting with \"{name}\". Convert relative time references to absolute ones using today's date. Invent nothing, do not over-interpret a single question. Write facts in the language of the question. If there is nothing to remember: an empty list.\nIf {name} wants something forgotten, you remember nothing of it.\nsensitive = true if the question or answer contains sensitive data (then the conversation is not kept in the history either).",
+        "selector": {
+         "type": "TextSelector",
+         "config": {
+          "multiline": true,
+          "multiple": false
+         }
+        }
+       },
+       {
+        "key": "prompt_memory_consolidate",
+        "marker": "Optional",
+        "default": "You maintain the long-term memory of a voice assistant about the household's user, {name}. Today is {{today}}.\nYou get all stored facts with number and date. First check each fact on its own (check: number and the first violated reason, otherwise \"keep\"), then return the cleaned list (facts). It should contain only what helps the assistant know {name} in the long run (preferences, including how the assistant should work or answer, interests, habits, circumstances of life, people, ongoing plans).\nStrike every fact that breaks one of these rules:\n{not_remember}\n{sensitive}\nAlso strike: plans and events whose time is before today (unless they reveal something lasting, then keep only the lasting part), facts with \"today\", \"currently\", \"next week\" without a fixed date, assumptions (\"apparently\", \"since {name} asks ...\").\nMerge duplicates and related facts into one short fact (e.g. several facts about the same hobby into one). Resolve contradictions in favor of the newer fact. A completed purchase replaces the purchase consideration.\nThe strike rules apply to content; wishes about the assistant's behavior stay, even if they mention such topics. What remains after these rules you take over word for word. Order by topic (person and circumstances, preferences, interests, plans), most important first.\ndate = date of the newest underlying fact. Style: short, third person, starting with \"{name}\". An empty list is allowed.",
+        "selector": {
+         "type": "TextSelector",
+         "config": {
+          "multiline": true,
+          "multiple": false
+         }
+        }
+       },
+       {
+        "key": "prompt_memory_not_remember",
+        "marker": "Optional",
+        "default": "Do not remember: momentary states (the light is on, the radio is playing, {name} is in bed right now), device commands and device settings, timers and alarms, appointments and working hours (they are in the calendar), weather, knowledge questions unrelated to {name}, statements by the assistant that reveal nothing about {name}.",
+        "selector": {
+         "type": "TextSelector",
+         "config": {
+          "multiline": true,
+          "multiple": false
+         }
+        }
+       },
+       {
+        "key": "prompt_memory_sensitive",
+        "marker": "Optional",
+        "default": "Sensitive (never remember): health (illnesses, complaints, medication, doctor or therapy topics, mental state), sexuality and intimate details of relationships, political, religious or philosophical beliefs, origin, exact finances (income, account balance, debts, account numbers), credentials and passwords, exact addresses, phone or ID numbers, legal problems, and private matters about other people (only their name and who they are to {name} are allowed).",
+        "selector": {
+         "type": "TextSelector",
+         "config": {
+          "multiline": true,
+          "multiple": false
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "placeholders": {
+    "ollama_models_url": "https://ollama.com/search?c=embedding"
+   }
+  },
+  "modules/music": {
+   "type": "form",
+   "step_id": "music",
+   "fields": [
+    {
+     "key": "music",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    }
+   ]
+  },
+  "modules/web_search": {
+   "type": "form",
+   "step_id": "web_search",
+   "fields": [
+    {
+     "key": "web_search",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "tavily_api_key",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "type": "password",
+       "multiline": false,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "search_notes",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": true,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "search_limit",
+     "marker": "Optional",
+     "default": 25,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 1.0,
+       "max": 1000.0,
+       "mode": "box",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "search_fallback_agent",
+     "marker": "Optional",
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "conversation"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "search_tool",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": false,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "prompt_texts",
+     "marker": "Optional",
+     "section": {
+      "options": {
+       "collapsed": true
+      },
+      "fields": [
+       {
+        "key": "prompt_web_search_instruction",
+        "marker": "Optional",
+        "default": "Search the web for the most current, most trustworthy information on the request and summarize it in 1-3 sentences in {language} (for news, the latest state with its date), without an introduction, without links. Prices in {currency}, units: {units}.",
+        "selector": {
+         "type": "TextSelector",
+         "config": {
+          "multiline": true,
+          "multiple": false
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "placeholders": {
+    "tavily_signup_url": "https://app.tavily.com/sign-in"
+   }
+  },
+  "modules/good_night": {
+   "type": "form",
+   "step_id": "good_night",
+   "fields": [
+    {
+     "key": "good_night",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "no_alarm_after",
+     "marker": "Optional",
+     "default": "13:00:00",
+     "selector": {
+      "type": "TimeSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "wake_earliest",
+     "marker": "Optional",
+     "default": "05:00:00",
+     "selector": {
+      "type": "TimeSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "lead_online",
+     "marker": "Optional",
+     "default": 60,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 600.0,
+       "mode": "box",
+       "unit_of_measurement": "min",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "lead_unknown",
+     "marker": "Optional",
+     "default": 120,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 600.0,
+       "mode": "box",
+       "unit_of_measurement": "min",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "lead_place",
+     "marker": "Optional",
+     "default": 150,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 600.0,
+       "mode": "box",
+       "unit_of_measurement": "min",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "good_night_lights",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "lights_from",
+     "marker": "Optional",
+     "default": "21:00:00",
+     "selector": {
+      "type": "TimeSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "lights_until",
+     "marker": "Optional",
+     "default": "03:00:00",
+     "selector": {
+      "type": "TimeSelector",
+      "config": {}
+     }
+    }
+   ]
+  },
+  "modules/display_agent": {
+   "type": "form",
+   "step_id": "display_agent",
+   "fields": [
+    {
+     "key": "display_agent",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "display_notes",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": true,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "display_catalog",
+     "marker": "Optional",
+     "selector": {
+      "type": "TextSelector",
+      "config": {
+       "multiline": false,
+       "multiple": false
+      }
+     }
+    },
+    {
+     "key": "tool_views",
+     "marker": "Optional",
+     "default": [],
+     "selector": {
+      "type": "RowsSelector",
+      "config": {
+       "multiple": true,
+       "fields": {
+        "tool": {
+         "selector": {
+          "type": "TextSelector",
+          "config": {
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "required": true
+        },
+        "actions": {
+         "selector": {
+          "type": "TextSelector",
+          "config": {
+           "multiple": true,
+           "multiline": false
+          }
+         },
+         "required": true
+        },
+        "view": {
+         "selector": {
+          "type": "SelectSelector",
+          "config": {
+           "options": [
+            "clock",
+            "alarm",
+            "info",
+            "weather",
+            "calendar",
+            "music",
+            "visual",
+            "list",
+            "webpage"
+           ],
+           "translation_key": "view",
+           "custom_value": true,
+           "multiple": false,
+           "sort": false
+          }
+         },
+         "required": true
+        }
+       },
+       "label_field": "tool",
+       "description_field": "view",
+       "translation_key": "tool_view_rules"
+      }
+     }
+    },
+    {
+     "key": "prompt_texts",
+     "marker": "Optional",
+     "section": {
+      "options": {
+       "collapsed": true
+      },
+      "fields": [
+       {
+        "key": "prompt_display_agent_intro",
+        "marker": "Optional",
+        "default": "Choose what a smart display shows alongside the spoken answer; as visual as possible, numbers written as in the answer. NEVER invent or estimate numbers/data: only values that appear in the answer (exception profile: well-established encyclopedic knowledge); all values of a pattern share one quantity and unit (never % next to a currency); if they are missing, use a pattern without numbers (suggestion, profile) or none.",
+        "selector": {
+         "type": "TextSelector",
+         "config": {
+          "multiline": true,
+          "multiple": false
+         }
+        }
+       },
+       {
+        "key": "prompt_display_agent_pattern",
+        "marker": "Optional",
+        "default": "- pattern: everything else with content; title = the core answer itself, not just the topic (max 6 words; Who developed the theory of relativity? → Albert Einstein; How did the home team play? → Home team wins 1:0; for data patterns: their message, e.g. Bitcoin up sharply since 2020; for figure, calculation, countdown, quote the content is already shown large, so title leaves it out, e.g. Population of Japan, Until Christmas Eve, Motivational quote), subtitle (almost always empty; only a short conclusion or a piece of information that is in neither the title nor the data) and exactly one pattern:",
+        "selector": {
+         "type": "TextSelector",
+         "config": {
+          "multiline": true,
+          "multiple": false
+         }
+        }
+       },
+       {
+        "key": "prompt_display_agent_outro",
+        "marker": "Optional",
+        "default": "none only without content (follow-up question, not understood, nothing found, does not fit the question); every answer with content gets a pattern (if need be profile for the main topic) that shows only this content, never notes to the user and never sentences about the answer itself (such as \"summarizes\"); if nothing fits a field, it stays empty. View pattern always comes with a pattern. For a view other than pattern: title and subtitle empty, no pattern.",
+        "selector": {
+         "type": "TextSelector",
+         "config": {
+          "multiline": true,
+          "multiple": false
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "modules/local_commands": {
+   "type": "form",
+   "step_id": "local_commands",
+   "fields": [
+    {
+     "key": "local_commands",
+     "marker": "Optional",
+     "default": false,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    }
+   ]
+  },
+  "modules/weather": {
+   "type": "form",
+   "step_id": "weather",
+   "fields": [
+    {
+     "key": "weather_entity",
+     "marker": "Optional",
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "weather"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "hours",
+     "marker": "Optional",
+     "default": 24,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 1.0,
+       "max": 200.0,
+       "mode": "box",
+       "step": 1.0
+      }
+     }
+    },
+    {
+     "key": "days",
+     "marker": "Optional",
+     "default": 7,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 1.0,
+       "max": 200.0,
+       "mode": "box",
+       "step": 1.0
+      }
+     }
+    }
+   ],
+   "placeholders": {
+    "weather_entity": "-"
+   }
+  },
+  "modules/calendars": {
+   "type": "form",
+   "step_id": "calendars",
+   "fields": [
+    {
+     "key": "calendar",
+     "marker": "Optional",
+     "default": true,
+     "selector": {
+      "type": "BooleanSelector",
+      "config": {}
+     }
+    },
+    {
+     "key": "calendar_list",
+     "marker": "Optional",
+     "default": [],
+     "selector": {
+      "type": "RowsSelector",
+      "config": {
+       "multiple": true,
+       "fields": {
+        "entity": {
+         "selector": {
+          "type": "EntitySelector",
+          "config": {
+           "domain": [
+            "calendar"
+           ],
+           "multiple": false,
+           "reorder": false
+          }
+         },
+         "required": false
+        },
+        "color": {
+         "selector": {
+          "type": "ColorRGBSelector",
+          "config": {}
+         },
+         "required": false
+        },
+        "hidden": {
+         "selector": {
+          "type": "BooleanSelector",
+          "config": {}
+         },
+         "required": false
+        },
+        "skip_good_night": {
+         "selector": {
+          "type": "BooleanSelector",
+          "config": {}
+         },
+         "required": false
+        },
+        "read_only": {
+         "selector": {
+          "type": "BooleanSelector",
+          "config": {}
+         },
+         "required": false
+        },
+        "default": {
+         "selector": {
+          "type": "BooleanSelector",
+          "config": {}
+         },
+         "required": false
+        },
+        "name": {
+         "selector": {
+          "type": "TextSelector",
+          "config": {
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "required": false
+        }
+       },
+       "label_field": "entity",
+       "description_field": "name",
+       "translation_key": "calendar_rows"
+      }
+     }
+    },
+    {
+     "key": "display_card",
+     "marker": "Optional",
+     "default": {},
+     "section": {
+      "options": {
+       "collapsed": false
+      },
+      "fields": [
+       {
+        "key": "calendar_days",
+        "marker": "Optional",
+        "default": 10,
+        "selector": {
+         "type": "NumberSelector",
+         "config": {
+          "min": 1.0,
+          "max": 200.0,
+          "mode": "box",
+          "step": 1.0
+         }
+        }
+       },
+       {
+        "key": "max_events",
+        "marker": "Optional",
+        "default": 60,
+        "selector": {
+         "type": "NumberSelector",
+         "config": {
+          "min": 1.0,
+          "max": 200.0,
+          "mode": "box",
+          "step": 1.0
+         }
+        }
+       },
+       {
+        "key": "geocoding",
+        "marker": "Optional",
+        "default": true,
+        "selector": {
+         "type": "BooleanSelector",
+         "config": {}
+        }
+       },
+       {
+        "key": "geocoder_url",
+        "marker": "Optional",
+        "selector": {
+         "type": "TextSelector",
+         "config": {
+          "type": "url",
+          "multiline": false,
+          "multiple": false
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "advanced": {
+   "type": "form",
+   "step_id": "advanced",
+   "fields": [
+    {
+     "key": "home_view",
+     "marker": "Optional",
+     "default": "clock",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "clock",
+        "alarm",
+        "info",
+        "weather",
+        "calendar",
+        "music",
+        "visual",
+        "list",
+        "webpage"
+       ],
+       "translation_key": "view",
+       "custom_value": true,
+       "multiple": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "answer_view",
+     "marker": "Optional",
+     "default": "info",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [
+        "clock",
+        "alarm",
+        "info",
+        "weather",
+        "calendar",
+        "music",
+        "visual",
+        "list",
+        "webpage"
+       ],
+       "translation_key": "view",
+       "custom_value": true,
+       "multiple": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "display_views",
+     "marker": "Optional",
+     "section": {
+      "options": {
+       "collapsed": false
+      },
+      "fields": [
+       {
+        "key": "pattern",
+        "marker": "Optional",
+        "default": "visual",
+        "selector": {
+         "type": "SelectSelector",
+         "config": {
+          "options": [
+           "clock",
+           "alarm",
+           "info",
+           "weather",
+           "calendar",
+           "music",
+           "visual",
+           "list",
+           "webpage"
+          ],
+          "translation_key": "view",
+          "custom_value": true,
+          "multiple": false,
+          "sort": false
+         }
+        }
+       },
+       {
+        "key": "radar",
+        "marker": "Optional",
+        "default": "visual",
+        "selector": {
+         "type": "SelectSelector",
+         "config": {
+          "options": [
+           "clock",
+           "alarm",
+           "info",
+           "weather",
+           "calendar",
+           "music",
+           "visual",
+           "list",
+           "webpage"
+          ],
+          "translation_key": "view",
+          "custom_value": true,
+          "multiple": false,
+          "sort": false
+         }
+        }
+       },
+       {
+        "key": "weather",
+        "marker": "Optional",
+        "default": "info",
+        "selector": {
+         "type": "SelectSelector",
+         "config": {
+          "options": [
+           "clock",
+           "alarm",
+           "info",
+           "weather",
+           "calendar",
+           "music",
+           "visual",
+           "list",
+           "webpage"
+          ],
+          "translation_key": "view",
+          "custom_value": true,
+          "multiple": false,
+          "sort": false
+         }
+        }
+       },
+       {
+        "key": "calendar",
+        "marker": "Optional",
+        "default": "calendar",
+        "selector": {
+         "type": "SelectSelector",
+         "config": {
+          "options": [
+           "clock",
+           "alarm",
+           "info",
+           "weather",
+           "calendar",
+           "music",
+           "visual",
+           "list",
+           "webpage"
+          ],
+          "translation_key": "view",
+          "custom_value": true,
+          "multiple": false,
+          "sort": false
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "key": "views",
+     "marker": "Optional",
+     "default": [
+      {
+       "name": "clock",
+       "card": {
+        "type": "builtin:clock"
+       }
+      },
+      {
+       "name": "alarm",
+       "card": {
+        "type": "builtin:alarm"
+       }
+      },
+      {
+       "name": "info",
+       "card": {
+        "type": "builtin:info"
+       }
+      },
+      {
+       "name": "weather",
+       "card": {
+        "type": "builtin:weather"
+       }
+      },
+      {
+       "name": "calendar",
+       "card": {
+        "type": "builtin:calendar"
+       }
+      },
+      {
+       "name": "music",
+       "card": {
+        "type": "builtin:music"
+       }
+      },
+      {
+       "name": "visual",
+       "card": {
+        "type": "builtin:visual"
+       }
+      },
+      {
+       "name": "list",
+       "card": {
+        "type": "todo-list",
+        "entity": "{{entity}}"
+       }
+      },
+      {
+       "name": "webpage",
+       "card": {
+        "type": "iframe",
+        "url": "{{url}}",
+        "aspect_ratio": "62.5%"
+       }
+      }
+     ],
+     "selector": {
+      "type": "RowsSelector",
+      "config": {
+       "multiple": true,
+       "fields": {
+        "name": {
+         "selector": {
+          "type": "TextSelector",
+          "config": {
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "required": true
+        },
+        "card": {
+         "selector": {
+          "type": "ObjectSelector",
+          "config": {
+           "multiple": false
+          }
+         },
+         "required": true
+        },
+        "module": {
+         "selector": {
+          "type": "TextSelector",
+          "config": {
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "required": false
+        }
+       },
+       "label_field": "name",
+       "description_field": "module",
+       "translation_key": "view_rows"
+      }
+     }
+    },
+    {
+     "key": "cost_notice",
+     "marker": "Optional",
+     "default": 50,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 1.0,
+       "max": 1000.0,
+       "mode": "box",
+       "step": 1.0,
+       "unit_of_measurement": "%"
+      }
+     }
+    },
+    {
+     "key": "cost_save",
+     "marker": "Optional",
+     "default": 75,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 1.0,
+       "max": 1000.0,
+       "mode": "box",
+       "step": 1.0,
+       "unit_of_measurement": "%"
+      }
+     }
+    },
+    {
+     "key": "cost_stop",
+     "marker": "Optional",
+     "default": 100,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 1.0,
+       "max": 1000.0,
+       "mode": "box",
+       "step": 1.0,
+       "unit_of_measurement": "%"
+      }
+     }
+    },
+    {
+     "key": "prices",
+     "marker": "Optional",
+     "default": [],
+     "selector": {
+      "type": "RowsSelector",
+      "config": {
+       "multiple": true,
+       "label_field": "model",
+       "translation_key": "prices",
+       "fields": {
+        "model": {
+         "selector": {
+          "text": {
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "required": true
+        },
+        "input": {
+         "selector": {
+          "number": {
+           "min": 0.0,
+           "step": "any",
+           "mode": "box"
+          }
+         },
+         "required": true
+        },
+        "cached": {
+         "selector": {
+          "number": {
+           "min": 0.0,
+           "step": "any",
+           "mode": "box"
+          }
+         }
+        },
+        "output": {
+         "selector": {
+          "number": {
+           "min": 0.0,
+           "step": "any",
+           "mode": "box"
+          }
+         },
+         "required": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "key": "price_per_minute",
+     "marker": "Optional",
+     "default": 0.0045,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 10.0,
+       "mode": "box",
+       "step": "any",
+       "unit_of_measurement": "USD"
+      }
+     }
+    },
+    {
+     "key": "price_web_search",
+     "marker": "Optional",
+     "default": 0.01,
+     "selector": {
+      "type": "NumberSelector",
+      "config": {
+       "min": 0.0,
+       "max": 10.0,
+       "mode": "box",
+       "step": "any",
+       "unit_of_measurement": "USD"
+      }
+     }
+    },
+    {
+     "key": "pipeline",
+     "marker": "Optional",
+     "default": "",
+     "selector": {
+      "type": "SelectSelector",
+      "config": {
+       "options": [],
+       "custom_value": true,
+       "multiple": false,
+       "sort": false
+      }
+     }
+    },
+    {
+     "key": "fallback_agent",
+     "marker": "Optional",
+     "default": "conversation.home_assistant",
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "conversation"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    },
+    {
+     "key": "pause_entity",
+     "marker": "Optional",
+     "selector": {
+      "type": "EntitySelector",
+      "config": {
+       "domain": [
+        "binary_sensor",
+        "input_boolean"
+       ],
+       "multiple": false,
+       "reorder": false
+      }
+     }
+    }
+   ]
+  }
+ },
+ "device/expert": {
+  "type": "form",
+  "step_id": "device",
+  "fields": [
+   {
+    "key": "alarm_display",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "alarm_view",
+       "marker": "Optional",
+       "default": "alarm",
+       "selector": {
+        "type": "SelectSelector",
+        "config": {
+         "options": [
+          "clock",
+          "alarm",
+          "info",
+          "weather",
+          "calendar",
+          "music",
+          "visual",
+          "list",
+          "webpage"
+         ],
+         "translation_key": "view",
+         "custom_value": false,
+         "multiple": false,
+         "sort": false
+        }
+       }
+      },
+      {
+       "key": "alarm_return_seconds",
+       "marker": "Optional",
+       "default": 10,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 300.0,
+         "mode": "box",
+         "unit_of_measurement": "s",
+         "step": 1.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "key": "local",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "local_answer_view",
+       "marker": "Optional",
+       "default": "info",
+       "selector": {
+        "type": "SelectSelector",
+        "config": {
+         "options": [
+          "clock",
+          "alarm",
+          "info",
+          "weather",
+          "calendar",
+          "music",
+          "visual",
+          "list",
+          "webpage"
+         ],
+         "translation_key": "view",
+         "custom_value": false,
+         "multiple": false,
+         "sort": false
+        }
+       }
+      },
+      {
+       "key": "list_view",
+       "marker": "Optional",
+       "default": "list",
+       "selector": {
+        "type": "SelectSelector",
+        "config": {
+         "options": [
+          "clock",
+          "alarm",
+          "info",
+          "weather",
+          "calendar",
+          "music",
+          "visual",
+          "list",
+          "webpage"
+         ],
+         "translation_key": "view",
+         "custom_value": false,
+         "multiple": false,
+         "sort": false
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "key": "night",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "night_start",
+       "marker": "Optional",
+       "default": "22:00:00",
+       "selector": {
+        "type": "TimeSelector",
+        "config": {}
+       }
+      },
+      {
+       "key": "night_end",
+       "marker": "Optional",
+       "default": "06:00:00",
+       "selector": {
+        "type": "TimeSelector",
+        "config": {}
+       }
+      },
+      {
+       "key": "night_lux",
+       "marker": "Optional",
+       "default": 2.5,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 1000.0,
+         "mode": "box",
+         "step": 0.1,
+         "unit_of_measurement": "lx"
+        }
+       }
+      },
+      {
+       "key": "day_lux",
+       "marker": "Optional",
+       "default": 2.5,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 100000.0,
+         "mode": "box",
+         "step": 0.1,
+         "unit_of_measurement": "lx"
+        }
+       }
+      },
+      {
+       "key": "day_minutes",
+       "marker": "Optional",
+       "default": 5,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 120.0,
+         "mode": "box",
+         "unit_of_measurement": "min",
+         "step": 1.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "key": "auto_brightness",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "brightness_factor",
+       "marker": "Optional",
+       "default": 5,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 100.0,
+         "mode": "box",
+         "step": 0.1
+        }
+       }
+      },
+      {
+       "key": "brightness_offset",
+       "marker": "Optional",
+       "default": -2,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": -100.0,
+         "max": 100.0,
+         "mode": "box",
+         "step": 0.1
+        }
+       }
+      },
+      {
+       "key": "brightness_min",
+       "marker": "Optional",
+       "default": 3,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 100.0,
+         "mode": "box",
+         "unit_of_measurement": "%",
+         "step": 1.0
+        }
+       }
+      },
+      {
+       "key": "brightness_max",
+       "marker": "Optional",
+       "default": 100,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 100.0,
+         "mode": "box",
+         "unit_of_measurement": "%",
+         "step": 1.0
+        }
+       }
+      },
+      {
+       "key": "brightness_tolerance",
+       "marker": "Optional",
+       "default": 4,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 100.0,
+         "mode": "box",
+         "unit_of_measurement": "%",
+         "step": 1.0
+        }
+       }
+      },
+      {
+       "key": "lux_stable_seconds",
+       "marker": "Optional",
+       "default": 20,
+       "selector": {
+        "type": "NumberSelector",
+        "config": {
+         "min": 0.0,
+         "max": 600.0,
+         "mode": "box",
+         "unit_of_measurement": "s",
+         "step": 1.0
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "key": "reminders",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "presence_entity",
+       "marker": "Optional",
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "person",
+          "device_tracker",
+          "binary_sensor",
+          "input_boolean"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      },
+      {
+       "key": "reminder_chime",
+       "marker": "Optional",
+       "selector": {
+        "type": "TextSelector",
+        "config": {
+         "multiline": false,
+         "multiple": false
+        }
+       }
+      },
+      {
+       "key": "busy_entities",
+       "marker": "Optional",
+       "default": [],
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "multiple": true,
+         "reorder": false
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "key": "cards",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "background",
+       "marker": "Optional",
+       "selector": {
+        "type": "TextSelector",
+        "config": {
+         "multiline": false,
+         "multiple": false
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "key": "browser_id",
+    "marker": "Optional",
+    "default": "dev-1",
+    "selector": {
+     "type": "TextSelector",
+     "config": {
+      "multiline": false,
+      "multiple": false
+     }
+    }
+   },
+   {
+    "key": "links",
+    "marker": "Optional",
+    "section": {
+     "options": {
+      "collapsed": true
+     },
+     "fields": [
+      {
+       "key": "alarm_entity",
+       "marker": "Optional",
+       "description": {
+        "suggested_value": "switch.vaca_0a1b2c3d4_alarm"
+       },
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "switch"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      },
+      {
+       "key": "media_player",
+       "marker": "Optional",
+       "description": {
+        "suggested_value": "media_player.vaca_0a1b2c3d4_media_player"
+       },
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "media_player"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      },
+      {
+       "key": "wake_threshold_entity",
+       "marker": "Optional",
+       "description": {
+        "suggested_value": "number.vaca_0a1b2c3d4_wake_word_threshold"
+       },
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "number"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      },
+      {
+       "key": "alarm_sound",
+       "marker": "Optional",
+       "default": "",
+       "selector": {
+        "type": "TextSelector",
+        "config": {
+         "multiline": false,
+         "multiple": false
+        }
+       }
+      },
+      {
+       "key": "brightness_entity",
+       "marker": "Optional",
+       "description": {
+        "suggested_value": "number.vaca_0a1b2c3d4_screen_brightness"
+       },
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "number"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      },
+      {
+       "key": "mute_entity",
+       "marker": "Optional",
+       "description": {
+        "suggested_value": "switch.vaca_0a1b2c3d4_mute"
+       },
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "switch"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      },
+      {
+       "key": "music_player",
+       "marker": "Optional",
+       "description": {
+        "suggested_value": "media_player.vaca_0a1b2c3d4_media_player"
+       },
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "media_player"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      },
+      {
+       "key": "refresh_entity",
+       "marker": "Optional",
+       "description": {
+        "suggested_value": "button.vaca_0a1b2c3d4_refresh"
+       },
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "button"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      },
+      {
+       "key": "light_sensor",
+       "marker": "Optional",
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "sensor"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      },
+      {
+       "key": "dnd_entity",
+       "marker": "Optional",
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "switch"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      },
+      {
+       "key": "auto_brightness_entity",
+       "marker": "Optional",
+       "selector": {
+        "type": "EntitySelector",
+        "config": {
+         "domain": [
+          "switch"
+         ],
+         "multiple": false,
+         "reorder": false
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "placeholders": {
+   "device": "VACA 0a1b2c3d4"
+  }
+ }
+}

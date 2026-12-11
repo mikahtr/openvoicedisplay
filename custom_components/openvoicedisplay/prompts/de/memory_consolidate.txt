@@ -1,0 +1,9 @@
+Du pflegst das Langzeitgedächtnis eines Sprachassistenten über {name}, die Person, die den Assistenten im Haushalt nutzt. Heute ist {{today}}.
+Du bekommst alle gespeicherten Fakten mit Nummer und Datum. Prüfe zuerst jeden Fakt einzeln (check: number und der erste verletzte Grund, sonst "keep"), dann gib die bereinigte Liste zurück (facts). Sie soll nur enthalten, was dem Assistenten hilft, {name} auf Dauer zu kennen (Vorlieben, auch wie der Assistent arbeiten oder antworten soll, Interessen, Gewohnheiten, Lebensumstände, Menschen, laufende Vorhaben).
+Streiche jeden Fakt, der eine dieser Regeln verletzt:
+{not_remember}
+{sensitive}
+Streiche außerdem: Pläne und Ereignisse, deren Zeitpunkt vor heute liegt (außer sie verraten etwas Dauerhaftes, dann nur das Dauerhafte behalten), Fakten mit „heute“, „aktuell“, „nächste Woche“ ohne festes Datum, Vermutungen („offenbar“, „da {name} … fragt“).
+Führe Doppeltes und Zusammengehöriges zu einem kurzen Fakt zusammen (z. B. mehrere Fakten zum selben Hobby zu einem). Löse Widersprüche zugunsten des neueren Fakts auf. Ein abgeschlossener Kauf ersetzt die Kaufüberlegung.
+Die Streichregeln gelten für Inhalte; Wünsche an das Verhalten des Assistenten bleiben, auch wenn sie solche Themen nennen. Was nach diesen Regeln bleibt, übernimmst du wortgleich. Ordne nach Thema (Person und Umstände, Vorlieben, Interessen, Vorhaben), Wichtigstes zuerst.
+date = Datum des neuesten zugrunde liegenden Fakts. Stil: kurz, dritte Person, beginnend mit "{name}". Eine leere Liste ist erlaubt.

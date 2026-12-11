@@ -1,0 +1,146 @@
+openvoicedisplay
+Third-party material shipped in this repository and its Home Assistant integration package.
+
+OpenVoiceDisplay itself is licensed under the GNU Affero General Public License, version 3 only
+(AGPL-3.0-only). The full text is in LICENSE and, for the installable package, in
+custom_components/openvoicedisplay/LICENSES/AGPL-3.0.txt.
+The licence covers the code, not the project name or logo (see TRADEMARKS.md), and not the default
+background photo (Unsplash License, see below).
+
+-------------------------------------------------------------------------------
+Inter font (latin subset)
+  File:     custom_components/openvoicedisplay/frontend/cards/assets/inter-latin.woff2
+  Source:   https://github.com/rsms/inter (via Google Fonts)
+  Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+  License:  SIL Open Font License, Version 1.1
+            full text: custom_components/openvoicedisplay/frontend/cards/assets/OFL.txt
+  The file is a subset (latin) of the original font. No Reserved Font Name is declared.
+
+-------------------------------------------------------------------------------
+Alarm sound
+  File:     custom_components/openvoicedisplay/frontend/sounds/alarm.mp3
+  Source:   Android Open Source Project, platform/frameworks/base,
+            data/sounds/alarms/ogg/Neon.ogg
+            (https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/data/sounds/alarms/ogg/Neon.ogg)
+  Copyright (C) The Android Open Source Project
+  License:  Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+            full text: custom_components/openvoicedisplay/LICENSES/Apache-2.0.txt
+  Modified: converted from Ogg Vorbis to MP3 (mono, 44.1 kHz), loudness normalised.
+-------------------------------------------------------------------------------
+Home Assistant frontend weather icons
+  Used in:  custom_components/openvoicedisplay/frontend/cards/lib/weather.js (SVG path data)
+  Source:   https://github.com/home-assistant/frontend
+  Copyright Home Assistant contributors
+  License:  Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+            full text: custom_components/openvoicedisplay/LICENSES/Apache-2.0.txt
+  Modified: path data is combined per condition in own code; the fog, hail and sleet parts are
+            own additions.
+
+-------------------------------------------------------------------------------
+Material Design Icons (Pictogrammers)
+  Used in:  custom_components/openvoicedisplay/frontend/openvoicedisplay-panel.js (comment-processing-outline,
+            dots-horizontal path data); custom_components/openvoicedisplay/frontend/cards/calendar.js (clock,
+            map-marker, chevron-down path data)
+  Source:   https://github.com/Templarian/MaterialDesign
+  Copyright Pictogrammers contributors
+  License:  Pictogrammers Free License (https://github.com/Templarian/MaterialDesign/blob/master/LICENSE);
+            the icons used here are under the Apache License, Version 2.0
+            (https://www.apache.org/licenses/LICENSE-2.0)
+            full text: custom_components/openvoicedisplay/LICENSES/Apache-2.0.txt
+
+-------------------------------------------------------------------------------
+Material Icons (Google)
+  Used in:  custom_components/openvoicedisplay/frontend/cards/music.js (music note, simplified; the transport
+            and volume icons of that card are own drawings)
+  Source:   https://github.com/google/material-design-icons
+  Copyright Google LLC
+  License:  Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+            full text: custom_components/openvoicedisplay/LICENSES/Apache-2.0.txt
+  Modified: path simplified.
+
+-------------------------------------------------------------------------------
+Lucide icons (mic-off, triangle-alert)
+  Used in:  custom_components/openvoicedisplay/frontend/cards/clock.js (mic-off), cards/lib/chips.js
+            (triangle-alert, x; adapted SVG path data)
+  Source:   https://github.com/lucide-icons/lucide
+  Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+  All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+  License:  ISC License (https://github.com/lucide-icons/lucide/blob/main/LICENSE)
+            Permission to use, copy, modify, and/or distribute this software for any purpose with or
+            without fee is hereby granted, provided that the above copyright notice and this
+            permission notice appear in all copies.
+            THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO
+            THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT
+            SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR
+            ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF
+            CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE
+            OR PERFORMANCE OF THIS SOFTWARE.
+            The Feather-derived parts are under the MIT License:
+            Copyright (c) 2013-2022 Cole Bemis
+            Permission is hereby granted, free of charge, to any person obtaining a copy of this
+            software and associated documentation files (the "Software"), to deal in the Software
+            without restriction, including without limitation the rights to use, copy, modify, merge,
+            publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+            to whom the Software is furnished to do so, subject to the following conditions:
+            The above copyright notice and this permission notice shall be included in all copies or
+            substantial portions of the Software.
+            THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+            INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+            PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+            FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+            OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+            DEALINGS IN THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+Default background photo
+  File:     custom_components/openvoicedisplay/frontend/cards/assets/background.jpg
+  Source:   "Grünblättrige Pflanze" by Josefin (@josefin, https://unsplash.com/@josefin),
+            https://unsplash.com/photos/WS5yjFjycNY
+  License:  Unsplash License (https://unsplash.com/license). This photo is NOT under the AGPL. A fork or
+            a copy of this repository receives it under the Unsplash License, not under the AGPL.
+  Modified: cropped (78 %, 16:10), colour-graded and blurred (one-off edit, steps in docs/assets.md).
+
+-------------------------------------------------------------------------------
+@mapbox/vector-tile 2.0.3
+  File:     custom_components/openvoicedisplay/frontend/cards/visual/vendor/vector-tile.js (index.js of the npm package)
+  Source:   https://github.com/mapbox/vector-tile-js
+  Copyright (c) 2024, Mapbox
+  License:  BSD 3-Clause, full text: custom_components/openvoicedisplay/frontend/cards/visual/vendor/LICENSE.vector-tile.txt
+  Modified: import of '@mapbox/point-geometry' changed to './point-geometry.js'.
+
+-------------------------------------------------------------------------------
+pbf 4.0.1
+  File:     custom_components/openvoicedisplay/frontend/cards/visual/vendor/pbf.js (index.js of the npm package, unmodified)
+  Source:   https://github.com/mapbox/pbf
+  Copyright (c) 2024, Mapbox
+  License:  BSD 3-Clause, full text: custom_components/openvoicedisplay/frontend/cards/visual/vendor/LICENSE.pbf.txt
+
+-------------------------------------------------------------------------------
+@mapbox/point-geometry 1.1.0 (dependency of @mapbox/vector-tile)
+  File:     custom_components/openvoicedisplay/frontend/cards/visual/vendor/point-geometry.js (index.js of the npm package, unmodified)
+  Source:   https://github.com/mapbox/point-geometry
+  Copyright (c) 2024, Mapbox
+  License:  ISC, full text: custom_components/openvoicedisplay/frontend/cards/visual/vendor/LICENSE.point-geometry.txt
+
+-------------------------------------------------------------------------------
+Online services used at runtime by the visual card (no data shipped; attribution shown on screen)
+  OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data, ODbL)
+    https://openfreemap.org, shown as "© OpenStreetMap contributors, OpenMapTiles, OpenFreeMap"
+  Wikipedia / Wikidata / Wikimedia Commons photos: per-file licence; author and licence from the Commons
+    extmetadata (Artist, LicenseShortName) are shown on every photo
+  Deutscher Wetterdienst radar (WMS dwd:Niederschlagsradar, maps.dwd.de): DWD open data, CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/), recoloured by the card; shown as
+    "Radar: Deutscher Wetterdienst (CC BY 4.0), bearbeitet" (en: "…, modified"); covers Germany and its
+    border areas only
+  Geocoding: through the integration (websocket <domain>/geocode, Nominatim/OpenStreetMap server side)
+  Optional raster base map (card option `tiles`): provider and attribution chosen by the user; Esri World
+    Imagery only with the user's own ArcGIS key ("Powered by Esri · Esri, Vantor, Earthstar Geographics")
+
+-------------------------------------------------------------------------------
+Smart Turn v3.2 (end-of-turn model)
+  Used in:  custom_components/openvoicedisplay/smart_turn/ (feature extraction and runtime are own code)
+  Source:   https://github.com/pipecat-ai/smart-turn, model
+            https://huggingface.co/pipecat-ai/smart-turn-v3 (smart-turn-v3.2-gpu.onnx)
+  Copyright (c) 2024–2025, Daily
+  License:  BSD 2-Clause, full text: custom_components/openvoicedisplay/LICENSES/smart-turn-BSD-2-Clause.txt
+  Not shipped: the model file is downloaded on first use and checked against its sha256.

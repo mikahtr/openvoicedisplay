@@ -1,0 +1,36 @@
+blueprint:
+  name: OpenVoiceDisplay good night by voice
+  description: >-
+    Say "Good night" to a satellite and OpenVoiceDisplay runs its evening routine for that satellite: lights off
+    in its area and the overview of tomorrow. Needed only without an AI conversation agent; with an
+    AI agent the OpenVoiceDisplay tool "Good night" does this by itself. The sentence is heard by every satellite
+    of this Home Assistant, so keep the list short.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/mikahtr/openvoicedisplay/blob/main/blueprints/automation/openvoicedisplay/good_night_by_voice.yaml
+  author: OpenVoiceDisplay contributors
+  input:
+    sentences:
+      name: Sentences
+      description: What you say. Add one entry per phrase and language.
+      default:
+        - Gute Nacht
+        - Good night
+      selector:
+        text:
+          multiple: true
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: conversation
+    command: !input sentences
+actions:
+  - action: openvoicedisplay.good_night
+    data:
+      device_id: "{{ trigger.device_id }}"
+      language: "{{ trigger.user_input.language }}"
+    response_variable: answer
+  - set_conversation_response: "{{ answer.speech }}"

@@ -1,0 +1,1 @@
+Forget something the user asked you to forget. The long-term memory is kept automatically; use this only when the user explicitly wants a topic removed. topic: what to forget, in a few words.
