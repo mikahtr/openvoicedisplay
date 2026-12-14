@@ -311,6 +311,27 @@ async def test_unregistered_panel_is_told_when_its_display_appears(
     await hass.config_entries.async_unload(entry.entry_id)
 
 
+async def test_unregistered_panel_is_told_when_a_device_without_display_appears(
+    hass, hass_ws_client, satellite
+) -> None:
+    """The open setup page lists a device that was added in another browser."""
+    from homeassistant.setup import async_setup_component
+
+    assert await async_setup_component(hass, DOMAIN, {})
+    client = await hass_ws_client(hass)
+    assert (await subscribe(client))["type"] == "unregistered"
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=satellite.device_id,
+        data={CONF_SATELLITE: satellite.satellite},
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    message = await asyncio.wait_for(client.receive_json(), 2)
+    assert message["event"] == {"type": "resubscribe"}
+
+
 async def test_unsubscribe_after_reload_is_clean(hass, hass_ws_client, satellite, entry) -> None:
     """The panel unsubscribes its old subscription after an options reload (resubscribe)."""
     client = await hass_ws_client(hass)

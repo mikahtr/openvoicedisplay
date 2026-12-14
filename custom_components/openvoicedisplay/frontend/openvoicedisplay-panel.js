@@ -148,7 +148,8 @@ class OpenVoiceDisplayPanel extends HTMLElement {
 
   /* Not paired: `?device=` or the remembered choice pairs without a click. Otherwise the setup page
      (administrator) or a notice. A browser that is probably a display (remembered device, VACA) waits a
-     grace period first: right after an HA restart its device is not loaded yet. */
+     grace period first: right after an HA restart its device is not loaded yet. A setup page that is
+     already open is drawn again at once (a device was added). */
   async _unpaired(id) {
     clearTimeout(this._idTimer);
     this._registered = false;
@@ -156,7 +157,7 @@ class OpenVoiceDisplayPanel extends HTMLElement {
     if (paired === true) return;
     this._taken = paired === 'taken'; // the remembered device is shown elsewhere: the notice says so, an administrator can still pick
     const display = pairingTarget(location.search, localStorage, DOMAIN) || window.ViewAssistApp;
-    this._idTimer = setTimeout(() => this._showUnpaired(id), display ? ID_DELAY_MS : 0);
+    this._idTimer = setTimeout(() => this._showUnpaired(id), display && !this._faceShown ? ID_DELAY_MS : 0);
   }
 
   async _showUnpaired(id) {

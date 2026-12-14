@@ -137,7 +137,8 @@ class OpenVoiceDisplayConfigFlow(ConfigFlow, domain=DOMAIN):
             if device_id is None:
                 errors["base"] = "no_device"
             else:
-                await self.async_set_unique_id(device_id)
+                # a pending discovery of the same satellite must not block this
+                await self.async_set_unique_id(device_id, raise_on_progress=False)
                 self._abort_if_unique_id_configured()
                 device = dr.async_get(self.hass).async_get(device_id)
                 title = (device.name_by_user or device.name) if device else None

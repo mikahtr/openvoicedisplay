@@ -99,8 +99,9 @@ def ws_subscribe(
 
 
 @callback
-def async_display_ready(hass: HomeAssistant) -> None:
-    """A display entry finished loading: waiting panels subscribe again (one may be it)."""
+def async_device_ready(hass: HomeAssistant) -> None:
+    """A device entry finished loading: waiting panels subscribe again (one may be its display,
+    an open setup page lists the new device)."""
     for resubscribe in list(hass.data.get(WAITING, ())):
         resubscribe()
 

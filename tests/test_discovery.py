@@ -74,6 +74,22 @@ async def test_confirm_creates_the_device_with_defaults_marker(
     assert result["result"].unique_id == satellite.device_id
 
 
+async def test_add_device_by_hand_works_while_the_satellite_is_offered(
+    hass: HomeAssistant, satellite
+) -> None:
+    await load_main(hass)
+    assert len(offered(hass)) == 1
+    form = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        form["flow_id"], {CONF_SATELLITE: satellite.satellite}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == satellite.device_id
+    assert offered(hass) == []
+
+
 async def test_confirm_without_an_area_does_not_print_one(hass: HomeAssistant, satellite) -> None:
     await load_main(hass)
     flow = offered(hass)[0]

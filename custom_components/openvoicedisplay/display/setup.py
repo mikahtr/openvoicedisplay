@@ -1,6 +1,5 @@
 """Setup of the display part of a satellite entry: controller, night brightness, listeners."""
 
-from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import Event, EventStateChangedData, HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.event import async_track_state_change_event
@@ -8,7 +7,6 @@ from homeassistant.helpers.event import async_track_state_change_event
 from ..const import SIGNAL_MAIN_OPTIONS, SIGNAL_STT_STREAM
 from ..data import OpenVoiceDisplayConfigEntry, household
 from ..timers.engine import ENGINE
-from . import websocket
 from .controller import DisplayController, Mode
 from .night import NightBrightness
 from .views import stored_views
@@ -71,10 +69,3 @@ async def async_setup_display(
         last_mode = display.mode
 
     entry.async_on_unload(display.add_listener(mode_changed))
-
-    @callback
-    def loaded() -> None:
-        if entry.state is ConfigEntryState.LOADED:
-            websocket.async_display_ready(hass)
-
-    entry.async_on_unload(entry.async_on_state_change(loaded))

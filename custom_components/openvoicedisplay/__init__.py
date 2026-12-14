@@ -101,6 +101,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: OpenVoiceDisplayConfigEn
         device_id=entry.unique_id or "", links=links, satellite=satellite
     )
     entry.async_on_unload(satellite.start())
+
+    @callback
+    def device_loaded() -> None:
+        if entry.state is ConfigEntryState.LOADED:
+            websocket.async_device_ready(hass)
+
+    entry.async_on_unload(entry.async_on_state_change(device_loaded))
     if browser_id := entry.options.get(CONF_BROWSER_ID, ""):
         await async_setup_display(hass, entry, browser_id)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
