@@ -1,7 +1,7 @@
 # Privacy
 
 OpenVoiceDisplay runs inside your Home Assistant. Nothing is sent to the authors of this integration, and it
-contains no telemetry. You run it, so you are the controller of the data it processes: tell the people who
+contains no telemetry. You run it, so you are the controller of the data it processes. Tell the people who
 live in or visit the rooms where a satellite listens.
 
 ## Outside services
@@ -9,7 +9,7 @@ live in or visit the rooms where a satellite listens.
 | Service | What is sent | When | Optional |
 | --- | --- | --- | --- |
 | Your conversation agent and AI tasks (any provider of Home Assistant's `conversation` and `ai_task`, for example OpenAI, Gemini, Anthropic, Ollama) | The recognised text of a request, the prompt, tool results the agent asks for (calendar entries, memory facts, web results, entity states); for the modules also the turn for memory extraction, display agent input and chip titles | Every turn, and the background jobs of the enabled modules | Needed for the AI modules and for alarms and reminders by voice; timers and the display work without |
-| OpenAI, warm-up request (`api.openai.com`) | The text "Hi" with a 16-token limit, to the model of your main agent. Nothing of yours | Only with "Warm up the AI" on (off by default, expert settings): when a satellite starts listening after about 2 minutes without a request to that agent. Only when the main agent is from the OpenAI Conversation integration, and not while the cost brake is active | Costs a few tokens each time |
+| OpenAI, warm-up request (`api.openai.com`) | The text "Hi" with a 16-token limit, to the model of your main agent, with no data of yours | Only with "Warm up the AI" on (off by default, expert settings): when a satellite starts listening after about 2 minutes without a request to that agent. Only when the main agent is from the OpenAI Conversation integration, and not while the cost brake is active | Costs a few tokens each time |
 | OpenAI transcription (`api.openai.com`) | The audio of a command (FLAC), the language, a prompt and keywords | While you speak, only if speech recognition uses OpenAI | Yes |
 | Embeddings of the memory (OpenAI, Gemini or Ollama; "auto" uses the provider of the memory's AI task, any other provider or "words" is computed locally) | Fact and topic text | When memory stores or searches facts | Yes, "words" stays local |
 | Tavily (`api.tavily.com`) | The search query text and your Home Assistant country code | Web search, and a picture search when the display agent asks for a current photo | Yes, needs your key; Tavily may keep and use search queries (Tavily terms) |
@@ -94,7 +94,7 @@ reminder names), city, notes and prompts. Look at the file before you attach it 
 ## Good to know
 
 - Sensitive facts (health, religion, finances and similar) are filtered by the model after it has seen the
-  text. A model can miss one.
+  text, and it can miss some.
 - Do not use the free tier of the Gemini API for personal data of people in the EEA, the UK or Switzerland:
   Google may use free-tier content to improve its products. Use a paid key.
 

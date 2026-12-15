@@ -10,7 +10,7 @@ The settings menu has these entries (the names match the UI):
 
 - **Search**: find a setting by keyword, for example "alarm".
 - **General**: your name and city, clock display, expert mode (expert: language, time format, test services).
-- **Assistant & AI**: every AI choice on one page. The main agent, scripts, a default AI task for extra tasks (empty means Home Assistant's preferred AI task) and, while the feature is on, the AI task of memory, display agent and chip titles, plus the search agent. The page names the model each part really uses. Also the daily cost limit (expert: your own instructions, tool rows).
+- **Assistant & AI**: every AI choice on one page. The main agent, scripts, a default AI task for extra tasks (empty means Home Assistant's preferred AI task) and, while the feature is on, the AI task of memory, display agent and chip titles, plus the search agent. The page names the model each part uses. Also the daily cost limit (expert: your own instructions, tool rows).
 - **Speech recognition**: how speech is recognised (OpenVoiceDisplay's speech entities, which wrap any speech-to-text provider, and OpenAI streaming if the OpenAI integration is set up) and when your sentence is over (smart turn detection).
 - **Devices**: wake word and wake sound for all devices.
 - **Features**: Memory, Music, Web search, Good night, Display with answers, Commands without AI, Weather & forecast, Calendars. Switching one on without what it needs leads to the page that fixes it, or explains how.

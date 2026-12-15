@@ -5,7 +5,7 @@
 The whole codebase is English: identifiers, module and file names, comments, docstrings, test names,
 log messages, internal tool and argument names, option keys, stored data keys.
 
-User-facing German (and any other language) is **content, not code**. It lives only in translation or
+User-facing German (and any other language) is content. It lives only in translation or
 text resource files and is never hard-coded in `.py` or `.js`.
 
 ### Where text lives
@@ -51,7 +51,7 @@ Rules:
   Structured answer keys are English in every language.
 - German test data that has to be German to test something (mail bodies, spoken input). Put it into
   `tests/fixtures/` or mark the line with `# german-ok` (`// german-ok` in JS).
-- Nothing else. Code, comments, docstrings and identifiers are never German.
+- Code, comments, docstrings and identifiers are never German.
 
 ### Enforcement
 

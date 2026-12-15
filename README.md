@@ -32,7 +32,7 @@
   <a href="docs/privacy.md">Privacy</a>
 </p>
 
-OpenVoiceDisplay turns an old tablet, a wall panel or an Echo Show running LineageOS into a screen for Home Assistant's Assist. Your satellite still listens and speaks; OpenVoiceDisplay shows the answer, keeps a clock with your timers on screen and adds alarms, reminders, memory and a display agent to your conversation agent.
+OpenVoiceDisplay turns an old tablet, a wall panel or an Echo Show running LineageOS into a screen for Home Assistant's Assist. Your satellite still listens and speaks. OpenVoiceDisplay shows the answer, keeps a clock with your timers on screen and gives your conversation agent alarms, reminders, memory and a display agent.
 
 It works with the satellites, speech services and AI provider you already have in Home Assistant. OpenVoiceDisplay itself runs inside your Home Assistant and has no telemetry.
 
@@ -41,14 +41,14 @@ It works with the satellites, speech services and AI provider you already have i
 
 ## Features
 
-- **Answers on screen.** Every spoken answer is also shown. An optional display agent picks a fitting view: weather, calendar, music, a map, a chart, a photo.
-- **A clock as home screen**, with chips for running timers, the next event, rain and what is playing.
-- **Timers, alarms and reminders.** Set by voice, ringing on the device, stopped by voice or touch. Alarms and reminders survive a restart.
-- **Night mode.** Brightness and night mode follow the light in the room.
-- **AI extras.** Memory, web search and a good-night routine (tomorrow's day, a wake-up suggestion, lights off) with any conversation agent.
-- **Works without an AI** for timers, stopping, the display and Home Assistant's own device commands.
-- **Cost limit.** Tracks what the AI calls cost and steps down before a daily limit is reached.
-- **German and English.**
+- Every spoken answer is also shown on screen. An optional display agent picks a fitting view, such as weather, calendar, music, a map, a chart or a photo.
+- The home screen is a clock with chips for running timers, the next event, rain and what is playing.
+- You set timers, alarms and reminders by voice. They ring on the device, and you stop them by voice or touch. Alarms and reminders are kept across restarts.
+- Brightness and night mode follow the light in the room.
+- With a conversation agent you also get memory, web search and a good-night routine (a look at tomorrow, a wake-up suggestion, lights off).
+- Timers, stopping, the display and Home Assistant's own device commands work without an AI.
+- OpenVoiceDisplay tracks what the AI calls cost and uses less AI before a daily limit is reached.
+- German and English.
 
 ## Screens
 
@@ -127,19 +127,19 @@ HACS custom repositories you already had carry over when you update to 2026.11.
    [![Open your Home Assistant instance and start setting up OpenVoiceDisplay.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=openvoicedisplay)
 
    The dialog asks which conversation agent should answer questions (you can skip it and choose later) and shows the values it takes from Home Assistant: name, language, weather.
-2. **Allow OpenVoiceDisplay on the agent** (skip this if you use no AI). Open the agent's integration under Settings, Devices & services, open the agent's settings and tick **OpenVoiceDisplay** under **AI tools** (German UI: **KI-Tools**). It can only be ticked after OpenVoiceDisplay is set up; the setup page and a repair issue point you to it.
-3. **Add a satellite** to Home Assistant through its own integration (see [Devices](#devices)). OpenVoiceDisplay finds every Assist satellite that has no OpenVoiceDisplay device yet and offers it under Settings, Devices & services as **New device found**. Confirm it; name and area come from the satellite's device. If Home Assistant then asks for a name and area, keep them or change them; the light blueprints use this area. You can also use **Add device** on the OpenVoiceDisplay integration.
-4. **Open the display.** On the screen you want to use, open `<your Home Assistant>/openvoicedisplay` as an administrator, or set it as the start page of your kiosk app. A setup page shows rows for AI, speech, devices and weather/calendar. Select **Use this browser as a display** and pick the OpenVoiceDisplay device this screen belongs to. For speech, **Use recommended** fills in your voice assistant: with the OpenAI integration it sets up OpenVoiceDisplay Speech, a speech-to-text entity that ends a command itself, otherwise it picks the engines you have, such as Whisper and Piper. A kiosk app can skip the question with `/openvoicedisplay?device=<name>` (name, entry id or entity id of the device).
+2. **Allow OpenVoiceDisplay on the agent** (skip this if you use no AI). Open the agent's integration under Settings, Devices & services, open the agent's settings and tick **OpenVoiceDisplay** under **AI tools** (German UI: **KI-Tools**). It can only be ticked after OpenVoiceDisplay is set up. The setup page and a repair issue point you to it.
+3. **Add a satellite** to Home Assistant through its own integration (see [Devices](#devices)). OpenVoiceDisplay finds every Assist satellite that has no OpenVoiceDisplay device yet and offers it under Settings, Devices & services as **New device found**. Confirm it. Name and area come from the satellite's device. If Home Assistant then asks for a name and area, keep or change them. The light blueprints use this area. You can also use **Add device** on the OpenVoiceDisplay integration.
+4. **Open the display.** On the screen you want to use, open `<your Home Assistant>/openvoicedisplay` as an administrator, or set it as the start page of your kiosk app. A setup page shows rows for AI, speech, devices and weather/calendar. Select **Use this browser as a display** and pick the OpenVoiceDisplay device this screen belongs to. For speech, **Use recommended** fills in your voice assistant. With the OpenAI integration it sets up OpenVoiceDisplay Speech, a speech-to-text entity that detects the end of a command itself. Otherwise it picks the engines you have, such as Whisper and Piper. A kiosk app can skip the question with `/openvoicedisplay?device=<name>` (name, entry id or entity id of the device).
 5. **Ask something.** Say your wake word and ask "What time is it?" or "Set a timer for five minutes". The answer is spoken and shown on the display.
 
 > [!IMPORTANT]
-> Pairing a display needs an administrator account, once. Afterwards, log out on the display (in your Home Assistant profile) and sign in there as a user **without** administrator rights; the pairing belongs to the browser and stays: a wall screen stays signed in all day, and an administrator session there gives anyone standing at it full control of Home Assistant.
+> You need an administrator account to pair a display. After pairing, log out on the display (in your Home Assistant profile) and sign in there as a user without administrator rights. The pairing is stored in the browser and is kept when you switch users. A wall screen stays signed in all day, and an administrator session on it gives anyone standing there full control of Home Assistant.
 
 **Without a satellite** you can set up the AI and speech and use Home Assistant's own Assist dialog, but there is no display device yet, because OpenVoiceDisplay devices are created from Assist satellites. Timers need a satellite too.
 
 ## Devices
 
-The satellite app handles voice; OpenVoiceDisplay's panel is the display. Current state per device:
+The satellite app handles voice, and OpenVoiceDisplay's panel is the display. Current state per device:
 
 | Device or app | Voice | Display | Status | Guide |
 | --- | :---: | :---: | --- | --- |
@@ -150,7 +150,7 @@ The satellite app handles voice; OpenVoiceDisplay's panel is the display. Curren
 | [linux-voice-assistant](https://github.com/OHF-Voice/linux-voice-assistant) | ✅ | – | Not tested | via the ESPHome integration |
 | Any browser | – | ✅ | Works | `/openvoicedisplay` |
 
-**Recommended:** an Android tablet with VACA. One app does voice and display, Home Assistant controls its screen, and set as the Android home app it starts by itself after a reboot. If you already have a Voice PE or another ESPHome satellite, use it for voice and show `/openvoicedisplay` in the browser of any wall tablet next to it.
+**Recommended:** an Android tablet with VACA. One app handles voice and display, and Home Assistant controls its screen. Set as the Android home app, it starts by itself after a reboot. If you already have a Voice PE or another ESPHome satellite, use it for voice and show `/openvoicedisplay` in the browser of any wall tablet next to it.
 
 Echo Show devices that run LineageOS can use the Android apps. OpenVoiceDisplay does not target the original Amazon software. The Android guide compares the three paths in detail: [docs/devices/android.md](docs/devices/android.md).
 
@@ -166,11 +166,11 @@ Echo Show devices that run LineageOS can use the Android apps. OpenVoiceDisplay 
 | Satellite without timer support | OpenVoiceDisplay | OpenVoiceDisplay |
 | Any browser | – | the timers of its linked satellite |
 
-- VACA, Ava, FreeKiosk and Kiosk Satellite are separate apps with their own licences (Kiosk Satellite: CC BY-NC-ND, personal use only). You install them yourself; OpenVoiceDisplay does not bundle them.
+- VACA, Ava, FreeKiosk and Kiosk Satellite are separate apps with their own licences (Kiosk Satellite: CC BY-NC-ND, personal use only). You install them yourself. OpenVoiceDisplay does not bundle them.
 - Timers are Home Assistant's own timers and end if Home Assistant restarts. Alarms and reminders are OpenVoiceDisplay's and survive a restart. OpenVoiceDisplay registers a timer handler only for a device that has none and never replaces the handler of another integration.
 - Kiosk Satellite shows timers itself, so they appear twice. To hide one, turn off the floating timer pills in the app's timer settings.
 - Kiosk Satellite draws its own voice overlay over OpenVoiceDisplay, and it needs a long-lived access token. VACA and FreeKiosk sign in with a normal Home Assistant login.
-- Stopping by voice needs no setup: while something rings, "stop", "timer off", "alarm off" and "reminder off" work in German and English ([details](docs/configuration.md#stopping-by-voice)).
+- Stopping by voice works without any setup. While something rings, "stop", "timer off", "alarm off" and "reminder off" work in German and English ([details](docs/configuration.md#stopping-by-voice)).
 
 </details>
 
@@ -192,12 +192,12 @@ Open the panel at `/openvoicedisplay#settings`, or select **Configure** on the O
 
 ## AI costs
 
-The AI features use paid APIs with your own keys. OpenVoiceDisplay estimates the cost from the reported token counts (with bundled price data, no network access) and steps down before a daily limit is reached. The figure is an estimate, not your provider's invoice.
+The AI features use paid APIs with your own keys. OpenVoiceDisplay estimates the cost from the reported token counts (with bundled price data, no network access) and uses less AI before a daily limit is reached. The figure is an estimate and can differ from your provider's invoice.
 
 | Share of the daily limit (default 1 USD) | What happens |
 | --- | --- |
 | 50 % | The budget sensor shows a notice. Nothing is switched off. |
-| 75 % | No new memories; the display agent and fallback search pause until midnight. |
+| 75 % | No new memories are saved. The display agent and fallback search pause until midnight. |
 | 100 % | The **fallback AI** (Advanced, "Fallback AI") answers instead of the main AI until midnight. Local commands keep working. |
 
 <details>
@@ -248,13 +248,13 @@ If a repair issue names a missing speech backend, choose another one under **Spe
 <details>
 <summary><b>Long commands are cut off.</b></summary>
 
-Try the second speech entity, "OpenVoiceDisplay Speech (long commands)". It ends the command itself, up to 60 seconds by default, and is meant for satellites that do not wait for Home Assistant's voice-started signal. The upstream VACA app gives up after 5 seconds without that signal, so it cannot use this entity; Ava and Kiosk Satellite are not tested. Otherwise keep the normal OpenVoiceDisplay Speech entity.
+Try the second speech entity, "OpenVoiceDisplay Speech (long commands)". It ends the command itself, up to 60 seconds by default, and is meant for satellites that do not wait for Home Assistant's voice-started signal. The upstream VACA app gives up after 5 seconds without that signal, so it cannot use this entity. Ava and Kiosk Satellite are not tested with it. Otherwise keep the normal OpenVoiceDisplay Speech entity.
 </details>
 
 <details>
 <summary><b>I changed Home Assistant's language.</b></summary>
 
-Press **Use recommended** on the setup page again. It switches the voice pipeline to the new language; until then the pipeline and the Assist greeting keep the old one.
+Press **Use recommended** on the setup page again. It switches the voice pipeline to the new language. Until then the pipeline and the Assist greeting keep the old one.
 </details>
 
 <details>
@@ -266,7 +266,7 @@ Timers work with Home Assistant's own sentences. Home Assistant has no sentences
 <details>
 <summary><b>How do I ask for help?</b></summary>
 
-Download diagnostics from Settings, Devices & services, OpenVoiceDisplay, three-dot menu, **Download diagnostics**. Keys, tokens, passwords, URLs, the browser id, names (user, timers, reminders), city, notes and prompts are redacted; look at the file before you share it. Then [open an issue](https://github.com/mikahtr/openvoicedisplay/issues/new/choose).
+Download diagnostics from Settings, Devices & services, OpenVoiceDisplay, three-dot menu, **Download diagnostics**. Keys, tokens, passwords, URLs, the browser id, names (user, timers, reminders), city, notes and prompts are redacted. Check the file before you share it. Then [open an issue](https://github.com/mikahtr/openvoicedisplay/issues/new/choose).
 </details>
 
 ## Status and limitations
@@ -274,12 +274,12 @@ Download diagnostics from Settings, Devices & services, OpenVoiceDisplay, three-
 Automated tests run on Home Assistant 2026.10 and 2026.12. A fresh install from the Marketplace was checked end to end on 2026.12 with a Wyoming satellite and OpenAI. Other AI providers use Home Assistant's provider-neutral interfaces and are covered by tests only. Installing through HACS has not been checked yet.
 
 - German and English only.
-- One household: the memory is shared by everyone, not kept per person.
+- One household: the memory is shared by everyone.
 - Free-form questions, memory, web search, the display agent and alarms or reminders by voice need a conversation agent.
 
 ## Updating and removing
 
-Update in HACS or the Marketplace and restart Home Assistant; settings and stored data stay. To remove OpenVoiceDisplay, delete its entries under Settings, Devices & services, then remove it in HACS or the Marketplace and restart. What gets deleted is listed under [Deleting](docs/privacy.md#deleting).
+Update in HACS or the Marketplace and restart Home Assistant. Settings and stored data are kept. To remove OpenVoiceDisplay, delete its entries under Settings, Devices & services, then remove it in HACS or the Marketplace and restart. What gets deleted is listed under [Deleting](docs/privacy.md#deleting).
 
 ## Contributing
 
@@ -287,6 +287,6 @@ Issues and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). Re
 
 ## License
 
-[AGPL-3.0-only](LICENSE), Copyright (C) 2026 mikahtr. The name and logo are not covered by the licence ([TRADEMARKS.md](TRADEMARKS.md)); third-party material, including the Unsplash background photo, is listed in [NOTICE](NOTICE).
+[AGPL-3.0-only](LICENSE), Copyright (C) 2026 mikahtr. The name and logo are not covered by the licence ([TRADEMARKS.md](TRADEMARKS.md)). Third-party material, including the Unsplash background photo, is listed in [NOTICE](NOTICE).
 
 OpenVoiceDisplay is an independent project, not affiliated with Home Assistant, the Open Home Foundation, Nabu Casa, the Open Voice Network, the Linux Foundation, Amazon, Apple or Google. Product names are trademarks of their owners and are used only to describe compatibility.

@@ -4,7 +4,7 @@ The background photo is described here in detail. The complete list of bundled m
 
 ## Default background: `frontend/cards/assets/background.jpg`
 - **Photo:** "Grünblättrige Pflanze" by **Josefin** ([@josefin](https://unsplash.com/@josefin)),
-  https://unsplash.com/photos/WS5yjFjycNY — a free Unsplash photo (not Unsplash+). Checked on 2026-10-15.
+  https://unsplash.com/photos/WS5yjFjycNY, a free Unsplash photo (not Unsplash+). Checked on 2026-10-15.
 - **Licence:** [Unsplash License](https://unsplash.com/license): copy, modify, distribute and use, also commercially, free of
   charge, no attribution required (we credit anyway). Not allowed: selling unaltered copies as such, or compiling Unsplash
   photos into a similar/competing service. Shipping one edited image as a product background is covered.

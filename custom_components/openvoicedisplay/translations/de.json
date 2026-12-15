@@ -271,7 +271,7 @@
           "costs": "Aus: Kosten werden nicht gezählt, es gibt kein Limit.",
           "cost_limit": "Mehr als so viele US-Dollar darf die KI pro Tag nicht kosten. Standard: 1."
         },
-        "description": "Hier legst du fest, welche KI was erledigt. Unter jeder Auswahl zeigt „Im Einsatz“, welche KI diese Aufgabe gerade wirklich übernimmt."
+        "description": "Hier legst du fest, welche KI was erledigt. Unter jeder Auswahl zeigt „Im Einsatz“, welche KI diese Aufgabe gerade übernimmt."
       },
       "voice": {
         "title": "Spracherkennung",
@@ -1024,7 +1024,7 @@
     },
     "display_eval": {
       "name": "Anzeige-Agent prüfen",
-      "description": "Lässt den Anzeige-Agenten einen Katalog [[Frage, Antwort, erwartet], …] beantworten (bezahlte Aufrufe!).",
+      "description": "Lässt den Anzeige-Agenten einen Katalog [[Frage, Antwort, erwartet], …] beantworten (bezahlte Aufrufe).",
       "fields": {
         "catalog": {
           "name": "Katalog",

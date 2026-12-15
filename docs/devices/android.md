@@ -18,7 +18,7 @@ Path A was run with the upstream VACA 0.14.1 in an Android 13 emulator on 2026-1
 | App licence | Apache-2.0 | Ava Apache-2.0, FreeKiosk MIT | CC BY-NC-ND 4.0: personal, non-commercial use only; no modified builds |
 | Screen control from HA (brightness, screen on) | Yes | No | Yes |
 
-**Recommendation.** **A (VACA)**: one app, voice and screen together, no overlay, screen control from Home Assistant; it is the tested path. It costs one extra integration. Use **B (Ava + FreeKiosk)** if you do not want an extra integration in Home Assistant and can accept two apps and no screen control. Use **C** only if you want its overlay and accept the licence.
+Recommendation: use A (VACA). It is one app for voice and screen, has no overlay and gives screen control from Home Assistant. It is the tested path and needs one extra integration. Use B (Ava + FreeKiosk) if you do not want an extra integration in Home Assistant and can accept two apps and no screen control. Use C only if you want its overlay and accept the licence.
 
 OpenVoiceDisplay finds the satellite of any path by itself: Home Assistant shows it as a discovered device, and OpenVoiceDisplay then offers it as **New device found** (Settings, Devices & services). If it does not, open the OpenVoiceDisplay integration and choose **Add device**.
 
@@ -28,7 +28,7 @@ OpenVoiceDisplay finds the satellite of any path by itself: Home Assistant shows
 2. The Android device runs Android 8 or newer and stays on power. Wake word detection runs all day and drains a battery.
 3. The device reaches Home Assistant over Wi-Fi at its internal URL. Check Settings, System, Network, **Local network URL**; a wrong URL gives a 404 on the device.
 4. Home Assistant has a voice assistant (Settings, Voice assistants) with speech-to-text and text-to-speech in your language. **Use recommended** on OpenVoiceDisplay's setup page fills it in: with the OpenAI integration it sets up the normal **OpenVoiceDisplay Speech** entity, otherwise it picks an engine you have, such as Whisper and Piper. "OpenVoiceDisplay Speech (long commands)" sends no voice-started signal, and VACA gives up after 5 s without one, so VACA cannot use it. Ava (it stops on voice-ended or speech-end) and Kiosk Satellite may be able to *(untested)*.
-5. An **administrator** account for pairing, and a separate **non-administrator** user for the screen itself (Settings, People, Users, **Add user**, Administrator off). A screen stays signed in all day: signed in as an administrator, anyone standing at it has full control of Home Assistant. After pairing, open `<your Home Assistant>/profile` on the screen, choose **Log out** and log in as the display user; the pairing belongs to the screen's browser, not to the user. *(Checked in Chromium; untested in each app.)*
+5. An administrator account for pairing, and a separate non-administrator user for the screen itself (Settings, People, Users, **Add user**, Administrator off). A screen stays signed in all day, and with an administrator session anyone standing at it has full control of Home Assistant. After pairing, open `<your Home Assistant>/profile` on the screen, choose **Log out** and log in as the display user; the pairing belongs to the screen's browser, not to the user. *(Checked in Chromium; untested in each app.)*
 
 ## A. VACA (View Assist Companion App)
 
@@ -96,7 +96,7 @@ No screen controls in Home Assistant: OpenVoiceDisplay's brightness and screen f
 
 ## Wake word licences
 
-- openWakeWord's pre-trained models are CC BY-NC-SA 4.0 (non-commercial, share-alike). VACA ships them next to the microWakeWord models, and its engine default in the current source is openWakeWord. For personal use that is fine; OpenVoiceDisplay never ships or recommends them.
+- openWakeWord's pre-trained models are CC BY-NC-SA 4.0 (non-commercial, share-alike). VACA ships them next to the microWakeWord models, and its engine default in the current source is openWakeWord. That is fine for personal use. OpenVoiceDisplay never ships or recommends them.
 - The microWakeWord models `alexa`, `hey_jarvis`, `hey_mycroft`, `okay_nabu` come from the `esphome/micro-wake-word-models` repository (Apache-2.0). The origin and licence of `hey_luna`, `hey_home_assistant` and Ava's extra models (`choo_choo_homie`, `hey_peppa_pig`, `okay_computer`) were not checked.
 - Custom wake words: VACA reads files from `<config>/vaca/custom/` in Home Assistant (wiki, "Custom Files"); Ava reads a directory on the device chosen in its settings.
 

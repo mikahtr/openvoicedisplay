@@ -10,7 +10,7 @@ The routine is spoken once per evening. To see what it would say right now witho
 
 ## Saying "Good night"
 
-- With an AI conversation agent: the OpenVoiceDisplay tool "Good night" (offered while the good-night module is on) is called when you wish good night or go to bed. Nothing else is needed.
+- With an AI conversation agent: the OpenVoiceDisplay tool "Good night" (offered while the good-night module is on) is called when you wish good night or go to bed. You do not need to set up anything else.
 - Without an AI: import the blueprint `good_night_by_voice` (import button in the README), choose your sentences (default "Gute Nacht" and "Good night") and save the automation. It calls the service `openvoicedisplay.good_night` for the satellite that heard you and speaks the answer.
 
 OpenVoiceDisplay does not register a permanent sentence, so Home Assistant behaves as before for everyone who does not import the blueprint.

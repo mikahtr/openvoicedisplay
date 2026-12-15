@@ -200,7 +200,7 @@
           "browser_id": "Screen ID"
         },
         "data_description": {
-          "browser_id": "The ID the screen shows while it is not paired. Usually this happens automatically; empty = no screen."
+          "browser_id": "The ID the screen shows while it is not paired. Usually it is set automatically; empty = no screen."
         }
       },
       "general": {
@@ -271,7 +271,7 @@
           "costs": "Off: costs are not counted and there is no limit.",
           "cost_limit": "The AI may not cost more than this many US dollars per day. Default: 1."
         },
-        "description": "Here you decide which AI does what. Under each choice, “In use” shows which AI really does that job right now."
+        "description": "Here you decide which AI does what. Under each choice, “In use” shows which AI does that job right now."
       },
       "voice": {
         "title": "Speech recognition",
@@ -293,8 +293,8 @@
           "speech_model": "Name of the OpenAI model used for recognition.",
           "speech_prompt": "A short text that helps recognition, e.g. names from your household.",
           "speech_keywords": "Places and names that come up often and should be recognised correctly, e.g. Anna.",
-          "speech_start_timeout": "OpenVoiceDisplay waits this many seconds for speech after the wake word, then quietly gives up. Default: 4 (0 = as long as possible).",
-          "smart_turn": "OpenVoiceDisplay recognises from the content when you are done and ends the recording at once. Downloads 32 MB once.",
+          "speech_start_timeout": "OpenVoiceDisplay waits this many seconds for speech after the wake word, then gives up. Default: 4 (0 = as long as possible).",
+          "smart_turn": "OpenVoiceDisplay recognises from the content when you are done and ends the recording at once. Downloads 32 MB on first use.",
           "turn_pause": "After this pause in seconds OpenVoiceDisplay checks whether the sentence is finished. Default: 0.7.",
           "turn_threshold": "A number from 0.5 to 1. Higher = OpenVoiceDisplay waits longer before ending the recording. Default: 0.8.",
           "speech_max_seconds": "The recording ends after this many seconds at the latest. Default: 60."
@@ -567,7 +567,7 @@
           "price_web_search": "Added to the tokens for every OpenAI fallback search, in USD. Default: 0.01.",
           "pipeline": "The pipeline (a voice assistant setup in Home Assistant) that gets the fallback AI when the limit is reached. Empty: no switch.",
           "fallback_agent": "Answers instead of the main AI when the limit is reached, e.g. the built-in Home Assistant assistant without cloud AI.",
-          "pause_entity": "While this switch is on, memory and the display do not use AI. That saves cost."
+          "pause_entity": "While this switch is on, memory and the display do not use AI, which saves cost."
         },
         "sections": {
           "display_views": {
@@ -1024,7 +1024,7 @@
     },
     "display_eval": {
       "name": "Test display agent",
-      "description": "Runs the display agent over a catalog [[question, answer, expected], …] (paid calls!).",
+      "description": "Runs the display agent over a catalog [[question, answer, expected], …] (uses paid AI calls).",
       "fields": {
         "catalog": {
           "name": "Catalog",
