@@ -44,6 +44,9 @@ export function makeSnapshot(now) {
     [SOURCES.speakers]: st(SOURCES.speakers, '2', { speakers: [{ id: OVD_CONFIG.music_player, name: 'Living room' }, { id: SECOND_PLAYER, name: 'Study' }] }),
     [SOURCES.planner]: st(SOURCES.planner, '0', { chips: [] }),
     'sun.sun': st('sun.sun', 'below_horizon', { elevation: -10, azimuth: 300 }),
+    /* image entities of the display agent's own photo (the card reads entity_picture) */
+    'image.rig_photo': st('image.rig_photo', '1', { entity_picture: '/photo.jpg' }),
+    'image.rig_readme_photo': st('image.rig_readme_photo', '1', { entity_picture: '/photos/eiffel-tower.jpg' }),
     [OVD_CONFIG.stt]: st(OVD_CONFIG.stt, 'Who wrote the Odyssey'),
     [OVD_CONFIG.mute]: st(OVD_CONFIG.mute, 'off'),
     'sensor.rig_echo_timer': st('sensor.rig_echo_timer', '0', { device_id: DEVICE_ID, timers: [], ringing: false }),

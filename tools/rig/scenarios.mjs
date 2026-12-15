@@ -4,7 +4,7 @@
    Fixed time 2026-10-10 20:30 Europe/Berlin, viewport 1280x800, network blocked (see rig.mjs). German texts are sample data for the de language. */
 
 export const FIXED_TIME = '2026-10-10T20:30:00+02:00';
-export const TEST_PHOTO = '/photo.jpg';
+export const TEST_PHOTO = 'image.rig_photo';   /* image entity, its picture is the generated /photo.jpg */
 
 /* timer in the openvoicedisplay sensor format: in_min = minutes until expiry, total_min = total minutes */
 export const T = (id, kind, name, status, in_min, total_min) => ({ id, kind, name, status, in_min, total_min });
@@ -49,7 +49,7 @@ const README = [
   { n: 'readme-ringing', card: 'alarm', timers: [T('t1', 'timer', 'Tea', 'ringing', -1, 5)] },
   { n: 'readme-answer', card: 'info', info: { message: 'The Odyssey is attributed to Homer, a Greek poet who probably lived in the 8th century BC.' } },
   { n: 'readme-trend', card: 'visual', wait: 1200, display: { view: 'pattern', title: 'World population', pattern: { type: 'trend', unit: 'billion', points: [{ x: '1950', y: 2.5 }, { x: '1970', y: 3.7 }, { x: '1990', y: 5.3 }, { x: '2010', y: 6.9 }, { x: '2025', y: 8.2 }] } } },
-  { n: 'readme-profile', card: 'visual', wait: 1200, display: { view: 'pattern', title: 'Eiffel Tower', subtitle: 'Landmark of Paris', image: TEST_PHOTO, image_source: 'Example Author', pattern: { type: 'profile', facts: [{ label: 'Height', value: '330 m' }, { label: 'Built', value: '1887–1889 for the World Fair' }, { label: 'Architect', value: 'Gustave Eiffel' }] } } },
+  { n: 'readme-profile', card: 'visual', wait: 1200, display: { view: 'pattern', title: 'Eiffel Tower', subtitle: 'Landmark of Paris', image: 'image.rig_readme_photo', image_source: 'Jebulon, CC0', pattern: { type: 'profile', facts: [{ label: 'Height', value: '330 m' }, { label: 'Built', value: '1887–1889 for the World Fair' }, { label: 'Architect', value: 'Gustave Eiffel' }] } } },
   { n: 'readme-map', card: 'visual', wait: 2500, display: { view: 'pattern', title: 'Hamburg to Berlin', pattern: { type: 'map', places: [{ name: 'Hamburg', note: 'Start' }, { name: 'Berlin', note: '' }], route: true, extent: 'country' } } },
   { n: 'readme-weather', card: 'weather' },
   { n: 'readme-calendar', card: 'calendar' },

@@ -31,3 +31,6 @@ The screens are rendered by the card rig with its made-up English sample data (`
 scenarios `readme-*` in `tools/rig/scenarios.mjs`, device pixel ratio 2) and saved as 1200 px JPEG. `hero.png` puts the
 `readme-clock` screenshot into a plain drawn tablet frame with a shadow (no third-party device
 artwork). They show the default background above (same Unsplash licence) and the bundled font and icons.
+`profile.jpg` contains "Tour Eiffel vue du Champ-de-Mars" by Jebulon,
+https://commons.wikimedia.org/wiki/File:Tour_Eiffel_vue_du_Champ-de-Mars.jpg, released under CC0 1.0 (public domain
+dedication), a daytime view. The rig serves it from `tools/rig/photos/eiffel-tower.jpg` (960 px wide).

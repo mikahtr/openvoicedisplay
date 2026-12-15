@@ -54,8 +54,8 @@ const server = http.createServer((req, res) => {
     if (p === '/services.json') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(servicesJson()); }
     if (p === '/snapshot.json') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(makeSnapshot(TIME))); }   /* anonymised fixture */
     if (p === '/photo.jpg') { res.writeHead(200, { 'Content-Type': 'image/jpeg' }); return res.end(photo); }
-    /* own photos for display data: RIG_PHOTOS=/dir serves /photos/<file> */
-    const own = process.env.RIG_PHOTOS && p.startsWith('/photos/') && path.join(process.env.RIG_PHOTOS, path.basename(p));
+    /* photos for display data: /photos/<file> from tools/rig/photos, or from RIG_PHOTOS=/dir */
+    const own = p.startsWith('/photos/') && path.join(process.env.RIG_PHOTOS || path.join(HERE, 'photos'), path.basename(p));
     if (own && fs.existsSync(own)) { res.writeHead(200, { 'Content-Type': 'image/jpeg' }); return fs.createReadStream(own).pipe(res); }
     const font = path.join(NEW, 'cards/assets/rubik-latin.woff2');
     if (p.endsWith('/rubik-latin.woff2') && fs.existsSync(font)) f = font;
