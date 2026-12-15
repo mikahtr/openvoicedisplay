@@ -34,6 +34,7 @@ def test_normalize_is_in_one_place():
     assert resources.normalize("de-DE") == "de"
     assert resources.normalize("EN_us") == "en"
     assert resources.normalize(None) == ""
+    assert resources.normalize("../manifest") == ""  # becomes part of a file name
 
 
 def test_fallback_is_requested_then_en(tmp_path):

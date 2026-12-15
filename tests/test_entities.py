@@ -180,7 +180,9 @@ async def test_sensor_does_not_count_pending_reminders(
 
 
 def test_timer_names_are_not_recorded() -> None:
+    from custom_components.openvoicedisplay.event import OpenVoiceDisplayEvent
     from custom_components.openvoicedisplay.sensor import TimersSensor, _NextSensor
 
+    assert OpenVoiceDisplayEvent._unrecorded_attributes == frozenset({"name"})
     assert TimersSensor._unrecorded_attributes == frozenset({"timers"})
     assert _NextSensor._unrecorded_attributes == frozenset({"name"})

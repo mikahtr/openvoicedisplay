@@ -109,6 +109,9 @@ async def test_may_speak_follows_presence_and_quiet(hass, satellite) -> None:
 async def test_without_a_presence_entity_the_home_zone_counts(hass) -> None:
     assert sat.someone_home(hass, "")  # no zone: nothing blocks
     hass.states.async_set("zone.home", "0")
+    hass.states.async_set("person.anna", "unknown")
+    assert sat.someone_home(hass, "")  # nobody tracked: the count of 0 says nothing
+    hass.states.async_set("person.anna", "not_home")
     assert not sat.someone_home(hass, "")
     hass.states.async_set("zone.home", "2")
     assert sat.someone_home(hass, "")

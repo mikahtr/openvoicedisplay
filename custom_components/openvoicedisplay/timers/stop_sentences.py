@@ -18,6 +18,7 @@ the turn's agent and speaks its answer. A trigger cannot hand the sentence back 
 so the callback asks that agent itself (`conversation.async_converse`, a new conversation).
 """
 
+import inspect
 import logging
 from datetime import timedelta
 from functools import partial
@@ -51,6 +52,12 @@ CONFIRM = ("confirm",)  # "ok" after a reminder: its own window, only while a re
 # arrives only once speech recognition is done, which can take several seconds. Inside the window
 # a "stop" with nothing left to stop stays silent instead of reaching the agent.
 STOP_LINGER = timedelta(seconds=15)
+# from HA 2026.12 a chat session is opened for a user or, like a satellite does, for none (None)
+NO_USER: dict[str, Any] = (
+    {"context": None}
+    if "context" in inspect.signature(chat_session.async_get_chat_session).parameters
+    else {}
+)
 
 
 def sentences(target: str) -> list[str]:
@@ -108,7 +115,7 @@ async def _hand_over(hass: HomeAssistant, trigger: dict[str, Any], language: str
         agent_id=agent_id,
     )
     with (
-        chat_session.async_get_chat_session(hass, None) as session,
+        chat_session.async_get_chat_session(hass, None, **NO_USER) as session,
         conversation.async_get_chat_log(hass, session, user_input) as chat_log,
     ):
         response = await conversation.async_handle_intents(hass, user_input, chat_log)

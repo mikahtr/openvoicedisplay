@@ -9,7 +9,7 @@ live in or visit the rooms where a satellite listens.
 | Service | What is sent | When | Optional |
 | --- | --- | --- | --- |
 | Your conversation agent and AI tasks (any provider of Home Assistant's `conversation` and `ai_task`, for example OpenAI, Gemini, Anthropic, Ollama) | The recognised text of a request, the prompt, tool results the agent asks for (calendar entries, memory facts, web results, entity states); for the modules also the turn for memory extraction, display agent input and chip titles | Every turn, and the background jobs of the enabled modules | Needed for the AI modules and for alarms and reminders by voice; timers and the display work without |
-| OpenAI, warm-up request (`api.openai.com`) | The text "Hi" with a 16-token limit, to the model of your main agent. Nothing of yours | When a satellite starts listening after about 2 minutes without a request to that agent. Only when the main agent is from the OpenAI Conversation integration, and not while the cost brake is active | Costs a few tokens each time; no setting switches it off |
+| OpenAI, warm-up request (`api.openai.com`) | The text "Hi" with a 16-token limit, to the model of your main agent. Nothing of yours | Only with "Warm up the AI" on (off by default, expert settings): when a satellite starts listening after about 2 minutes without a request to that agent. Only when the main agent is from the OpenAI Conversation integration, and not while the cost brake is active | Costs a few tokens each time |
 | OpenAI transcription (`api.openai.com`) | The audio of a command (FLAC), the language, a prompt and keywords | While you speak, only if speech recognition uses OpenAI | Yes |
 | Embeddings of the memory (OpenAI, Gemini or Ollama; "auto" uses the provider of the memory's AI task, any other provider or "words" is computed locally) | Fact and topic text | When memory stores or searches facts | Yes, "words" stays local |
 | Tavily (`api.tavily.com`) | The search query text and your Home Assistant country code | Web search, and a picture search when the display agent asks for a current photo | Yes, needs your key; Tavily may keep and use search queries (Tavily terms) |
@@ -49,11 +49,17 @@ deletes its own.
 Questions and answers are not put on the Home Assistant event bus, so the recorder database and its backups do not
 contain them. The event `openvoicedisplay_answer` carries ids and tool names only. The text of the latest answer is
 held by `sensor.openvoicedisplay_last_answer`, which is disabled by default; if you enable it, the recorder stores
-that state like any other sensor. The names of timers, alarms and reminders in the attributes of the timer sensors are
-not recorded either.
+that state like any other sensor. The names of timers, alarms and reminders in the attributes of the timer sensors and
+the event entity are not recorded either. The events `openvoicedisplay_timer_warning`, `openvoicedisplay_timer_expired`,
+`openvoicedisplay_timer_snoozed` and `openvoicedisplay_reminder_missed` do carry the name, so that automations can use
+it, and Home Assistant's recorder stores events by default. To keep them out, list them under `exclude`, `event_types`
+in the [recorder configuration](https://www.home-assistant.io/integrations/recorder/#configure-filter).
 
 Each web search adds a logbook entry that names only the source (the search agent, Tavily); the query text is not
 written to the logbook, which every Home Assistant user can read.
+
+A browser that opens the display keeps a random id in its local storage and in a cookie for the path
+`/openvoicedisplay` of your Home Assistant. It links the browser to its device and is sent to nobody else.
 
 A photo from a picture search is kept in memory only (the newest one per display) and served through Home
 Assistant's authenticated image proxy. It is not written to disk and not placed under `/local/`.

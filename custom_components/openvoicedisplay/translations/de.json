@@ -1292,11 +1292,11 @@
     },
     "missing_entity_modules": {
       "title": "Entität {entity} fehlt",
-      "description": "Die Einstellung {setting} verweist auf {entity}, die Home Assistant nicht kennt (gelöscht, umbenannt oder noch nicht geladen). Nur die Funktion, die sie nutzt, ist aus; alles andere läuft weiter. Korrigiere sie in den OpenVoiceDisplay-Einstellungen unter Module → Wetter & Vorhersage oder stelle die Entität wieder her. Die Meldung verschwindet von selbst, sobald die Entität existiert oder die Einstellung entfernt ist."
+      "description": "Die Einstellung {setting} verweist auf {entity}, die Home Assistant nicht kennt (gelöscht, umbenannt oder noch nicht geladen). Nur die Funktion, die sie nutzt, ist aus; alles andere läuft weiter. Korrigiere sie in den OpenVoiceDisplay-Einstellungen unter Funktionen → Wetter & Vorhersage oder stelle die Entität wieder her. Die Meldung verschwindet von selbst, sobald die Entität existiert oder die Einstellung entfernt ist."
     },
     "missing_entity_assistant": {
       "title": "Entität {entity} fehlt",
-      "description": "Die Einstellung {setting} verweist auf {entity}, die Home Assistant nicht kennt (gelöscht, umbenannt oder noch nicht geladen). Nur die Funktion, die sie nutzt, ist aus; alles andere läuft weiter. Korrigiere sie in den OpenVoiceDisplay-Einstellungen unter Assistent & KI, Erweitert oder Module → Websuche oder stelle die Entität wieder her. Die Meldung verschwindet von selbst, sobald die Entität existiert oder die Einstellung entfernt ist."
+      "description": "Die Einstellung {setting} verweist auf {entity}, die Home Assistant nicht kennt (gelöscht, umbenannt oder noch nicht geladen). Nur die Funktion, die sie nutzt, ist aus; alles andere läuft weiter. Korrigiere sie in den OpenVoiceDisplay-Einstellungen unter Assistent & KI, Erweitert oder Funktionen → Websuche oder stelle die Entität wieder her. Die Meldung verschwindet von selbst, sobald die Entität existiert oder die Einstellung entfernt ist."
     },
     "missing_entity_tools": {
       "title": "Entität {entity} fehlt",
@@ -1304,7 +1304,7 @@
     },
     "missing_entity_calendars": {
       "title": "Entität {entity} fehlt",
-      "description": "Die Einstellung {setting} verweist auf {entity}, die Home Assistant nicht kennt (gelöscht, umbenannt oder noch nicht geladen). Nur die Funktion, die sie nutzt, ist aus; alles andere läuft weiter. Korrigiere sie in den OpenVoiceDisplay-Einstellungen unter Module → Kalender oder stelle die Entität wieder her. Die Meldung verschwindet von selbst, sobald die Entität existiert oder die Einstellung entfernt ist."
+      "description": "Die Einstellung {setting} verweist auf {entity}, die Home Assistant nicht kennt (gelöscht, umbenannt oder noch nicht geladen). Nur die Funktion, die sie nutzt, ist aus; alles andere läuft weiter. Korrigiere sie in den OpenVoiceDisplay-Einstellungen unter Funktionen → Kalender oder stelle die Entität wieder her. Die Meldung verschwindet von selbst, sobald die Entität existiert oder die Einstellung entfernt ist."
     },
     "missing_entity_device": {
       "title": "Entität {entity} fehlt",

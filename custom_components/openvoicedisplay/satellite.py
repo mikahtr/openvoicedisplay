@@ -4,6 +4,7 @@ import asyncio
 from collections.abc import Callable
 
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import Event, EventStateChangedData, HomeAssistant, callback
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.util.hass_dict import HassKey
@@ -27,12 +28,17 @@ def speaking_lock(hass: HomeAssistant, satellite: str) -> asyncio.Lock:
 
 
 def someone_home(hass: HomeAssistant, presence: str) -> bool:
-    """The presence entity is "home"; without one, at least one person is in the home zone (a
-    home zone that is missing or has no count does not block anything)."""
+    """The presence entity is "home"; without one, at least one person is in the home zone. A
+    count of 0 blocks only while someone is tracked: untracked persons stay unknown, and a home
+    zone that is missing or has no count blocks nothing."""
     if presence:
         return hass.states.is_state(presence, "home")
     zone = hass.states.get("zone.home")
-    return zone is None or not zone.state.isdigit() or int(zone.state) > 0
+    if zone is None or not zone.state.isdigit() or int(zone.state) > 0:
+        return True
+    return not any(
+        s.state not in (STATE_UNKNOWN, STATE_UNAVAILABLE) for s in hass.states.async_all("person")
+    )
 
 
 def may_speak(hass: HomeAssistant, device_entry: ConfigEntry) -> bool:

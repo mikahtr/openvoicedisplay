@@ -92,8 +92,8 @@ test('notSetUp: no speakers source and no own player; the text exists in de and 
   assert.equal(notSetUp({}, ''), true);
   assert.equal(notSetUp({ speakers: 'sensor.s' }, undefined), false);
   assert.equal(notSetUp({ speakers: null }, 'media_player.x'), false);
-  assert.equal(t('common.notSetUp', null, 'en'), 'Not set up yet – Settings → OpenVoiceDisplay → Modules');
-  assert.equal(t('common.notSetUp', null, 'de'), 'Noch nicht eingerichtet – Einstellungen → OpenVoiceDisplay → Module'); // german-ok
+  assert.equal(t('common.notSetUp', null, 'en'), 'Not set up yet – Settings → OpenVoiceDisplay → Features');
+  assert.equal(t('common.notSetUp', null, 'de'), 'Noch nicht eingerichtet – Einstellungen → OpenVoiceDisplay → Funktionen'); // german-ok
 });
 
 test('speakerOrder: speakers in the area of the display first, otherwise as configured', () => {

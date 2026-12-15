@@ -2,6 +2,8 @@
 
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import area_registry as ar
+from homeassistant.helpers import device_registry as dr
 from homeassistant.setup import async_setup_component
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_mock_service
 
@@ -149,6 +151,23 @@ async def test_a_new_device_gets_the_household_defaults_once(
     await hass.config_entries.async_reload(new.entry_id)
     await hass.async_block_till_done()
     assert len(selects) == 1 and len(switches) == 1  # a reload does not apply them again
+
+
+async def test_a_new_device_starts_in_the_area_of_its_satellite(
+    hass: HomeAssistant, main_entry
+) -> None:
+    """The blueprints act on the area of the device's event entity."""
+    kitchen, hall = (ar.async_get(hass).async_create(name) for name in ("Kitchen", "Hall"))
+    new = await add_voice_pe(hass, **{CONF_APPLY_DEFAULTS: True})
+    registry = dr.async_get(hass)
+    registry.async_update_device(new.unique_id, area_id=kitchen.id)
+    await load(hass, new)
+    own = registry.async_get_device_by_identifier((DOMAIN, new.unique_id), new.entry_id)
+    assert own.area_id == kitchen.id
+    registry.async_update_device(own.id, area_id=hall.id)  # the user's choice stays
+    await hass.config_entries.async_reload(new.entry_id)
+    await hass.async_block_till_done()
+    assert registry.async_get(own.id).area_id == hall.id
 
 
 async def test_a_device_without_its_wake_sound_entity_is_skipped(

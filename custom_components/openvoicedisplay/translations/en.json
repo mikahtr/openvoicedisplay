@@ -1292,11 +1292,11 @@
     },
     "missing_entity_modules": {
       "title": "Missing entity {entity}",
-      "description": "The setting {setting} points to {entity}, which Home Assistant does not know (deleted, renamed or not loaded yet). Only the feature that uses it is off; everything else keeps working. Fix it in the OpenVoiceDisplay settings under Modules → Weather & forecast, or restore the entity. This message goes away by itself once the entity exists or the setting is removed."
+      "description": "The setting {setting} points to {entity}, which Home Assistant does not know (deleted, renamed or not loaded yet). Only the feature that uses it is off; everything else keeps working. Fix it in the OpenVoiceDisplay settings under Features → Weather & forecast, or restore the entity. This message goes away by itself once the entity exists or the setting is removed."
     },
     "missing_entity_assistant": {
       "title": "Missing entity {entity}",
-      "description": "The setting {setting} points to {entity}, which Home Assistant does not know (deleted, renamed or not loaded yet). Only the feature that uses it is off; everything else keeps working. Fix it in the OpenVoiceDisplay settings under Assistant & AI, Advanced or Modules → Web search, or restore the entity. This message goes away by itself once the entity exists or the setting is removed."
+      "description": "The setting {setting} points to {entity}, which Home Assistant does not know (deleted, renamed or not loaded yet). Only the feature that uses it is off; everything else keeps working. Fix it in the OpenVoiceDisplay settings under Assistant & AI, Advanced or Features → Web search, or restore the entity. This message goes away by itself once the entity exists or the setting is removed."
     },
     "missing_entity_tools": {
       "title": "Missing entity {entity}",
@@ -1304,7 +1304,7 @@
     },
     "missing_entity_calendars": {
       "title": "Missing entity {entity}",
-      "description": "The setting {setting} points to {entity}, which Home Assistant does not know (deleted, renamed or not loaded yet). Only the feature that uses it is off; everything else keeps working. Fix it in the OpenVoiceDisplay settings under Modules → Calendars, or restore the entity. This message goes away by itself once the entity exists or the setting is removed."
+      "description": "The setting {setting} points to {entity}, which Home Assistant does not know (deleted, renamed or not loaded yet). Only the feature that uses it is off; everything else keeps working. Fix it in the OpenVoiceDisplay settings under Features → Calendars, or restore the entity. This message goes away by itself once the entity exists or the setting is removed."
     },
     "missing_entity_device": {
       "title": "Missing entity {entity}",

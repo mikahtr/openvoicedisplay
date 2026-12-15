@@ -6,12 +6,23 @@ from collections.abc import Callable
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
+from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse, async_get_hass
 from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import intent
 from homeassistant.helpers.service import async_register_admin_service
 
 from .const import DOMAIN
+
+
+def satellite_device(value: Any) -> str:
+    """Schema value: the device id of a satellite. OpenVoiceDisplay's own device has the same name
+    in a device picker, so it stands for its satellite."""
+    device_id: str = cv.string(value)
+    device = dr.async_get(async_get_hass()).async_get(device_id)
+    own = (i[1] for i in device.identifiers if i[0] == DOMAIN) if device else ()
+    return next(iter(own), device_id)
 
 
 def register_service(

@@ -408,3 +408,15 @@ async def test_bus_event_carries_no_private_text_but_the_signal_does(hass, watch
     assert set(data) == {"agent_id", "conversation_id", "device_id", "tools"}
     assert data["tools"] == ["get_data"]
     assert "secret" not in str(data).lower()
+
+
+async def test_first_question_of_a_new_conversation_inside_the_created_event(hass, watcher) -> None:
+    """From HA 2026.12 a new chat log holds the first question when CREATED fires and no
+    CONTENT_ADDED follows for it; before, CREATED came empty and CONTENT_ADDED carried it."""
+    from homeassistant.components.conversation.const import ChatLogEventType
+
+    watcher.on_chat_log("c1", ChatLogEventType.CREATED, {"chat_log": {"content": []}})
+    assert not watcher._tasks
+    question = {"role": "user", "content": "How tall is the Eiffel Tower?"}
+    watcher.on_chat_log("c1", ChatLogEventType.CREATED, {"chat_log": {"content": [question]}})
+    assert len(watcher._tasks) == 1

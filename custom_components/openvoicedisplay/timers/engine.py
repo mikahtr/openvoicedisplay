@@ -193,6 +193,10 @@ class TimerEngine:
         for timer in self.list(device_id):
             self.cancel(timer.id)
 
+    async def async_remove_store(self) -> None:
+        """Delete the stored timers together with a pending save."""
+        await self._store.async_remove()
+
     def add_listener(self, listener: Callable[[str], None]) -> Callable[[], None]:
         return self._listeners.add(listener)
 

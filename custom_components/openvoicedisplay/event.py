@@ -56,6 +56,7 @@ async def async_setup_entry(
 class OpenVoiceDisplayEvent(OpenVoiceDisplayEntity, EventEntity):
     _attr_event_types = OPENVOICEDISPLAY_EVENT_TYPES
     _attr_icon = "mdi:bell-ring-outline"
+    _unrecorded_attributes = frozenset({"name"})  # reminder names stay out of the recorder
 
     def __init__(self, hass: HomeAssistant, entry: OpenVoiceDisplayConfigEntry) -> None:
         super().__init__(hass, entry, "events")

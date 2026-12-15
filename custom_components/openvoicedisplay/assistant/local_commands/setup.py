@@ -173,6 +173,14 @@ def async_register_services(hass: HomeAssistant) -> None:
     )
 
 
+async def _recognize(agent: Any, user_input: ConversationInput) -> list[Any]:
+    """Strict matches of the built-in agent: a list of candidates from HA 2026.12, one before."""
+    if recognize := getattr(agent, "async_recognize_intents", None):
+        return list(await recognize(user_input, strict_intents_only=True))
+    result = await agent.async_recognize_intent(user_input, strict_intents_only=True)
+    return [result] if result else []
+
+
 async def async_report(hass: HomeAssistant, language: str) -> list[dict[str, Any]]:
     """For each exposed entity the example phrases and whether Home Assistant matches them locally
     (strict matching, as the pipeline does with prefer-local-intents). Nothing is executed."""
@@ -195,7 +203,8 @@ async def async_report(hass: HomeAssistant, language: str) -> list[dict[str, Any
                 continue
             for example in group["examples"]:
                 text = example.replace("{name}", name)
-                result = await agent.async_recognize_intent(
+                results = await _recognize(
+                    agent,
                     ConversationInput(
                         text=text,
                         context=Context(),
@@ -205,14 +214,12 @@ async def async_report(hass: HomeAssistant, language: str) -> list[dict[str, Any
                         language=language,
                         agent_id=BUILT_IN_AGENT,
                     ),
-                    strict_intents_only=True,
                 )
-                matched = result.entities.get("name") if result else None
-                local = bool(
-                    result
-                    and result.intent.name == group["intent"]
-                    and matched
+                local = any(
+                    result.intent.name == group["intent"]
+                    and (matched := result.entities.get("name"))
                     and str(matched.value).casefold() == name.casefold()
+                    for result in results
                 )
                 phrases.append({"text": text, "local": local})
         if phrases:

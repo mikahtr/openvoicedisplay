@@ -97,6 +97,6 @@ test('locale: config override when its language matches, else the table', () => 
 });
 
 test('common.notSetUp in de and en', () => {
-  assert.equal(t('common.notSetUp', null, 'en'), 'Not set up yet – Settings → OpenVoiceDisplay → Modules');
-  assert.equal(t('common.notSetUp', null, 'de'), 'Noch nicht eingerichtet – Einstellungen → OpenVoiceDisplay → Module'); // german-ok
+  assert.equal(t('common.notSetUp', null, 'en'), 'Not set up yet – Settings → OpenVoiceDisplay → Features');
+  assert.equal(t('common.notSetUp', null, 'de'), 'Noch nicht eingerichtet – Einstellungen → OpenVoiceDisplay → Funktionen'); // german-ok
 });

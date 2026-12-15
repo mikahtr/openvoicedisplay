@@ -130,8 +130,8 @@ test('weatherHtml: big icon is a night icon when the sun is down', () => {
 });
 
 test('weatherHtml: no weather source says not set up (de/en)', () => {
-  assert.match(weatherHtml(hass(), NOW, {}, 'en', null), /Not set up yet – Settings → OpenVoiceDisplay → Modules/);
-  assert.match(weatherHtml(hass(), NOW, {}, 'de', undefined), /Noch nicht eingerichtet – Einstellungen → OpenVoiceDisplay → Module/); // german-ok
+  assert.match(weatherHtml(hass(), NOW, {}, 'en', null), /Not set up yet – Settings → OpenVoiceDisplay → Features/);
+  assert.match(weatherHtml(hass(), NOW, {}, 'de', undefined), /Noch nicht eingerichtet – Einstellungen → OpenVoiceDisplay → Funktionen/); // german-ok
 });
 
 test('weatherHtml: shows the attribution of the weather entity, escaped; none without one', () => {

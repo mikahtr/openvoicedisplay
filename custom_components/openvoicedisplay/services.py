@@ -19,7 +19,7 @@ from .data import AssistantData, assistant_data, entry_for_device
 from .display.alarm import return_to_normal
 from .display.controller import DisplayController, Mode
 from .display.views import fills_url
-from .services_helpers import not_available, register_service
+from .services_helpers import not_available, register_service, satellite_device
 from .timers.engine import ENGINE, MAX_SECONDS
 from .timers.ha_timers import HA_TIMERS, async_cancel_timer, async_start_timer
 from .timers.models import Kind, resolve_at
@@ -28,7 +28,7 @@ _LOGGER = logging.getLogger(__name__)
 MAX_SHOW_BYTES = 16384  # JSON size of the data of `show`; it is sent to every browser and kept
 START_SCHEMA = vol.Schema(
     {
-        vol.Required("device_id"): cv.string,
+        vol.Required("device_id"): satellite_device,
         vol.Optional("kind", default=Kind.TIMER.value): vol.In([k.value for k in Kind]),
         vol.Exclusive("seconds", "when"): vol.All(
             vol.Coerce(int), vol.Range(min=1, max=MAX_SECONDS)
@@ -37,11 +37,11 @@ START_SCHEMA = vol.Schema(
         vol.Optional("name", default=""): vol.All(cv.string, vol.Length(max=100)),
     }
 )
-LIST_SCHEMA = vol.Schema({vol.Optional("device_id"): cv.string})
+LIST_SCHEMA = vol.Schema({vol.Optional("device_id"): satellite_device})
 CANCEL_SCHEMA = vol.Schema({vol.Required("timer_id"): vol.All(cv.ensure_list, [cv.string])})
 STOP_SCHEMA = vol.Schema(
     {
-        vol.Required("device_id"): cv.string,
+        vol.Required("device_id"): satellite_device,
         vol.Optional("timer_ids"): vol.All(cv.ensure_list, [cv.string]),
         vol.Optional("snooze", default=False): cv.boolean,
         vol.Optional("return_after", default=0): vol.All(vol.Coerce(float), vol.Range(min=0)),
@@ -50,14 +50,17 @@ STOP_SCHEMA = vol.Schema(
 
 
 NAVIGATE_SCHEMA = vol.Schema(
-    {vol.Required("device_id"): cv.string, vol.Required("view"): cv.string}
+    {vol.Required("device_id"): satellite_device, vol.Required("view"): cv.string}
 )
 MODE_SCHEMA = vol.Schema(
-    {vol.Required("device_id"): cv.string, vol.Required("mode"): vol.In([m.value for m in Mode])}
+    {
+        vol.Required("device_id"): satellite_device,
+        vol.Required("mode"): vol.In([m.value for m in Mode]),
+    }
 )
 SHOW_SCHEMA = vol.Schema(
     {
-        vol.Required("device_id"): cv.string,
+        vol.Required("device_id"): satellite_device,
         vol.Required("view"): cv.string,
         vol.Optional("data", default=dict): dict,
     }

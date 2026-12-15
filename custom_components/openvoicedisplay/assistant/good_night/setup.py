@@ -34,7 +34,7 @@ from ... import satellite as sat
 from ...const import DOMAIN, SIGNAL_ANSWER
 from ...data_sources.calendar import fetch_events, good_night_ignored
 from ...listeners import Listeners
-from ...services_helpers import register_intent, register_service
+from ...services_helpers import register_intent, register_service, satellite_device
 from ...store import LockedStore
 from ...texts import clock, join_and, text
 from ...timers.engine import ENGINE
@@ -566,6 +566,8 @@ def async_register_services(hass: HomeAssistant) -> None:
         hass,
         "good_night",
         good_night,
-        vol.Schema({vol.Optional("device_id"): cv.string, vol.Optional("language"): cv.string}),
+        vol.Schema(
+            {vol.Optional("device_id"): satellite_device, vol.Optional("language"): cv.string}
+        ),
         SupportsResponse.OPTIONAL,
     )

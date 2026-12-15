@@ -12,6 +12,7 @@ Reads are cached and blocking: ``preload`` reads everything once, in an executor
 from __future__ import annotations
 
 import json
+import re
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -49,8 +50,9 @@ def _clear_caches() -> None:
 
 
 def normalize(language: str | None) -> str:
-    """``de-DE`` -> ``de``."""
-    return (language or "").lower().split("-")[0].split("_")[0]
+    """``de-DE`` -> ``de``; ``""`` for anything else, because the code becomes a file name."""
+    match = re.match(r"([a-z]{2,3})(?![^-_])", (language or "").lower())
+    return match[1] if match else ""
 
 
 def chain(language: str | None) -> tuple[str, ...]:

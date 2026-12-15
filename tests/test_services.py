@@ -7,6 +7,7 @@ import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import device_registry as dr
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.openvoicedisplay.const import CONF_SATELLITE, DOMAIN
@@ -67,6 +68,20 @@ async def test_alarm_at(
 async def test_unknown_device_is_rejected(hass: HomeAssistant, entry) -> None:
     with pytest.raises(ServiceValidationError):
         await call(hass, "timer_start", device_id="nope", seconds=5)
+
+
+async def test_the_openvoicedisplay_device_means_its_satellite(
+    hass: HomeAssistant, satellite, entry
+) -> None:
+    """Both devices have the same name in a device picker."""
+    own = dr.async_get(hass).async_get_device_by_identifier(
+        (DOMAIN, satellite.device_id), entry.entry_id
+    )
+    assert own is not None and own.id != satellite.device_id
+    started = await call(hass, "timer_start", device_id=own.id, seconds=90)
+    listed = await call(hass, "timer_list", device_id=own.id)
+    assert [t["id"] for t in listed["timers"]] == [started["id"]]
+    assert listed["timers"][0]["device_id"] == satellite.device_id
 
 
 async def test_invalid_time_is_rejected(hass: HomeAssistant, satellite, entry) -> None:

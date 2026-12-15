@@ -124,8 +124,8 @@ test('hourMinute: 12 h config, 24 h config, auto = locale default (not the HA us
 });
 
 test('calendarHtml: no calendar source says not set up (de/en)', () => {
-  assert.match(calendarHtml(hass(), NOW, {}, 'en', { calendar: null }).html, /Not set up yet – Settings → OpenVoiceDisplay → Modules/);
-  assert.match(calendarHtml(hass(), NOW, {}, 'de', {}).html, /Noch nicht eingerichtet – Einstellungen → OpenVoiceDisplay → Module/); // german-ok
+  assert.match(calendarHtml(hass(), NOW, {}, 'en', { calendar: null }).html, /Not set up yet – Settings → OpenVoiceDisplay → Features/);
+  assert.match(calendarHtml(hass(), NOW, {}, 'de', {}).html, /Noch nicht eingerichtet – Einstellungen → OpenVoiceDisplay → Funktionen/); // german-ok
 });
 
 test('withoutCountry: the home country in the card language and in English, nothing without a country', () => {

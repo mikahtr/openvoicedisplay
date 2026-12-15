@@ -9,14 +9,33 @@ test('fill replaces {{key}} in nested strings', () => {
   assert.deepEqual(fill({ url: '{{missing}}' }, {}), { url: '' });
 });
 
+const jar = () => ({
+  cookies: {},
+  get cookie() { return Object.entries(this.cookies).map(c => c.join('=')).join('; '); },
+  set cookie(text) { const [key, value] = text.split(';')[0].split('='); this.cookies[key] = value; this.last = text; },
+});
+
 test('browserId gives a stored random id', () => {
+  const doc = jar();
   const store = new Map();
   const ls = { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
-  const a = browserId(ls, 'openvoicedisplay');
+  const a = browserId(ls, 'openvoicedisplay', doc);
   assert.match(a, /^ovd-[0-9a-f]{32}$/);
-  assert.equal(browserId(ls, 'openvoicedisplay'), a);
+  assert.equal(browserId(ls, 'openvoicedisplay', doc), a);
   assert.deepEqual([...store.keys()], ['openvoicedisplay_browser_id']); // the key stays stable
-  assert.notEqual(browserId(ls, 'other'), a); // per domain
+  assert.notEqual(browserId(ls, 'other', doc), a); // per domain
+});
+
+test('browserId survives a logout, which empties localStorage', () => {
+  const store = new Map();
+  const ls = { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+  const doc = jar();
+  doc.cookie = 'other=1';
+  const id = browserId(ls, 'openvoicedisplay', doc);
+  assert.match(doc.last, /; path=\/openvoicedisplay; max-age=\d+; samesite=strict/);
+  store.clear();
+  assert.equal(browserId(ls, 'openvoicedisplay', doc), id);
+  assert.equal(store.get('openvoicedisplay_browser_id'), id);
 });
 
 test('throttle sends first call, then one trailing call', async () => {

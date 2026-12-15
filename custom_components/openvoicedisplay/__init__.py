@@ -6,6 +6,7 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
 
@@ -123,9 +124,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: OpenVoiceDisplayConfigEn
             entry, data={k: v for k, v in entry.data.items() if k != CONF_APPLY_DEFAULTS}
         )
         await async_apply_defaults(hass, [entry.runtime_data.links])
+        _start_in_area_of_satellite(hass, entry)
     entry.async_on_unload(entry.add_update_listener(_reload_on_options))
     async_watch(hass, entry)
     return True
+
+
+def _start_in_area_of_satellite(hass: HomeAssistant, entry: OpenVoiceDisplayConfigEntry) -> None:
+    registry = dr.async_get(hass)
+    device_id = entry.runtime_data.device_id
+    satellite = registry.async_get(device_id)
+    own = registry.async_get_device_by_identifier((DOMAIN, device_id), entry.entry_id)
+    if satellite and own and own.area_id is None:
+        registry.async_update_device(own.id, area_id=satellite.area_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: OpenVoiceDisplayConfigEntry) -> bool:
@@ -161,6 +172,8 @@ async def async_remove_entry(hass: HomeAssistant, entry: OpenVoiceDisplayConfigE
     others = [e for e in hass.config_entries.async_entries(DOMAIN) if e.entry_id != entry.entry_id]
     devices = tuple(f".{e.entry_id}" for e in others if e.unique_id != ASSISTANT_ID)
     if not others:
+        if ENGINE in hass.data:
+            await hass.data[ENGINE].async_remove_store()
         await async_remove_stores(hass, lambda key: False)
     elif entry.unique_id == ASSISTANT_ID:
         await async_remove_stores(hass, lambda key: key == TIMERS_STORE or key.endswith(devices))

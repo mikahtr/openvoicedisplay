@@ -3,6 +3,7 @@
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.openvoicedisplay.const import (
@@ -17,6 +18,9 @@ from custom_components.openvoicedisplay.const import (
     EVENT_TIMER_WARNING,
 )
 from custom_components.openvoicedisplay.data import household
+from custom_components.openvoicedisplay.timers.engine import ENGINE
+from custom_components.openvoicedisplay.timers.ha_timers import HA_TIMERS, HaTimer
+from custom_components.openvoicedisplay.timers.models import Kind
 
 T0 = datetime(2026, 10, 15, 5, 0, tzinfo=UTC)
 VIEWS = [
@@ -231,3 +235,46 @@ async def test_unload_cancels_pending_return(hass, freezer, satellite) -> None:
     assert await hass.config_entries.async_unload(entry.entry_id)
     await advance(hass, freezer, 10)
     assert display.mode.value == "hold"
+
+
+async def warned_ha_timer(hass, satellite) -> MockConfigEntry:
+    """A timer of Home Assistant, just after its warning."""
+    entry = await setup(hass, satellite)
+    end = dt_util.utcnow() + timedelta(seconds=60)
+    timer = HaTimer("ha-1", satellite.device_id, "", (0, 1, 0), True, end, 60)
+    hass.data[HA_TIMERS]._set({timer.id: timer})
+    await fire(hass, EVENT_TIMER_WARNING, satellite, kind="timer", timer_id=timer.id, name="")
+    return entry
+
+
+async def test_a_warned_timer_that_ends_elsewhere_frees_the_display(
+    hass, freezer, satellite
+) -> None:
+    """The satellite rings by itself, or the timer is cancelled shortly before its end."""
+    entry = await warned_ha_timer(hass, satellite)
+    await advance(hass, freezer, 5)
+    assert state(entry) == ("hold", "alarm")
+    hass.data[HA_TIMERS]._set({})
+    await advance(hass, freezer, 5)
+    assert state(entry) == ("normal", "clock")
+
+
+async def test_a_warned_timer_that_rings_here_keeps_the_display(hass, freezer, satellite) -> None:
+    entry = await warned_ha_timer(hass, satellite)
+    hass.data[HA_TIMERS]._set({})
+    hass.data[ENGINE].ring(satellite.device_id, "", 60, "ha", "ha-1")
+    await advance(hass, freezer, 5)
+    assert state(entry) == ("hold", "alarm")
+
+
+async def test_an_alarm_cancelled_after_its_warning_frees_the_display(
+    hass, freezer, satellite
+) -> None:
+    entry = await setup(hass, satellite)
+    household(hass).warning_seconds = 10
+    timer = hass.data[ENGINE].start(satellite.device_id, Kind.ALARM, seconds=60)
+    await advance(hass, freezer, 51)
+    assert state(entry) == ("hold", "alarm")
+    hass.data[ENGINE].cancel(timer.id)
+    await advance(hass, freezer, 5)
+    assert state(entry) == ("normal", "clock")

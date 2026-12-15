@@ -18,15 +18,20 @@ export function fill(value, data, urlField = false) {
   return value;
 }
 
-/* Random id kept in localStorage. VACA's own device uuid is not used: HA users can read it from the entity registry, and this id is the display's credential. */
-export function browserId(storage, domain) {
+const COOKIE_SECONDS = 400 * 86400; // the longest a browser keeps one; renewed on every load
+
+/* Random id kept in localStorage, with a cookie as the copy that survives a logout (Home Assistant empties localStorage
+   then): an administrator pairs the display and signs it in as another user afterwards. VACA's own device uuid is not used: HA users can read it from the entity registry, and this id is the display's credential. */
+export function browserId(storage, domain, doc = document) {
   const key = `${domain}_browser_id`;
-  let id = storage.getItem(key);
+  const cookie = doc.cookie.split('; ').find(part => part.startsWith(`${key}=`));
+  let id = storage.getItem(key) || (cookie && cookie.slice(key.length + 1));
   if (!id) {
     const bytes = crypto.getRandomValues(new Uint8Array(16)); // 128 bits: the id works as the credential
     id = 'ovd-' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
-    storage.setItem(key, id);
   }
+  storage.setItem(key, id);
+  doc.cookie = `${key}=${id}; path=/${domain}; max-age=${COOKIE_SECONDS}; samesite=strict`;
   return id;
 }
 

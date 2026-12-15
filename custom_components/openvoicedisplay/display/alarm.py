@@ -10,8 +10,12 @@ from homeassistant.util.hass_dict import HassKey
 
 from ..const import DOMAIN, EVENT_RINGING_STOPPED, EVENT_TIMER_EXPIRED, EVENT_TIMER_WARNING
 from ..features import FeatureOptions
+from ..timers.engine import ENGINE
+from ..timers.ha_timers import HA_TIMERS
 from ..timers.models import Kind
 from .controller import DisplayController, Mode
+
+GONE_SECONDS = 1  # lets the expiry of a timer that rings here come first
 
 # device id → its alarm display (openvoicedisplay.timer_stop schedules the return through it)
 ALARMS: HassKey[dict[str, AlarmDisplay]] = HassKey(f"{DOMAIN}_alarm_displays")
@@ -24,6 +28,7 @@ class AlarmDisplay:
         self._view = view
         self._seconds = seconds
         self._pending: CALLBACK_TYPE | None = None
+        self._warned: set[str] = set()  # timers that warned and did not ring here yet
 
     @callback
     def on_timer(self, event: Event) -> None:
@@ -33,10 +38,28 @@ class AlarmDisplay:
         if event.data.get("kind") == Kind.REMINDER:
             return
         self.cancel()
+        timer_id = str(event.data.get("timer_id"))
+        if event.event_type == EVENT_TIMER_WARNING:
+            self._warned.add(timer_id)
+        else:
+            self._warned.discard(timer_id)
         views = self._display.views
         if not views or self._view in {v.name for v in views}:
             self._display.navigate(self._view)
         self._display.set_mode(Mode.HOLD)
+
+    @callback
+    def on_changed(self, _device_id: str) -> None:
+        """A timer that warned is gone without ringing here (the satellite rings by itself, or it
+        was cancelled): free the display. If it rings here, its expiry follows at once."""
+        engine, watcher = self.hass.data[ENGINE], self.hass.data[HA_TIMERS]
+        known = {t.id for t in engine.list(self._display.device_id)}
+        gone = {i for i in self._warned if i not in known and watcher.get(i) is None}
+        if not gone:
+            return
+        self._warned -= gone
+        if not self._warned and not engine.ringing(self._display.device_id):
+            self.return_after(GONE_SECONDS)
 
     @callback
     def on_stopped(self, event: Event) -> None:
@@ -85,6 +108,8 @@ async def async_setup(hass: HomeAssistant, entry: ConfigEntry) -> Callable[[], N
         hass.bus.async_listen(EVENT_TIMER_WARNING, alarm.on_timer),
         hass.bus.async_listen(EVENT_TIMER_EXPIRED, alarm.on_timer),
         hass.bus.async_listen(EVENT_RINGING_STOPPED, alarm.on_stopped),
+        hass.data[ENGINE].add_listener(alarm.on_changed),
+        hass.data[HA_TIMERS].add_listener(alarm.on_changed),
     ]
 
     @callback

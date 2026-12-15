@@ -15,10 +15,16 @@ export class SettingsView {
     this._cache = new Map();
   }
 
+  /* The language of the user's profile, as Home Assistant's own settings (the texts of the options come in it too). */
+  _lang() {
+    const hass = this._env.hass();
+    return language({ language: hass.language }, hass);
+  }
+
   /* Show the route { entry, path } (entry null = the household entry's menu with the list of devices). */
   async show(route, saved = false) {
     const { hass, host, background } = this._env;
-    const lang = language(null, hass());
+    const lang = this._lang();
     this._gen = (this._gen || 0) + 1;
     const gen = this._gen;
     const base = { lang, background, states: hass().states, saved, source: this._env.source() };
@@ -81,7 +87,7 @@ export class SettingsView {
     if (gen !== this._gen) return;
     if (!found.length) { await this._startAdd(null, gen); return; }
     const options = Object.fromEntries(found.map(device => [device.id, device.name]));
-    options[NEW_DEVICE] = t('setup.devices.other', null, language(null, hass()));
+    options[NEW_DEVICE] = t('setup.devices.other', null, this._lang());
     this._step = 'add';
     this._draw({ type: 'menu', step_id: 'add', menu_options: options });
   }
@@ -121,7 +127,7 @@ export class SettingsView {
   _draw(result, saved = false, message = null) {
     this._result = result;
     const { hass, host, background } = this._env;
-    const lang = language(null, hass());
+    const lang = this._lang();
     const loc = localizer(this._resources, this._entries.domain, result.description_placeholders, this._adding ? 'config' : 'options');
     const isRoot = !this._path().length && this._entry === this._entries.main?.entry_id;
     const how = {
@@ -177,6 +183,6 @@ export class SettingsView {
 
   _failed(err) {
     console.error(err);
-    this._draw(this._result, false, t('settings.failed', null, language(null, this._env.hass())));
+    this._draw(this._result, false, t('settings.failed', null, this._lang()));
   }
 }

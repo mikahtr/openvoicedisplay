@@ -7,7 +7,6 @@ from typing import Any
 
 import probatio as vol
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
-from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import intent
 from homeassistant.util.hass_dict import HassKey
 
@@ -16,7 +15,7 @@ from ..const import DOMAIN, NAME
 from ..data import OpenVoiceDisplayData, entry_for_device
 from ..satellite import LAST_DEVICE_KEY
 from ..services import stop_timers
-from ..services_helpers import register_service
+from ..services_helpers import register_service, satellite_device
 from .reminders import confirm_heard
 from .speech import text
 
@@ -150,7 +149,7 @@ async def async_setup(hass: HomeAssistant) -> None:
         hass,
         "stop",
         stop,
-        vol.Schema({vol.Optional("device_id"): cv.string}),
+        vol.Schema({vol.Optional("device_id"): satellite_device}),
         SupportsResponse.OPTIONAL,
         needs_entry=True,
     )

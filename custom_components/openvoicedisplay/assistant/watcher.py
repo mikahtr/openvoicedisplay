@@ -146,8 +146,14 @@ class AnswerWatcher:
     ) -> None:
         # runs inside the agent's turn: it must never break the user's conversation
         try:
-            content = data.get("content") or {}
-            if event_type != ChatLogEventType.CONTENT_ADDED or content.get("role") != "user":
+            if event_type == ChatLogEventType.CREATED:  # HA 2026.12+: holds the first question
+                items = (data.get("chat_log") or {}).get("content") or [{}]
+                content = items[-1]
+            elif event_type == ChatLogEventType.CONTENT_ADDED:
+                content = data.get("content") or {}
+            else:
+                return
+            if content.get("role") != "user":
                 return
             current = trace_module._current_trace.get()
             if current is not None and not _start(current):
