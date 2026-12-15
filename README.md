@@ -37,7 +37,7 @@ OpenVoiceDisplay turns an old tablet, a wall panel or an Echo Show running Linea
 It works with the satellites, speech services and AI provider you already have in Home Assistant. OpenVoiceDisplay itself runs inside your Home Assistant and has no telemetry.
 
 > [!NOTE]
-> OpenVoiceDisplay is an early project. It is used every day on one setup; other devices and AI providers are less proven, and some are not tested yet. See [Status and limitations](#status-and-limitations), and please open an issue if something does not work.
+> OpenVoiceDisplay is an early project. Not every device and AI provider is tested yet. See [Status and limitations](#status-and-limitations), and please open an issue if something does not work.
 
 ## Features
 
@@ -143,9 +143,9 @@ The satellite app handles voice; OpenVoiceDisplay's panel is the display. Curren
 
 | Device or app | Voice | Display | Status | Guide |
 | --- | :---: | :---: | --- | --- |
-| [VACA](https://github.com/msp1974/ViewAssist_Companion_App), Android | ✅ | ✅ | Tested with 0.14.1 in an Android emulator (setup, timers, start on boot) | [Setup](docs/devices/android.md#a-vaca-view-assist-companion-app) |
+| [VACA](https://github.com/msp1974/ViewAssist_Companion_App), Android | ✅ | ✅ | Tested (emulator) | [Setup](docs/devices/android.md#a-vaca-view-assist-companion-app) |
 | [Ava](https://github.com/brownard/Ava) + [FreeKiosk](https://github.com/RushB-fr/freekiosk), Android | ✅ | ✅ | Not tested | [Setup](docs/devices/android.md#b-ava--freekiosk) |
-| [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite), Android | ✅ | ✅ | Found, added and paired in an emulator; ringing not checked | [Setup](docs/devices/android.md#c-kiosk-satellite) |
+| [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite), Android | ✅ | ✅ | Partly tested (emulator) | [Setup](docs/devices/android.md#c-kiosk-satellite) |
 | [Voice PE](https://www.home-assistant.io/voice-pe/) and other ESPHome satellites | ✅ | – | Not tested | [Home Assistant docs](https://www.home-assistant.io/voice_control/) |
 | [linux-voice-assistant](https://github.com/OHF-Voice/linux-voice-assistant) | ✅ | – | Not tested | via the ESPHome integration |
 | Any browser | – | ✅ | Works | `/openvoicedisplay` |
@@ -271,7 +271,7 @@ Download diagnostics from Settings, Devices & services, OpenVoiceDisplay, three-
 
 ## Status and limitations
 
-OpenVoiceDisplay is in daily use with OpenAI and Tavily on an Android display with a customised VACA build. A fresh install was checked up to the first answer in Home Assistant's Assist dialog. In an Android emulator, the upstream VACA app was set up with Whisper and Piper over Wyoming and its timers rang and stopped, and Kiosk Satellite was paired. Installing through HACS or the Marketplace has not been checked yet. Ollama, Gemini and Anthropic use Home Assistant's provider-neutral interfaces and are covered by tests, not by real use.
+Automated tests run on Home Assistant 2026.10 and 2026.12. A fresh install from the Marketplace was checked end to end on 2026.12 with a Wyoming satellite and OpenAI. Other AI providers use Home Assistant's provider-neutral interfaces and are covered by tests only. Installing through HACS has not been checked yet.
 
 - German and English only.
 - One household: the memory is shared by everyone, not kept per person.
